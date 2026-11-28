@@ -63,8 +63,10 @@ const MarlenBrando = {
             }
             const knowHistory2 = this.currentGame.history.some(obj => obj.stepId === 'village-1');
             if (adventure == "2") {
-                if (!knowHistory2) {
-                    this.currentGame.discovery.push(('village-1'));
+                if (!knowHistory2 || this.isInFirstAdventure(this.currentGame.stepId)) {
+                    if (!knowHistory2) {
+                        this.currentGame.discovery.push(('village-1'));
+                    }
                     this.currentGame.history.push({ path: 'village', stepId: 'village-1' });
                     this.currentGame.stepId = 'village-1';
                     this.currentGame.path = 'village';
