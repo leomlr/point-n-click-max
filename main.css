@@ -280,9 +280,7 @@ body {
     position: absolute;
     left: 70%;
     top: 40%;
-    /* OK si ta bande jaune commence à 20% */
     height: 18%;
-    /* OK si ta bande jaune fait 45% de l’image */
     pointer-events: none;
     z-index: 10;
 }
@@ -290,6 +288,45 @@ body {
 .miroir {
     height: 78%;
     width: auto;
+}
+
+#bag-container {
+    position: absolute;
+    left: 30%;
+    top: 40%;
+    height: 15%;
+    z-index: 10;
+}
+
+.bag {
+    height: 150%;
+    width: auto;
+}
+
+#attached-bag-container {
+    position: absolute;
+    left: 5%;
+    top: 82%;
+    height: 20%;
+    z-index: 5;
+    background-color: transparent;
+}
+
+.attached-bag {
+    height: 78%;
+    width: auto;
+    background-color: transparent;
+}
+
+#bag-drop-zone {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px dashed rgba(255, 255, 255, 0.8);
+    border-radius: 5px;
+    pointer-events: none;
+    display: none;
+    z-index: 20;
+    box-sizing: border-box;
 }
 
 #slppe-btn-container {
@@ -317,15 +354,14 @@ body {
     width: 100%;
     pointer-events: none;
     z-index: 10;
+    background-color: transparent;
 }
 
 .draggable {
     position: absolute;
     pointer-events: auto;
     touch-action: none;
-    user-select: none;
     cursor: grab;
-    -webkit-user-drag: none;
 }
 
 .draggable.dragging {
@@ -333,13 +369,33 @@ body {
     z-index: 100;
 }
 
+#object-debug-tooltip {
+    position: fixed;
+    display: none;
+    padding: 4px 8px;
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: monospace;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 99999;
+}
+
 .paille {
     position: absolute;
+    width: 25%;
     height: auto;
-    width: 20%;
-    background: transparent !important;
-    border: none;
+}
+
+.in-bag {
     pointer-events: auto;
+    object-fit: contain;
+}
+
+canvas {
+    background-color: transparent;
 }
 
 #loading-text {

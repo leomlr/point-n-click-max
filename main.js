@@ -24,45 +24,81 @@ const MarlenBrando = {
     _fadeOutRaf: {},
     sleep_ms: (ms) => new Promise(resolve => setTimeout(resolve, ms)),
     init: async function () {
-        this.adminMode = localStorage.adminMode === "1" || localStorage.adminMode === 1;
+        const params = new URLSearchParams(window.location.search);
+        this.adminMode = params.get("admin") === "1" || params.get("admin") === 1;
+        if (this.adminMode) {
+            this.enableObjectDebug();
+        }
         this.totalSteps = this.getTotalSteps();
         this.isArrivingToGame = true;
         this.getGameFromLS();
-        await this.initAdventure();
+
+        this.createDraggableObjects();
+
+        await this.initAdventure(params.get("adventure"));
     },
-    initAdventure: async function () {
+    initAdventure: async function (adventure) {
         if (!this.currentGame.stepId) {
             this.currentGame.history = [];
-            this.currentGame.stepId = 'start-1';
-            this.currentGame.path = 'starter';
+            if (adventure == "2") {
+                this.currentGame.stepId = 'village-1';
+                this.currentGame.path = 'village';
+                this.currentGame.discovery = ['village-1'];
+            } else {
+                this.currentGame.stepId = 'start-1';
+                this.currentGame.path = 'starter';
+                this.currentGame.discovery = ['start-1'];
+            }
             this.currentGame.catapultes = 0;
-            this.currentGame.discovery = ['start-1'];
             this.currentGame.deads = 0;
             this.currentGame.tickets = 0;
+            this.currentGame.hasBag = false;
+            this.currentGame.bagContent = null;
         } else {
-            if (this.currentGame.player) {
-                // Set image for returning by player 
-            }
             if (!this.currentGame.history) {
                 this.currentGame.history = [];
             }
             if (!this.currentGame.catapultes) {
                 this.currentGame.catapultes = 0;
             }
+            const knowHistory2 = this.currentGame.history.some(obj => obj.stepId === 'village-1');
+            if (adventure == "2") {
+                if (!knowHistory2) {
+                    this.currentGame.discovery.push(('village-1'));
+                    this.currentGame.history.push({ path: 'village', stepId: 'village-1' });
+                    this.currentGame.stepId = 'village-1';
+                    this.currentGame.path = 'village';
+                    this.currentGame.player = null;
+                }
+            } else {
+                if (knowHistory2) {
+                    if (!this.currentGame.history.some(obj => obj.stepId === 'start-1')) {
+                        this.currentGame.discovery.push(('start-1'));
+                    }
+                    if (!this.isInFirstAdventure(this.currentGame.stepId)) {
+                        this.currentGame.history.push({ path: 'starter', stepId: 'start-1' });
+                        this.currentGame.stepId = 'start-1';
+                        this.currentGame.path = 'starter';
+                        this.currentGame.player = null;
+                    }
+                }
+            }
         }
         const followingSteps = this.getFollowingSteps(this.currentGame.stepId);
-        if (this.currentGame.player && ['brandon', 'marlene'].includes(this.currentGame.player) && this.currentGame.stepId !== 'game-over') {
+        if (this.currentGame.player && ['brandon', 'marlene', 'zblugzor-2', 'marlene-2'].includes(this.currentGame.player) && this.currentGame.stepId !== 'game-over') {
             const reStep = Object.assign({}, this.GamePaths[this.currentGame.player].find(obj => obj.id == 're-' + this.currentGame.player));
             await this.showImage(reStep.img);
             if (reStep.clickZones) {
                 for (const newClickZone of reStep.clickZones) {
-                    if (newClickZone.toStep == null) {
+                    if (newClickZone.toStep == null && newClickZone.isRe) {
                         newClickZone.toStep = this.currentGame.stepId;
                     }
                     this.addClickableZone(newClickZone, followingSteps);
                 }
             }
-            this.showSprite('slppe-btn');
+            if (this.adminMode) {
+                this.showSprite('slppe-btn');
+            }
         } else {
             return await this.applyStep(this.currentGame.stepId, false, followingSteps);
         }
@@ -105,6 +141,12 @@ const MarlenBrando = {
         }
         return followingSteps;
     },
+    isInFirstAdventure: function (stepId) {
+        const paths = ["SLPPE", "Zblugzor", "brandon", "marlene", "game-over", "starter"];
+        return paths.some(path =>
+            this.GamePaths[path]?.some(step => step.id === stepId)
+        );
+    },
     showImage: function (src, overlay = null) {
         return new Promise((resolve) => {
             const img = overlay ? new Image() : this.imageEl;
@@ -139,9 +181,17 @@ const MarlenBrando = {
                 this.currentGame.tickets = 0;
                 this.currentGame.discovery = ['start-1'];
                 this.currentGame.deads = 0;
+                this.currentGame.hasBag = false;
             }
             if (clickZone.manageCatapultes && typeof clickZone.manageCatapultes == 'function') {
                 return this.managingCatapultes(clickZone.manageCatapultes);
+            }
+            if (clickZone.pickUpBag) {
+                if (!this.currentGame.hasBag) {
+                    this.currentGame.hasBag = true;
+                    await this.attachBag(zone.id);
+                }
+                return;
             }
             if (clickZone.isBack) {
                 clearInterval(this.intervalId);
@@ -236,7 +286,7 @@ const MarlenBrando = {
     },
     applyStep: async function (id, isBack = false, followingSteps = null) {
         //console.log(id, isBack, followingSteps)
-        if (id == 'start-1') {
+        if (id == 'start-1' || id == 'village-1') {
             this.currentGame.player = null;
             delete this.currentGame.endTime;
             delete this.currentGame.remainingTime;
@@ -333,6 +383,9 @@ const MarlenBrando = {
         // add click zones
         if (step.clickZones) {
             for (const newClickZone of step.clickZones) {
+                if (step.id == 'age-indus' && this.currentGame.hasBag) {
+                    continue;
+                }
                 this.addClickableZone(newClickZone, followingSteps);
             }
         }
@@ -410,9 +463,13 @@ const MarlenBrando = {
                 this.showSprite('miroir');
             }
         }
-        if (step.id == "champ-1") {
-            await this.manageStrawField();
+        if (step.id == "age-indus" && !this.currentGame.hasBag) {
+            this.showSprite('bag');
         }
+        if (this.currentGame.hasBag && !document.querySelector("#attached-bag-container .attached-bag")) {
+            await this.attachBag();
+        }
+        await this.showDraggableObjects();
     },
     createZone: function (id, clickZone) {
         if (!id) {
@@ -472,6 +529,7 @@ const MarlenBrando = {
         this.removeSprites('miroir')
         this.removeSprites('slppe-btn')
         this.removeSprites('draggable')
+        this.removeSprites('bag')
         if (this.readingVideoId && this.onEndsVideo[this.readingVideoId]) {
             this.videoEl.removeEventListener('ended', this.onEndsVideo[this.readingVideoId]);
             delete this.onEndsVideo[this.readingVideoId];
@@ -516,6 +574,12 @@ const MarlenBrando = {
         }
         if (!this.currentGame.catapultes) {
             this.currentGame.catapultes = 0;
+        }
+        if (!this.currentGame.draggableObjects) {
+            this.currentGame.draggableObjects = {};
+        }
+        if (this.currentGame.hasBag === undefined) {
+            this.currentGame.hasBag = false;
         }
     },
     startCountDown: async function () {
@@ -636,7 +700,7 @@ const MarlenBrando = {
                 resolve(img);
             };
             img.addEventListener('load', onLoad);
-            img.src = 'image/catapulte.png';
+            img.src = 'image/objets/catapulte.png';
             img.classList.add("catapulte");
             img.classList.add("cata-" + n);
             const col = (n - 1) % 8;              // 0 → 8
@@ -646,62 +710,200 @@ const MarlenBrando = {
             this.cataEl.appendChild(img);
         });
     },
-    showSprite: function (sprite) {
-        return new Promise((resolve) => {
-            const img = new Image();
-            const onLoad = () => {
-                img.removeEventListener('load', onLoad);
-                resolve(img);
-            };
-            img.addEventListener('load', onLoad);
-            img.src = 'image/' + sprite + '.png';
-            img.classList.add(sprite);
-            img.style.left = "70%";
-            const container = document.getElementById(sprite + "-container");
-            container.appendChild(img);
+    showSprite: async function (sprite) {
+        const canvas = await this.createSpriteCanvas(
+            `image/objets/${sprite}.png`
+        );
+
+        canvas.classList.add(sprite);
+        canvas.style.left = "70%";
+
+        const container = document.getElementById(
+            sprite + "-container"
+        );
+
+        container.appendChild(canvas);
+
+        return canvas;
+    },
+    enableObjectDebug: function () {
+        const tooltip = document.createElement("div");
+        tooltip.id = "object-debug-tooltip";
+        document.body.appendChild(tooltip);
+
+        document.addEventListener("pointermove", (e) => {
+            const element = e.target.closest(".draggable");
+
+            if (element) {
+                tooltip.textContent = element.id;
+                tooltip.style.display = "block";
+
+                tooltip.style.left = `${e.clientX + 15}px`;
+                tooltip.style.top = `${e.clientY - 30}px`;
+            } else {
+                tooltip.style.display = "none";
+            }
         });
     },
     removeSprites: function (sprite) {
         const container = document.getElementById(sprite + "-container").replaceChildren();
     },
-    manageStrawField: async function (count = 10) {
-        const orientations = [-15, 0, 15];
-
-        const source = new Image();
-        source.src = "image/histoire2/paille.png";
-
-        await source.decode();
-
-        // Suppression du fond une seule fois
-        const transparentSrc = this.removeBackground(source);
-
+    showDraggableObjects: async function () {
         const container = document.getElementById("draggable-container");
+        const sprites = [];
 
-        const images = [];
+        for (const [id, data] of Object.entries(
+            this.currentGame.draggableObjects
+        )) {
+            if (data.stepId !== this.currentGame.stepId) continue;
 
-        for (let i = 0; i < count; i++) {
-            const img = new Image();
+            if (this.currentGame.bagContent?.id === id) continue;
 
-            img.classList.add("paille", "draggable");
-            img.draggable = false;
+            if (document.getElementById(id)) continue;
 
-            img.style.top = `${60 + Math.random() * 20}%`;
-            img.style.left = `${20 + Math.random() * 20}%`;
+            const sprite = id.split("-")[0];
 
-            const rotation = orientations[i % orientations.length];
-            img.style.transform = `rotate(${rotation}deg)`;
+            const canvas = await this.createSpriteCanvas(
+                data.src || `image/objets/${sprite}.png`
+            );
 
-            img.src = transparentSrc;
+            canvas.id = id;
+            canvas.draggable = false;
 
-            this.enableDrag(img);
-            container.appendChild(img);
+            canvas.classList.add(sprite, "draggable");
 
-            images.push(img);
+            canvas.style.top = `${data.top}%`;
+            canvas.style.left = `${data.left}%`;
+            canvas.style.transform = `rotate(${data.rotation ?? 0}deg)`;
+
+            this.enableDrag(canvas);
+
+            container.appendChild(canvas);
+
+            sprites.push(canvas);
         }
 
-        await Promise.all(images.map(img => img.decode()));
+        return sprites;
+    },
+    createDraggableObjects: function () {
+        // create 10 bottes de paille
+        for (let i = 0; i < 10; i++) {
+            const orientations = [-60, 0, 60];
+            const id = 'paille-' + i;
 
-        return images;
+            // Création des données si l'objet n'existe pas encore
+            if (!this.currentGame.draggableObjects[id]) {
+                this.currentGame.draggableObjects[id] = {
+                    stepId: "champ-1",
+                    top: 60 + Math.random() * 20,
+                    left: 20 + Math.random() * 20,
+                    rotation: orientations[i % orientations.length],
+                    inBag: false,
+                    src: "image/objets/paille.png"
+                };
+            }
+        }
+    },
+    attachBag: async function (zoneId) {
+        this.currentGame.bagContent ??= {};
+
+        if (!document.querySelector(
+            "#attached-bag-container .attached-bag"
+        )) {
+            await this.showSprite("attached-bag");
+        }
+
+        if (zoneId) {
+            this.removeSprites("bag");
+            document.getElementById(zoneId)?.remove();
+        }
+
+        const content = this.currentGame.bagContent;
+
+        if (!content.id) {
+            this.saveGameInLS();
+            return;
+        }
+
+        const data = this.currentGame.draggableObjects[content.id];
+
+        if (!data) return;
+
+        const sprite = content.id.split("-")[0];
+
+        let canvas = document.getElementById(content.id);
+
+        if (!canvas) {
+            canvas = await this.createSpriteCanvas(
+                data.src || `image/objets/${sprite}.png`
+            );
+
+            canvas.id = content.id;
+            canvas.draggable = false;
+
+            canvas.classList.add(sprite, "draggable");
+
+            this.enableDrag(canvas);
+        }
+
+        if (this.snapToBag(canvas)) {
+            data.inBag = true;
+        }
+
+        this.saveGameInLS();
+    },
+    getBagDropZone: function () {
+        const bag = document.querySelector(
+            "#attached-bag-container .attached-bag"
+        );
+
+        if (!bag) return null;
+
+        const container = bag.parentElement;
+        const bagRect = bag.getBoundingClientRect();
+        const containerRect = container.getBoundingClientRect();
+
+        if (!containerRect.width || !containerRect.height) {
+            return null;
+        }
+
+        const x = bagRect.left + 155 / 470 * bagRect.width;
+        const y = bagRect.top + 155 / 510 * bagRect.height;
+
+        const width = 155 / 470 * bagRect.width * 1.5;
+        const height = 155 / 510 * bagRect.height * 1.5;
+
+        return {
+            container: container,
+
+            x: x,
+            y: y,
+            width: width,
+            height: height,
+
+            style: {
+                left: `${(x - containerRect.left) / containerRect.width * 100}%`,
+                top: `${(y - containerRect.top) / containerRect.height * 100}%`,
+                width: `${width / containerRect.width * 100}%`,
+                height: `${height / containerRect.height * 100}%`
+            }
+        };
+    },
+    snapToBag: function (element) {
+        const zone = this.getBagDropZone();
+
+        if (!zone) return false;
+
+        zone.container.appendChild(element);
+
+        Object.assign(element.style, zone.style);
+
+        element.style.objectFit = "contain";
+        element.style.transform = "none";
+
+        element.classList.add("in-bag");
+
+        return true;
     },
     removeBackground: function (img) {
         const canvas = document.createElement("canvas");
@@ -720,7 +922,6 @@ const MarlenBrando = {
         );
 
         const data = imageData.data;
-        let removedPixels = 0;
 
         for (let i = 0; i < data.length; i += 4) {
             const r = data[i];
@@ -730,28 +931,82 @@ const MarlenBrando = {
             const max = Math.max(r, g, b);
             const min = Math.min(r, g, b);
 
-            // Détection des nuances de gris et de blanc
             if (max - min < 40 && min > 100) {
                 data[i + 3] = 0;
-                removedPixels++;
             }
         }
 
         ctx.putImageData(imageData, 0, 0);
 
-        return canvas.toDataURL("image/png");
+        return canvas;
+    },
+    createSpriteCanvas: async function (src) {
+        this.spriteCache ??= {};
+
+        if (!this.spriteCache[src]) {
+            const img = new Image();
+
+            img.src = src;
+            await img.decode();
+
+            this.spriteCache[src] = this.removeBackground(img);
+        }
+
+        const source = this.spriteCache[src];
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = source.width;
+        canvas.height = source.height;
+
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(source, 0, 0);
+
+        return canvas;
     },
     enableDrag: function (element) {
         let offsetX = 0;
         let offsetY = 0;
         let activePointer = null;
+        let initialStyle = "";
+        let startedInBag = false;
 
+        const dropZone = document.getElementById("bag-drop-zone");
+
+        const getCollision = (zone) => {
+            if (!zone) return false;
+
+            const rect = element.getBoundingClientRect();
+
+            return (
+                rect.left < zone.x + zone.width &&
+                rect.right > zone.x &&
+                rect.top < zone.y + zone.height &&
+                rect.bottom > zone.y
+            );
+        };
+
+        const canDropInBag = () => {
+            const id = this.currentGame.bagContent?.id;
+
+            return !id || id === element.id;
+        };
+
+        // Début du déplacement
         element.addEventListener("pointerdown", (e) => {
             if (activePointer !== null) return;
+            if (this.activeDraggedObject) return;
 
             e.preventDefault();
 
+            this.activeDraggedObject = element;
+
             activePointer = e.pointerId;
+
+            initialStyle = element.style.cssText;
+
+            startedInBag =
+                this.currentGame.bagContent?.id === element.id;
 
             const container = element.parentElement;
             const rect = container.getBoundingClientRect();
@@ -766,6 +1021,7 @@ const MarlenBrando = {
             element.classList.add("dragging");
         });
 
+        // Déplacement
         element.addEventListener("pointermove", (e) => {
             if (e.pointerId !== activePointer) return;
 
@@ -776,18 +1032,121 @@ const MarlenBrando = {
 
             element.style.left = `${x * 100}%`;
             element.style.top = `${y * 100}%`;
+
+            dropZone.style.display = "none";
+
+            if (!this.currentGame.hasBag) return;
+
+            const zone = this.getBagDropZone();
+
+            if (!zone) return;
+
+            Object.assign(dropZone.style, zone.style);
+
+            const collision = getCollision(zone);
+
+            dropZone.style.display =
+                collision && canDropInBag() ? "block" : "none";
         });
 
+        // Fin du déplacement
         const stopDrag = (e) => {
             if (e.pointerId !== activePointer) return;
 
             activePointer = null;
+            this.activeDraggedObject = null;
+
             element.classList.remove("dragging");
+
+            dropZone.style.display = "none";
+
+            const data = this.currentGame.draggableObjects?.[element.id];
+
+            if (!data) return;
+
+            // Annulation du déplacement
+            if (e.type !== "pointerup") {
+                element.style.cssText = initialStyle;
+                return;
+            }
+
+            const zone = this.currentGame.hasBag
+                ? this.getBagDropZone()
+                : null;
+
+            const collision = getCollision(zone);
+
+            // Dépôt dans le sac
+            if (collision && canDropInBag()) {
+
+                if (this.snapToBag(element)) {
+                    this.currentGame.bagContent = {
+                        id: element.id
+                    };
+
+                    data.inBag = true;
+                    this.saveGameInLS();
+                    return;
+                }
+            }
+
+            // Dépôt dans la scène
+            const container = document.getElementById(
+                "draggable-container"
+            );
+
+            if (element.parentElement !== container) {
+                this.moveToContainer(element, container);
+            }
+
+            element.style.removeProperty("width");
+            element.style.removeProperty("height");
+            element.style.removeProperty("object-fit");
+
+            element.classList.remove("in-bag");
+
+            // Nouvelle orientation à la sortie du sac
+            if (startedInBag) {
+                const orientations = [-60, 0, 60];
+
+                data.rotation = orientations[
+                    Math.floor(Math.random() * orientations.length)
+                ];
+            }
+
+            element.style.transform = `rotate(${data.rotation ?? 0}deg)`;
+
+            // Vider le sac uniquement si cet objet en provient
+            if (this.currentGame.bagContent?.id === element.id) {
+                this.currentGame.bagContent = {};
+            }
+
+            data.inBag = false;
+            data.stepId = this.currentGame.stepId;
+            data.top = parseFloat(element.style.top);
+            data.left = parseFloat(element.style.left);
+
+            this.saveGameInLS();
         };
 
         element.addEventListener("pointerup", stopDrag);
         element.addEventListener("pointercancel", stopDrag);
         element.addEventListener("lostpointercapture", stopDrag);
+    },
+    moveToContainer: function (element, container) {
+        const elementRect = element.getBoundingClientRect();
+        const containerRect = container.getBoundingClientRect();
+
+        const left = (elementRect.left - containerRect.left)
+            / containerRect.width * 100;
+
+        const top = (elementRect.top - containerRect.top)
+            / containerRect.height * 100;
+
+        container.appendChild(element);
+
+        element.style.left = `${left}%`;
+        element.style.top = `${top}%`;
     },
     fadeOutAndStop: function (id, ms = 1200) {
         if (!this.audioEl(id)) return;
@@ -2101,13 +2460,27 @@ const MarlenBrando = {
                 class: "QQR-3"
             }],
             clickZones: [{
-                'toStep': "champ-2",
+                'toStep': "age-indus",
                 'type': 'arrow',
                 'pos': {
                     'left': 71.5,
                     'top': 89,
                     'width': 24,
                     'height': 9
+                }
+            }]
+        }, {
+            id: "age-indus",
+            img: "histoire2/age-indus.png",
+            clickZones: [{
+                'toStep': null,
+                'pickUpBag': true,
+                'type': 'square',
+                'pos': {
+                    'left': 32.5,
+                    'top': 40,
+                    'width': 33,
+                    'height': 22
                 }
             }]
         }]
