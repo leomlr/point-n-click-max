@@ -24,8 +24,7 @@ const MARLENE_STEPS = [
                 'height': 9.5
             }
         }]
-    },
-    {
+    }, {
         id: "m-9",
         img: "9.png",
         ambiance: "Attente.mp3",

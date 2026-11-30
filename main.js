@@ -158,7 +158,7 @@ const MarlenBrando = {
                 resolve(img);
             };
             img.addEventListener('load', onLoad);
-            img.src = 'image/' + src;
+            img.src = 'media/image/' + src;
             if (overlay) {
                 img.classList.add("gif-overlay");
                 img.classList.add(overlay.class ? overlay.class : "");
@@ -173,7 +173,7 @@ const MarlenBrando = {
         this.gameContainer.appendChild(zone);
 
         zone.onclick = async () => {
-            if (this.currentGame.stepId == "village-6" && clickZone.toStep == "champ-1" && !this.adminMode) {
+            if (this.currentGame.stepId == "village-6" && !this.adminMode) {
                 return;
             }
             if (clickZone.reset) {
@@ -326,7 +326,7 @@ const MarlenBrando = {
             }
         }
         if (step.ambiance) {
-            const src = 'audio/' + step.ambiance;
+            const src = 'media/audio/' + step.ambiance;
             const audioEl = this.audioEl(this.nextAmbianceEl);
             if (audioEl && !audioEl.src.endsWith(src)) {
                 this.fadeOutAndStop(this.nextAmbianceEl);
@@ -342,7 +342,7 @@ const MarlenBrando = {
             this.fadeOutAndStop(this.nextAmbianceEl);
         }
         if (step.sound) {
-            const src = 'audio/' + step.sound;
+            const src = 'media/audio/' + step.sound;
             const audioEl = this.audioEl(this.nextShortEl);
             if (audioEl && !audioEl.src.endsWith(src)) {
                 this.fadeOutAndStop(this.nextShortEl);
@@ -366,6 +366,10 @@ const MarlenBrando = {
             this.currentGame.saveStepId = id;
         }
         this.currentGame.stepId = step.id;
+        if (this.isArrivingToGame && step.video && step.atEndStep) {
+            this.isArrivingToGame = false;
+            return await this.onVideoEnd(step);
+        }
         // show image
         if (!step.img && !step.video) {
             console.error("Unable to find image: " + id + " for player " + this.currentGame.player);
@@ -628,10 +632,7 @@ const MarlenBrando = {
             };
             this.videoEl.addEventListener('ended', this.onEndsVideo[step.id]);
         }
-        if (this.isArrivingToGame && step.video) {
-            return await this.onVideoEnd(step);
-        }
-        this.videoEl.src = "video/" + step.video;
+        this.videoEl.src = "media/video/" + step.video;
         this.videoEl.style.display = "block";
         this.videoEl.classList.add("video-" + step.id);
         this.videoEl.autoplay = true;
@@ -671,16 +672,18 @@ const MarlenBrando = {
         this.videoEl.classList.remove(this.videoEl.classList[1]);
     },
     onVideoEnd: async function (step) {
-        if (step) {
-            this.videoEl.style.display = 'none';
-            this.videoEl.removeEventListener('ended', this.onEndsVideo[step.id]);
+        if (!step?.atEndStep) return;
+        this.videoEl.style.display = "none";
+        const handler = this.onEndsVideo[step.id];
+        if (handler) {
+            this.videoEl.removeEventListener("ended", handler);
             delete this.onEndsVideo[step.id];
-            this.imageEl.src = "";
-            if (step.atEndPath) {
-                this.currentGame.path = step.atEndPath;
-            }
-            await this.applyStep(step.atEndStep);
         }
+        this.imageEl.src = "";
+        if (step.atEndPath) {
+            this.currentGame.path = step.atEndPath;
+        }
+        return await this.applyStep(step.atEndStep);
     },
     managingCatapultes: function (incrementor) {
         const n = document.querySelectorAll('.catapulte').length;
@@ -702,7 +705,7 @@ const MarlenBrando = {
                 resolve(img);
             };
             img.addEventListener('load', onLoad);
-            img.src = 'image/objets/catapulte.png';
+            img.src = 'media/objets/catapulte.png';
             img.classList.add("catapulte");
             img.classList.add("cata-" + n);
             const col = (n - 1) % 8;              // 0 → 8
@@ -714,7 +717,7 @@ const MarlenBrando = {
     },
     showSprite: async function (sprite) {
         const canvas = await this.createSpriteCanvas(
-            `image/objets/${sprite}.png`
+            `media/objets/${sprite}.png`
         );
 
         canvas.classList.add(sprite);
@@ -766,7 +769,7 @@ const MarlenBrando = {
             const sprite = id.split("-")[0];
 
             const canvas = await this.createSpriteCanvas(
-                data.src || `image/objets/${sprite}.png`
+                data.src || `media/objets/${sprite}.png`
             );
 
             canvas.id = id;
@@ -796,12 +799,12 @@ const MarlenBrando = {
             // Création des données si l'objet n'existe pas encore
             if (!this.currentGame.draggableObjects[id]) {
                 this.currentGame.draggableObjects[id] = {
-                    stepId: "champ-1",
+                    stepId: "m2-24",
                     top: 60 + Math.random() * 20,
                     left: 20 + Math.random() * 20,
                     rotation: orientations[i % orientations.length],
                     inBag: false,
-                    src: "image/objets/paille.png"
+                    src: "media/objets/paille.png"
                 };
             }
         }
@@ -837,7 +840,7 @@ const MarlenBrando = {
 
         if (!canvas) {
             canvas = await this.createSpriteCanvas(
-                data.src || `image/objets/${sprite}.png`
+                data.src || `media/objets/${sprite}.png`
             );
 
             canvas.id = content.id;
@@ -2373,6 +2376,8 @@ const MarlenBrando = {
         ],
         brandon: BRANDON_STEPS,
         marlene: MARLENE_STEPS,
+        zblugzor2: ZBLUGZOR_2_STEPS,
+        marlene2: MARLENE_2_STEPS,
         village: [{
             id: "village-1",
             img: "histoire2/1.png",
@@ -2445,13 +2450,142 @@ const MarlenBrando = {
             img: "histoire2/6.png",
             sound: "hyper_suspens.mp3",
             clickZones: [{
-                'toStep': "champ-1",
+                'toStep': "village-7",
                 'type': 'arrow',
                 'pos': {
                     'left': 71.5,
                     'top': 89,
                     'width': 24,
                     'height': 9
+                }
+            }]
+        }, {
+            id: "village-7",
+            img: "histoire2/7.png",
+            video: "JT scandale village de noel compressed.mp4",
+            loopVideo: true,
+            atEndStep: "village-8",
+            clickZones: [{
+                'toStep': "village-8",
+                'type': 'arrow',
+                'pos': {
+                    'left': 72.5,
+                    'top': 89,
+                    'width': 24,
+                    'height': 8
+                }
+            }]
+        }, {
+            id: "village-8",
+            img: "histoire2/8.png",
+            clickZones: [{
+                'toStep': "village-9",
+                'type': 'arrow',
+                'pos': {
+                    'left': 73,
+                    'top': 89.5,
+                    'width': 24,
+                    'height': 9
+                }
+            }]
+        }, {
+            id: "village-9",
+            img: "histoire2/9.png",
+            clickZones: [{
+                'toStep': "village-10",
+                'type': 'arrow',
+                'pos': {
+                    'left': 71.5,
+                    'top': 88,
+                    'width': 24,
+                    'height': 9
+                }
+            }]
+        }, {
+            id: "village-10",
+            img: "histoire2/10.png",
+            clickZones: [{
+                'toStep': "village-11",
+                'type': 'arrow',
+                'pos': {
+                    'left': 71.5,
+                    'top': 89,
+                    'width': 24,
+                    'height': 9
+                }
+            }]
+        }, {
+            id: "village-11",
+            img: "histoire2/11.png",
+            clickZones: [{
+                'toStep': "village-12",
+                'type': 'arrow',
+                'pos': {
+                    'left': 71.5,
+                    'top': 89,
+                    'width': 24,
+                    'height': 9
+                }
+            }]
+        }, {
+            id: "village-12",
+            img: "histoire2/12.png",
+            clickZones: [{
+                'toStep': "village-13",
+                'type': 'arrow',
+                'pos': {
+                    'left': 72,
+                    'top': 90,
+                    'width': 24,
+                    'height': 9
+                }
+            }]
+        }, {
+            id: "village-13",
+            img: "histoire2/13.png",
+            clickZones: [{
+                'toStep': "player-select-2",
+                'type': 'square',
+                'pos': {
+                    'left': 33.5,
+                    'top': 29,
+                    'width': 31,
+                    'height': 18
+                }
+            }, {
+                'toStep': "rien",
+                'type': 'square',
+                'pos': {
+                    'left': 33.5,
+                    'top': 54,
+                    'width': 31,
+                    'height': 16
+                }
+            }]
+        }, {
+            id: "player-select-2",
+            img: "histoire2/14.png",
+            ambiance: "Attente.mp3",
+            clickZones: [{
+                'path': 'zblugzor2',
+                'toStep': "zz2-15",
+                'type': 'oval',
+                'pos': {
+                    'left': 2,
+                    'top': 67.5,
+                    'width': 37,
+                    'aspect-ratio': 2 / 1
+
+                }
+            }, {
+                'path': 'marlene2',
+                'toStep': "m2-20",
+                'type': 'oval',
+                'pos': {
+                    'left': 50,
+                    'top': 86,
+                    'width': 38,
+                    'aspect-ratio': 2 / 1
                 }
             }]
         }, {
