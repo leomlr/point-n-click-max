@@ -24,16 +24,15 @@ const MarlenBrando = {
     _fadeOutRaf: {},
     sleep_ms: (ms) => new Promise(resolve => setTimeout(resolve, ms)),
     init: async function () {
+
         const params = new URLSearchParams(window.location.search);
         this.adminMode = params.get("admin") === "1" || params.get("admin") === 1;
-        if (this.adminMode) {
-            this.enableObjectDebug();
-        }
+
         this.totalSteps = this.getTotalSteps();
         this.isArrivingToGame = true;
         this.getGameFromLS();
 
-        this.createDraggableObjects();
+        this.Objects.init(this.currentGame, this.adminMode);
 
         await this.initAdventure(params.get("adventure"));
     },
@@ -97,9 +96,6 @@ const MarlenBrando = {
                     }
                     this.addClickableZone(newClickZone, followingSteps);
                 }
-            }
-            if (this.adminMode) {
-                this.showSprite('slppe-btn');
             }
         } else {
             return await this.applyStep(this.currentGame.stepId, false, followingSteps);
@@ -191,9 +187,8 @@ const MarlenBrando = {
             if (clickZone.pickUpBag) {
                 if (!this.currentGame.hasBag) {
                     this.currentGame.hasBag = true;
-                    await this.attachBag(zone.id);
+                    return await this.applyStep('m2-31');
                 }
-                return;
             }
             if (clickZone.isBack) {
                 clearInterval(this.intervalId);
@@ -389,7 +384,7 @@ const MarlenBrando = {
         // add click zones
         if (step.clickZones) {
             for (const newClickZone of step.clickZones) {
-                if (step.id == 'age-indus' && this.currentGame.hasBag) {
+                if (step.id == 'm2-30' && this.currentGame.hasBag && newClickZone.pickUpBag) {
                     continue;
                 }
                 this.addClickableZone(newClickZone, followingSteps);
@@ -465,17 +460,25 @@ const MarlenBrando = {
             if (step.id == "piscine-1") {
                 this.currentGame.tickets -= 1;
             }
-            if (step.id == "SLPPE-corridor") {
-                this.showSprite('miroir');
+            if (this.adminMode && step.id == "SLPPE-corridor") {
+                this.Objects.showSprite('miroir');
             }
         }
-        if (step.id == "age-indus" && !this.currentGame.hasBag) {
-            this.showSprite('bag');
+        if (step.id == "m2-30" && !this.currentGame.hasBag) {
+            this.Objects.showSprite('bag');
         }
-        if (this.currentGame.hasBag && !document.querySelector("#attached-bag-container .attached-bag")) {
-            await this.attachBag();
+        const bagContainer = document.getElementById("attached-bag-container");
+
+        if (step.hideBag || !this.currentGame.hasBag) {
+            bagContainer.style.display = "none";
+        } else {
+            bagContainer.style.display = "";
+
+            if (!bagContainer.querySelector(".attached-bag")) {
+                await this.Objects.attachBag();
+            }
         }
-        await this.showDraggableObjects();
+        await this.Objects.showDraggableObjects();
     },
     createZone: function (id, clickZone) {
         if (!id) {
@@ -532,10 +535,11 @@ const MarlenBrando = {
         });
     },
     removeElementsFromPreviousStep: function () {
-        this.removeSprites('miroir')
-        this.removeSprites('slppe-btn')
-        this.removeSprites('draggable')
-        this.removeSprites('bag')
+        if (this.adminMode) {
+            this.Objects.removeSprites('miroir');
+        }
+        this.Objects.removeSprites('draggable');
+        this.Objects.removeSprites('bag');
         if (this.readingVideoId && this.onEndsVideo[this.readingVideoId]) {
             this.videoEl.removeEventListener('ended', this.onEndsVideo[this.readingVideoId]);
             delete this.onEndsVideo[this.readingVideoId];
@@ -715,444 +719,6 @@ const MarlenBrando = {
             this.cataEl.appendChild(img);
         });
     },
-    showSprite: async function (sprite) {
-        const canvas = await this.createSpriteCanvas(
-            `media/objets/${sprite}.png`
-        );
-
-        canvas.classList.add(sprite);
-        canvas.style.left = "70%";
-
-        const container = document.getElementById(
-            sprite + "-container"
-        );
-
-        container.appendChild(canvas);
-
-        return canvas;
-    },
-    enableObjectDebug: function () {
-        const tooltip = document.createElement("div");
-        tooltip.id = "object-debug-tooltip";
-        document.body.appendChild(tooltip);
-
-        document.addEventListener("pointermove", (e) => {
-            const element = e.target.closest(".draggable");
-
-            if (element) {
-                tooltip.textContent = element.id;
-                tooltip.style.display = "block";
-
-                tooltip.style.left = `${e.clientX + 15}px`;
-                tooltip.style.top = `${e.clientY - 30}px`;
-            } else {
-                tooltip.style.display = "none";
-            }
-        });
-    },
-    removeSprites: function (sprite) {
-        const container = document.getElementById(sprite + "-container").replaceChildren();
-    },
-    showDraggableObjects: async function () {
-        const container = document.getElementById("draggable-container");
-        const sprites = [];
-
-        for (const [id, data] of Object.entries(
-            this.currentGame.draggableObjects
-        )) {
-            if (data.stepId !== this.currentGame.stepId) continue;
-
-            if (this.currentGame.bagContent?.id === id) continue;
-
-            if (document.getElementById(id)) continue;
-
-            const sprite = id.split("-")[0];
-
-            const canvas = await this.createSpriteCanvas(
-                data.src || `media/objets/${sprite}.png`
-            );
-
-            canvas.id = id;
-            canvas.draggable = false;
-
-            canvas.classList.add(sprite, "draggable");
-
-            canvas.style.top = `${data.top}%`;
-            canvas.style.left = `${data.left}%`;
-            canvas.style.transform = `rotate(${data.rotation ?? 0}deg)`;
-
-            this.enableDrag(canvas);
-
-            container.appendChild(canvas);
-
-            sprites.push(canvas);
-        }
-
-        return sprites;
-    },
-    createDraggableObjects: function () {
-        // create 10 bottes de paille
-        for (let i = 0; i < 10; i++) {
-            const orientations = [-60, 0, 60];
-            const id = 'paille-' + i;
-
-            // Création des données si l'objet n'existe pas encore
-            if (!this.currentGame.draggableObjects[id]) {
-                this.currentGame.draggableObjects[id] = {
-                    stepId: "m2-24",
-                    top: 60 + Math.random() * 20,
-                    left: 20 + Math.random() * 20,
-                    rotation: orientations[i % orientations.length],
-                    inBag: false,
-                    src: "media/objets/paille.png"
-                };
-            }
-        }
-    },
-    attachBag: async function (zoneId) {
-        this.currentGame.bagContent ??= {};
-
-        if (!document.querySelector(
-            "#attached-bag-container .attached-bag"
-        )) {
-            await this.showSprite("attached-bag");
-        }
-
-        if (zoneId) {
-            this.removeSprites("bag");
-            document.getElementById(zoneId)?.remove();
-        }
-
-        const content = this.currentGame.bagContent;
-
-        if (!content.id) {
-            this.saveGameInLS();
-            return;
-        }
-
-        const data = this.currentGame.draggableObjects[content.id];
-
-        if (!data) return;
-
-        const sprite = content.id.split("-")[0];
-
-        let canvas = document.getElementById(content.id);
-
-        if (!canvas) {
-            canvas = await this.createSpriteCanvas(
-                data.src || `media/objets/${sprite}.png`
-            );
-
-            canvas.id = content.id;
-            canvas.draggable = false;
-
-            canvas.classList.add(sprite, "draggable");
-
-            this.enableDrag(canvas);
-        }
-
-        if (this.snapToBag(canvas)) {
-            data.inBag = true;
-        }
-
-        this.saveGameInLS();
-    },
-    getBagDropZone: function () {
-        const bag = document.querySelector(
-            "#attached-bag-container .attached-bag"
-        );
-
-        if (!bag) return null;
-
-        const container = bag.parentElement;
-        const bagRect = bag.getBoundingClientRect();
-        const containerRect = container.getBoundingClientRect();
-
-        if (!containerRect.width || !containerRect.height) {
-            return null;
-        }
-
-        const x = bagRect.left + 155 / 470 * bagRect.width;
-        const y = bagRect.top + 155 / 510 * bagRect.height;
-
-        const width = 155 / 470 * bagRect.width * 1.5;
-        const height = 155 / 510 * bagRect.height * 1.5;
-
-        return {
-            container: container,
-
-            x: x,
-            y: y,
-            width: width,
-            height: height,
-
-            style: {
-                left: `${(x - containerRect.left) / containerRect.width * 100}%`,
-                top: `${(y - containerRect.top) / containerRect.height * 100}%`,
-                width: `${width / containerRect.width * 100}%`,
-                height: `${height / containerRect.height * 100}%`
-            }
-        };
-    },
-    snapToBag: function (element) {
-        const zone = this.getBagDropZone();
-
-        if (!zone) return false;
-
-        zone.container.appendChild(element);
-
-        Object.assign(element.style, zone.style);
-
-        element.style.objectFit = "contain";
-        element.style.transform = "none";
-
-        element.classList.add("in-bag");
-
-        return true;
-    },
-    removeBackground: function (img) {
-        const canvas = document.createElement("canvas");
-
-        canvas.width = img.naturalWidth;
-        canvas.height = img.naturalHeight;
-
-        const ctx = canvas.getContext("2d", {
-            willReadFrequently: true
-        });
-
-        ctx.drawImage(img, 0, 0);
-
-        const imageData = ctx.getImageData(
-            0, 0, canvas.width, canvas.height
-        );
-
-        const data = imageData.data;
-
-        for (let i = 0; i < data.length; i += 4) {
-            const r = data[i];
-            const g = data[i + 1];
-            const b = data[i + 2];
-
-            const max = Math.max(r, g, b);
-            const min = Math.min(r, g, b);
-
-            if (max - min < 40 && min > 100) {
-                data[i + 3] = 0;
-            }
-        }
-
-        ctx.putImageData(imageData, 0, 0);
-
-        return canvas;
-    },
-    createSpriteCanvas: async function (src) {
-        this.spriteCache ??= {};
-
-        if (!this.spriteCache[src]) {
-            const img = new Image();
-
-            img.src = src;
-            await img.decode();
-
-            this.spriteCache[src] = this.removeBackground(img);
-        }
-
-        const source = this.spriteCache[src];
-
-        const canvas = document.createElement("canvas");
-
-        canvas.width = source.width;
-        canvas.height = source.height;
-
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(source, 0, 0);
-
-        return canvas;
-    },
-    enableDrag: function (element) {
-        let offsetX = 0;
-        let offsetY = 0;
-        let activePointer = null;
-        let initialStyle = "";
-        let startedInBag = false;
-
-        const dropZone = document.getElementById("bag-drop-zone");
-
-        const getCollision = (zone) => {
-            if (!zone) return false;
-
-            const rect = element.getBoundingClientRect();
-
-            return (
-                rect.left < zone.x + zone.width &&
-                rect.right > zone.x &&
-                rect.top < zone.y + zone.height &&
-                rect.bottom > zone.y
-            );
-        };
-
-        const canDropInBag = () => {
-            const id = this.currentGame.bagContent?.id;
-
-            return !id || id === element.id;
-        };
-
-        // Début du déplacement
-        element.addEventListener("pointerdown", (e) => {
-            if (activePointer !== null) return;
-            if (this.activeDraggedObject) return;
-
-            e.preventDefault();
-
-            this.activeDraggedObject = element;
-
-            activePointer = e.pointerId;
-
-            initialStyle = element.style.cssText;
-
-            startedInBag =
-                this.currentGame.bagContent?.id === element.id;
-
-            const container = element.parentElement;
-            const rect = container.getBoundingClientRect();
-
-            offsetX = e.clientX - rect.left
-                - element.offsetLeft * rect.width / container.clientWidth;
-
-            offsetY = e.clientY - rect.top
-                - element.offsetTop * rect.height / container.clientHeight;
-
-            element.setPointerCapture(e.pointerId);
-            element.classList.add("dragging");
-        });
-
-        // Déplacement
-        element.addEventListener("pointermove", (e) => {
-            if (e.pointerId !== activePointer) return;
-
-            const rect = element.parentElement.getBoundingClientRect();
-
-            const x = (e.clientX - rect.left - offsetX) / rect.width;
-            const y = (e.clientY - rect.top - offsetY) / rect.height;
-
-            element.style.left = `${x * 100}%`;
-            element.style.top = `${y * 100}%`;
-
-            dropZone.style.display = "none";
-
-            if (!this.currentGame.hasBag) return;
-
-            const zone = this.getBagDropZone();
-
-            if (!zone) return;
-
-            Object.assign(dropZone.style, zone.style);
-
-            const collision = getCollision(zone);
-
-            dropZone.style.display =
-                collision && canDropInBag() ? "block" : "none";
-        });
-
-        // Fin du déplacement
-        const stopDrag = (e) => {
-            if (e.pointerId !== activePointer) return;
-
-            activePointer = null;
-            this.activeDraggedObject = null;
-
-            element.classList.remove("dragging");
-
-            dropZone.style.display = "none";
-
-            const data = this.currentGame.draggableObjects?.[element.id];
-
-            if (!data) return;
-
-            // Annulation du déplacement
-            if (e.type !== "pointerup") {
-                element.style.cssText = initialStyle;
-                return;
-            }
-
-            const zone = this.currentGame.hasBag
-                ? this.getBagDropZone()
-                : null;
-
-            const collision = getCollision(zone);
-
-            // Dépôt dans le sac
-            if (collision && canDropInBag()) {
-
-                if (this.snapToBag(element)) {
-                    this.currentGame.bagContent = {
-                        id: element.id
-                    };
-
-                    data.inBag = true;
-                    this.saveGameInLS();
-                    return;
-                }
-            }
-
-            // Dépôt dans la scène
-            const container = document.getElementById(
-                "draggable-container"
-            );
-
-            if (element.parentElement !== container) {
-                this.moveToContainer(element, container);
-            }
-
-            element.style.removeProperty("width");
-            element.style.removeProperty("height");
-            element.style.removeProperty("object-fit");
-
-            element.classList.remove("in-bag");
-
-            // Nouvelle orientation à la sortie du sac
-            if (startedInBag) {
-                const orientations = [-60, 0, 60];
-
-                data.rotation = orientations[
-                    Math.floor(Math.random() * orientations.length)
-                ];
-            }
-
-            element.style.transform = `rotate(${data.rotation ?? 0}deg)`;
-
-            // Vider le sac uniquement si cet objet en provient
-            if (this.currentGame.bagContent?.id === element.id) {
-                this.currentGame.bagContent = {};
-            }
-
-            data.inBag = false;
-            data.stepId = this.currentGame.stepId;
-            data.top = parseFloat(element.style.top);
-            data.left = parseFloat(element.style.left);
-
-            this.saveGameInLS();
-        };
-
-        element.addEventListener("pointerup", stopDrag);
-        element.addEventListener("pointercancel", stopDrag);
-        element.addEventListener("lostpointercapture", stopDrag);
-    },
-    moveToContainer: function (element, container) {
-        const elementRect = element.getBoundingClientRect();
-        const containerRect = container.getBoundingClientRect();
-
-        const left = (elementRect.left - containerRect.left)
-            / containerRect.width * 100;
-
-        const top = (elementRect.top - containerRect.top)
-            / containerRect.height * 100;
-
-        container.appendChild(element);
-
-        element.style.left = `${left}%`;
-        element.style.top = `${top}%`;
-    },
     fadeOutAndStop: function (id, ms = 1200) {
         if (!this.audioEl(id)) return;
         if (this.audioEl(id).paused) return;
@@ -1299,6 +865,7 @@ const MarlenBrando = {
                 id: "player-select",
                 img: "7.png",
                 ambiance: "Attente.mp3",
+                hideBag: true,
                 clickZones: [{
                     'path': 'marlene',
                     'toStep': "m-9",
@@ -2095,6 +1662,7 @@ const MarlenBrando = {
                 playbackRate: 0.1,
                 atEndStep: "start-1",
                 atEndPath: "starter",
+                hideBag: true,
                 clickZones: []
             }, {
                 id: "oubliettes",
@@ -2543,6 +2111,7 @@ const MarlenBrando = {
         }, {
             id: "village-13",
             img: "histoire2/13.png",
+            hideBag: true,
             clickZones: [{
                 'toStep': "player-select-2",
                 'type': 'square',
@@ -2566,6 +2135,7 @@ const MarlenBrando = {
             id: "player-select-2",
             img: "histoire2/14.png",
             ambiance: "Attente.mp3",
+            hideBag: true,
             clickZones: [{
                 'path': 'zblugzor2',
                 'toStep': "zz2-15",
@@ -2588,64 +2158,6 @@ const MarlenBrando = {
                     'aspect-ratio': 2 / 1
                 }
             }]
-        }, {
-            id: "champ-1",
-            img: "histoire2/champ.png",
-            gif: [{
-                src: "QQR_leo.gif",
-                class: "QQR-3"
-            }],
-            clickZones: [{
-                'toStep': "age-indus",
-                'type': 'arrow',
-                'pos': {
-                    'left': 71.5,
-                    'top': 89,
-                    'width': 24,
-                    'height': 9
-                }
-            }]
-        }, {
-            id: "age-indus",
-            img: "histoire2/age-indus.png",
-            clickZones: [{
-                'toStep': null,
-                'pickUpBag': true,
-                'type': 'square',
-                'pos': {
-                    'left': 32.5,
-                    'top': 40,
-                    'width': 33,
-                    'height': 22
-                }
-            }]
         }]
     },
 }
-
-MarlenBrando.init();
-
-window.addEventListener('resize', () => {
-    if (MarlenBrando && typeof MarlenBrando.resizeTextLabel === 'function') {
-        MarlenBrando.resizeTextLabel();
-    }
-});
-
-window.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === 'visible') {
-        MarlenBrando.fadeInAndPlay(MarlenBrando.nextAmbianceEl);
-    } else {
-        for (const fade in MarlenBrando._fadeInRaf) {
-            cancelAnimationFrame(MarlenBrando._fadeInRaf[fade]);
-        }
-        for (const fade in MarlenBrando._fadeOutRaf) {
-            cancelAnimationFrame(MarlenBrando._fadeOutRaf[fade]);
-        }
-        if (MarlenBrando.audioEl(MarlenBrando.nextAmbianceEl)) {
-            MarlenBrando.audioEl(MarlenBrando.nextAmbianceEl).pause();
-        }
-        if (MarlenBrando.audioEl(MarlenBrando.nextShortEl)) {
-            MarlenBrando.audioEl(MarlenBrando.nextShortEl).pause();
-        }
-    }
-});
