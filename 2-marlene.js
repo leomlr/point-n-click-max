@@ -169,258 +169,6 @@ const MARLENE_2_STEPS = [
             }
         }]
     }, {
-        id: "m2-35",
-        img: "histoire2/35.png",
-        clickZones: [{
-            'toStep': "m2-36",
-            'type': 'arrow',
-            'pos': DOWNSTAIR_ARROW
-        }, {
-            'toStep': "m2-28",
-            'type': 'arrow',
-            'pos': UPSTAIR_ARROW
-        }, {
-            'toStep': "m2-51",
-            'type': 'square',
-            'pos': STAIRS_DOOR
-        }]
-    }, {
-        id: "m2-36",
-        img: "histoire2/36.png",
-        clickZones: [{
-            'toStep': "m2-37",
-            'type': 'arrow',
-            'pos': DOWNSTAIR_ARROW
-        }, {
-            'toStep': "m2-35",
-            'type': 'arrow',
-            'pos': UPSTAIR_ARROW
-        }, {
-            'toStep': "m2-53",
-            'type': 'square',
-            'pos': STAIRS_DOOR
-        }]
-    }, {
-        id: "m2-37",
-        img: "histoire2/37.png",
-        clickZones: [{
-            'toStep': "m2-38",
-            'type': 'arrow',
-            'pos': DOWNSTAIR_ARROW
-        }, {
-            'toStep': "m2-36",
-            'type': 'arrow',
-            'pos': UPSTAIR_ARROW
-        }, {
-            'toStep': "m2-55",
-            'type': 'square',
-            'pos': STAIRS_DOOR
-        }]
-    }, {
-        id: "m2-38",
-        img: "histoire2/38.png",
-        clickZones: [{
-            'toStep': "m2-39",
-            'type': 'arrow',
-            'pos': DOWNSTAIR_ARROW
-        }, {
-            'toStep': "m2-37",
-            'type': 'arrow',
-            'pos': UPSTAIR_ARROW
-        }, {
-            'toStep': "m2-57",
-            'type': 'square',
-            'pos': STAIRS_DOOR
-        }]
-    }, {
-        id: "m2-39",
-        img: "histoire2/39.png",
-        clickZones: [{
-            'toStep': "m2-40",
-            'type': 'arrow',
-            'pos': DOWNSTAIR_ARROW
-        }, {
-            'toStep': "m2-38",
-            'type': 'arrow',
-            'pos': UPSTAIR_ARROW
-        }, {
-            'toStep': "m2-59",
-            'type': 'square',
-            'pos': STAIRS_DOOR
-        }]
-    }, {
-        id: "m2-40",
-        img: "histoire2/40.png",
-        clickZones: [{
-            'toStep': "m2-41",
-            'type': 'arrow',
-            'pos': DOWNSTAIR_ARROW
-        }, {
-            'toStep': "m2-39",
-            'type': 'arrow',
-            'pos': UPSTAIR_ARROW
-        }, {
-            'toStep': "m2-61",
-            'type': 'square',
-            'pos': STAIRS_DOOR
-        }]
-    }, {
-        id: "m2-41",
-        img: "histoire2/41.png",
-        clickZones: [{
-            'toStep': "m2-42",
-            'type': 'arrow',
-            'pos': DOWNSTAIR_ARROW
-        }, {
-            'toStep': "m2-40",
-            'type': 'arrow',
-            'pos': UPSTAIR_ARROW
-        }, {
-            'toStep': "m2-63",
-            'type': 'square',
-            'pos': STAIRS_DOOR
-        }]
-    }, {
-        id: "m2-42",
-        img: "histoire2/42.png",
-        clickZones: [{
-            'toStep': "m2-43",
-            'type': 'arrow',
-            'pos': DOWNSTAIR_ARROW
-        }, {
-            'toStep': "m2-41",
-            'type': 'arrow',
-            'pos': UPSTAIR_ARROW
-        }, {
-            'toStep': "m2-65",
-            'type': 'square',
-            'pos': STAIRS_DOOR
-        }]
-    }, {
-        id: "m2-43",
-        img: "histoire2/43.png",
-        clickZones: [{
-            'toStep': "m2-44",
-            'type': 'arrow',
-            'pos': DOWNSTAIR_ARROW
-        }, {
-            'toStep': "m2-42",
-            'type': 'arrow',
-            'pos': UPSTAIR_ARROW
-        }, {
-            'toStep': "m2-67",
-            'type': 'square',
-            'pos': STAIRS_DOOR
-        }]
-    }, {
-        id: "m2-44",
-        img: "histoire2/44.png",
-        clickZones: [{
-            'toStep': "m2-45",
-            'type': 'arrow',
-            'pos': DOWNSTAIR_ARROW
-        }, {
-            'toStep': "m2-43",
-            'type': 'arrow',
-            'pos': UPSTAIR_ARROW
-        }, {
-            'toStep': "m2-69",
-            'type': 'square',
-            'pos': STAIRS_DOOR
-        }]
-    }, {
-        id: "m2-45",
-        img: "histoire2/45.png",
-        clickZones: [{
-            'toStep': "m2-46",
-            'type': 'arrow',
-            'pos': DOWNSTAIR_ARROW
-        }, {
-            'toStep': "m2-44",
-            'type': 'arrow',
-            'pos': UPSTAIR_ARROW
-        }, {
-            'toStep': "m2-71",
-            'type': 'square',
-            'pos': STAIRS_DOOR
-        }]
-    }, {
-        id: "m2-46",
-        img: "histoire2/46.png",
-        clickZones: [{
-            'toStep': "m2-47",
-            'type': 'arrow',
-            'pos': DOWNSTAIR_ARROW
-        }, {
-            'toStep': "m2-45",
-            'type': 'arrow',
-            'pos': UPSTAIR_ARROW
-        }, {
-            'toStep': "m2-72",
-            'type': 'square',
-            'pos': STAIRS_DOOR
-        }]
-    }, {
-        id: "m2-47",
-        img: "histoire2/47.png",
-        clickZones: [{
-            'toStep': "m2-48",
-            'type': 'arrow',
-            'pos': DOWNSTAIR_ARROW
-        }, {
-            'toStep': "m2-46",
-            'type': 'arrow',
-            'pos': UPSTAIR_ARROW
-        }, {
-            'toStep': "m2-73",
-            'type': 'square',
-            'pos': STAIRS_DOOR
-        }]
-    }, {
-        id: "m2-48",
-        img: "histoire2/48.png",
-        clickZones: [{
-            'toStep': "m2-49",
-            'type': 'arrow',
-            'pos': DOWNSTAIR_ARROW
-        }, {
-            'toStep': "m2-47",
-            'type': 'arrow',
-            'pos': UPSTAIR_ARROW
-        }, {
-            'toStep': "m2-77",
-            'type': 'square',
-            'pos': STAIRS_DOOR
-        }]
-    }, {
-        id: "m2-49",
-        img: "histoire2/49.png",
-        clickZones: [{
-            'toStep': "m2-50",
-            'type': 'arrow',
-            'pos': DOWNSTAIR_ARROW
-        }, {
-            'toStep': "m2-48",
-            'type': 'arrow',
-            'pos': UPSTAIR_ARROW
-        }, {
-            'toStep': "m2-79",
-            'type': 'square',
-            'pos': STAIRS_DOOR
-        }]
-    }, {
-        id: "m2-50",
-        img: "histoire2/50.png",
-        clickZones: [{
-            'toStep': "m2-49",
-            'type': 'arrow',
-            'pos': UPSTAIR_ARROW
-        }, {
-            'toStep': "m2-81",
-            'type': 'square',
-            'pos': STAIRS_DOOR
-        }]
-    }, {
         id: "m2-29",
         img: "histoire2/29.png",
         clickZones: [{
@@ -465,6 +213,84 @@ const MARLENE_2_STEPS = [
                 'top': 40,
                 'width': 33,
                 'height': 22
+            }
+        }, {
+            'toStep': "m2-32",
+            'type': 'square',
+            'pos': {
+                'left': 69,
+                'top': 22,
+                'width': 23,
+                'height': 22,
+            }
+        }]
+    }, {
+        id: "m2-32",
+        img: "histoire2/32.png",
+        clickZones: [{
+            'toStep': "m2-30",
+            'type': 'arrow',
+            'pos': {
+                'left': 2.5,
+                'top': 89,
+                'width': 18,
+                'height': 6,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-97",
+            'type': 'oval',
+            'pos': {
+                'left': 72.5,
+                'top': 84,
+                'width': 20,
+                'height': 9,
+            }
+        }]
+    }, {
+        id: "m2-97",
+        img: "histoire2/97.png",
+        clickZones: [{
+            'toStep': "m2-98",
+            'type': 'oval',
+            'pos': {
+                'left': 18.5,
+                'top': 75,
+                'width': 67,
+                'height': 16,
+            }
+        }]
+    }, {
+        id: "m2-98",
+        img: "histoire2/98.png",
+        clickZones: [{
+            'toStep': "m2-30",
+            'type': 'arrow',
+            'pos': {
+                'left': 32.5,
+                'top': 86.5,
+                'width': 18,
+                'height': 9,
+                'rotate': 90
+            }
+        }],
+        receptacles: [{
+            request: "beerBottle",
+            exchange: null,
+            toStep: "m2-99"
+        }]
+    }, {
+        id: "m2-99",
+        img: "histoire2/99.png",
+        clickZones: [{
+            'toStep': "m2-30",
+            'type': 'arrow',
+            'pos': {
+                'left': 25,
+                'top': 88.5,
+                'width': 16,
+                'height': 7,
+                'rotate': 90
             }
         }]
     }, {
@@ -519,6 +345,24 @@ const MARLENE_2_STEPS = [
                 'rotate': 90
             }
         }]
+    },
+    // ****** ETAGE -1 ******* 
+    {
+        id: "m2-35",
+        img: "histoire2/35.png",
+        clickZones: [{
+            'toStep': "m2-36",
+            'type': 'arrow',
+            'pos': DOWNSTAIR_ARROW
+        }, {
+            'toStep': "m2-28",
+            'type': 'arrow',
+            'pos': UPSTAIR_ARROW
+        }, {
+            'toStep': "m2-51",
+            'type': 'square',
+            'pos': STAIRS_DOOR
+        }]
     }, {
         id: "m2-51",
         img: "histoire2/51.png",
@@ -558,14 +402,1104 @@ const MARLENE_2_STEPS = [
         }],
         receptacles: [{
             request: "glaces",
-            type: 'oval',
-            pos: {
-                left: 40,
-                top: 65,
-                width: 20,
-                height: 15
-            },
-            toStep: "m2-33"
+            exchange: "triangle-equi",
+            toStep: "m2-83"
         }]
-    }
+    }, {
+        id: "m2-83",
+        img: "histoire2/83.png",
+        clickZones: [{
+            'toStep': "m2-35",
+            'type': 'arrow',
+            'pos': {
+                'left': 32.5,
+                'top': 86.5,
+                'width': 18,
+                'height': 9,
+                'rotate': 90
+            }
+        }]
+    },
+    // ****** ETAGE -2 *******
+    {
+        id: "m2-36",
+        img: "histoire2/36.png",
+        clickZones: [{
+            'toStep': "m2-37",
+            'type': 'arrow',
+            'pos': DOWNSTAIR_ARROW
+        }, {
+            'toStep': "m2-35",
+            'type': 'arrow',
+            'pos': UPSTAIR_ARROW
+        }, {
+            'toStep': "m2-53",
+            'type': 'square',
+            'pos': STAIRS_DOOR
+        }]
+    }, {
+        id: "m2-53",
+        img: "histoire2/53.png",
+        clickZones: [{
+            'toStep': "m2-36",
+            'type': 'arrow',
+            'pos': {
+                'left': 35.5,
+                'top': 87,
+                'width': 18,
+                'height': 7,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-54",
+            'type': 'oval',
+            'pos': {
+                'left': 61,
+                'top': 71,
+                'width': 34,
+                'height': 15
+            }
+        }]
+    }, {
+        id: "m2-54",
+        img: "histoire2/54.png",
+        clickZones: [{
+            'toStep': "m2-36",
+            'type': 'arrow',
+            'pos': {
+                'left': 35.5,
+                'top': 87,
+                'width': 18,
+                'height': 7,
+                'rotate': 90
+            }
+        }],
+        receptacles: [{
+            request: "microscope",
+            exchange: "toilette",
+            toStep: "m2-84"
+        }]
+    }, {
+        id: "m2-84",
+        img: "histoire2/84.png",
+        clickZones: [{
+            'toStep': "m2-36",
+            'type': 'arrow',
+            'pos': {
+                'left': 35.5,
+                'top': 85.5,
+                'width': 18,
+                'height': 9,
+                'rotate': 90
+            }
+        }]
+    },
+    // ****** ETAGE -3 *******
+    {
+        id: "m2-37",
+        img: "histoire2/37.png",
+        clickZones: [{
+            'toStep': "m2-38",
+            'type': 'arrow',
+            'pos': DOWNSTAIR_ARROW
+        }, {
+            'toStep': "m2-36",
+            'type': 'arrow',
+            'pos': UPSTAIR_ARROW
+        }, {
+            'toStep': "m2-55",
+            'type': 'square',
+            'pos': STAIRS_DOOR
+        }]
+    },
+    {
+        id: "m2-55",
+        img: "histoire2/55.png",
+        clickZones: [{
+            'toStep': "m2-37",
+            'type': 'arrow',
+            'pos': {
+                'left': 42.5,
+                'top': 90,
+                'width': 18,
+                'height': 6,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-56",
+            'type': 'oval',
+            'pos': {
+                'left': 69,
+                'top': 86,
+                'width': 22,
+                'height': 8
+            }
+        }]
+    }, {
+        id: "m2-56",
+        img: "histoire2/56.png",
+        clickZones: [{
+            'toStep': "m2-37",
+            'type': 'arrow',
+            'pos': {
+                'left': 42.5,
+                'top': 90,
+                'width': 18,
+                'height': 6,
+                'rotate': 90
+            }
+        }],
+        receptacles: [{
+            request: "fourchette",
+            exchange: "sandBowl",
+            toStep: "m2-85"
+        }]
+    }, {
+        id: "m2-85",
+        img: "histoire2/85.png",
+        clickZones: [{
+            'toStep': "m2-37",
+            'type': 'arrow',
+            'pos': {
+                'left': 42.5,
+                'top': 88.5,
+                'width': 18,
+                'height': 9,
+                'rotate': 90
+            }
+        }]
+    },
+    // ****** ETAGE -4 *******
+    {
+        id: "m2-38",
+        img: "histoire2/38.png",
+        clickZones: [{
+            'toStep': "m2-39",
+            'type': 'arrow',
+            'pos': DOWNSTAIR_ARROW
+        }, {
+            'toStep': "m2-37",
+            'type': 'arrow',
+            'pos': UPSTAIR_ARROW
+        }, {
+            'toStep': "m2-57",
+            'type': 'square',
+            'pos': STAIRS_DOOR
+        }]
+    }, {
+        id: "m2-57",
+        img: "histoire2/57.png",
+        clickZones: [{
+            'toStep': "m2-38",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87.5,
+                'width': 18,
+                'height': 7,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-58",
+            'type': 'oval',
+            'pos': {
+                'left': 67,
+                'top': 83,
+                'width': 22,
+                'height': 8
+            }
+        }]
+    }, {
+        id: "m2-58",
+        img: "histoire2/58.png",
+        clickZones: [{
+            'toStep': "m2-38",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87.5,
+                'width': 18,
+                'height': 7,
+                'rotate': 90
+            }
+        }],
+        receptacles: [{
+            request: "trampoline",
+            exchange: "gwindules",
+            toStep: "m2-86"
+        }]
+    }, {
+        id: "m2-86",
+        img: "histoire2/86.png",
+        clickZones: [{
+            'toStep': "m2-38",
+            'type': 'arrow',
+            'pos': {
+                'left': 39,
+                'top': 86.5,
+                'width': 19,
+                'height': 9,
+                'rotate': 90
+            }
+        }]
+    },
+    // ****** ETAGE -5 *******
+    {
+        id: "m2-39",
+        img: "histoire2/39.png",
+        clickZones: [{
+            'toStep': "m2-40",
+            'type': 'arrow',
+            'pos': DOWNSTAIR_ARROW
+        }, {
+            'toStep': "m2-38",
+            'type': 'arrow',
+            'pos': UPSTAIR_ARROW
+        }, {
+            'toStep': "m2-59",
+            'type': 'square',
+            'pos': STAIRS_DOOR
+        }]
+    }, {
+        id: "m2-59",
+        img: "histoire2/59.png",
+        clickZones: [{
+            'toStep': "m2-39",
+            'type': 'arrow',
+            'pos': {
+                'left': 32.5,
+                'top': 87.5,
+                'width': 18,
+                'height': 7,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-60",
+            'type': 'oval',
+            'pos': {
+                'left': 59,
+                'top': 78,
+                'width': 38,
+                'height': 14
+            }
+        }]
+    }, {
+        id: "m2-60",
+        img: "histoire2/60.png",
+        clickZones: [{
+            'toStep': "m2-39",
+            'type': 'arrow',
+            'pos': {
+                'left': 32.5,
+                'top': 87.5,
+                'width': 18,
+                'height': 7,
+                'rotate': 90
+            }
+        }],
+        receptacles: [{
+            request: "triangle-equi",
+            exchange: "triangle-iso",
+            toStep: "m2-87"
+        }]
+    }, {
+        id: "m2-87",
+        img: "histoire2/87.png",
+        clickZones: [{
+            'toStep': "m2-39",
+            'type': 'arrow',
+            'pos': {
+                'left': 32.5,
+                'top': 86.5,
+                'width': 18,
+                'height': 9,
+                'rotate': 90
+            }
+        }]
+    },
+    // ****** ETAGE -6 *******
+    {
+        id: "m2-40",
+        img: "histoire2/40.png",
+        clickZones: [{
+            'toStep': "m2-41",
+            'type': 'arrow',
+            'pos': DOWNSTAIR_ARROW
+        }, {
+            'toStep': "m2-39",
+            'type': 'arrow',
+            'pos': UPSTAIR_ARROW
+        }, {
+            'toStep': "m2-61",
+            'type': 'square',
+            'pos': STAIRS_DOOR
+        }]
+    }, {
+        id: "m2-61",
+        img: "histoire2/61.png",
+        clickZones: [{
+            'toStep': "m2-40",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87,
+                'width': 18,
+                'height': 8,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-62",
+            'type': 'oval',
+            'pos': {
+                'left': 67,
+                'top': 82,
+                'width': 21,
+                'height': 10
+            }
+        }]
+    }, {
+        id: "m2-62",
+        img: "histoire2/62.png",
+        clickZones: [{
+            'toStep': "m2-40",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87,
+                'width': 18,
+                'height': 8,
+                'rotate': 90
+            }
+        }],
+        receptacles: [{
+            request: "sandBowl",
+            exchange: "microscope",
+            toStep: "m2-88"
+        }]
+    }, {
+        id: "m2-88",
+        img: "histoire2/88.png",
+        clickZones: [{
+            'toStep': "m2-40",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 86.5,
+                'width': 18,
+                'height': 9,
+                'rotate': 90
+            }
+        }]
+    },
+    // ****** ETAGE -7 *******
+    {
+        id: "m2-41",
+        img: "histoire2/41.png",
+        clickZones: [{
+            'toStep': "m2-42",
+            'type': 'arrow',
+            'pos': DOWNSTAIR_ARROW
+        }, {
+            'toStep': "m2-40",
+            'type': 'arrow',
+            'pos': UPSTAIR_ARROW
+        }, {
+            'toStep': "m2-63",
+            'type': 'square',
+            'pos': STAIRS_DOOR
+        }]
+    }, {
+        id: "m2-63",
+        img: "histoire2/63.png",
+        clickZones: [{
+            'toStep': "m2-41",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87,
+                'width': 18,
+                'height': 8,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-64",
+            'type': 'oval',
+            'pos': {
+                'left': 66,
+                'top': 83,
+                'width': 29,
+                'height': 10
+            }
+        }]
+    }, {
+        id: "m2-64",
+        img: "histoire2/64.png",
+        clickZones: [{
+            'toStep': "m2-41",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87,
+                'width': 18,
+                'height': 8,
+                'rotate': 90
+            }
+        }],
+        receptacles: [{
+            request: "tarte",
+            exchange: "fourchette",
+            toStep: "m2-89"
+        }]
+    }, {
+        id: "m2-89",
+        img: "histoire2/89.png",
+        clickZones: [{
+            'toStep': "m2-41",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 86.5,
+                'width': 18,
+                'height': 9,
+                'rotate': 90
+            }
+        }]
+    },
+    // ****** ETAGE -8 *******
+    {
+        id: "m2-42",
+        img: "histoire2/42.png",
+        clickZones: [{
+            'toStep': "m2-43",
+            'type': 'arrow',
+            'pos': DOWNSTAIR_ARROW
+        }, {
+            'toStep': "m2-41",
+            'type': 'arrow',
+            'pos': UPSTAIR_ARROW
+        }, {
+            'toStep': "m2-65",
+            'type': 'square',
+            'pos': STAIRS_DOOR
+        }]
+    }, {
+        id: "m2-65",
+        img: "histoire2/65.png",
+        clickZones: [{
+            'toStep': "m2-42",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87,
+                'width': 18,
+                'height': 8,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-66",
+            'type': 'oval',
+            'pos': {
+                'left': 66.5,
+                'top': 82.5,
+                'width': 22,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "m2-66",
+        img: "histoire2/66.png",
+        clickZones: [{
+            'toStep': "m2-42",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87,
+                'width': 18,
+                'height': 8,
+                'rotate': 90
+            }
+        }],
+        receptacles: [{
+            request: "gwindules", 
+            exchange: "poesie",
+            toStep: "m2-90"
+        }]
+    }, {
+        id: "m2-90",
+        img: "histoire2/90.png",
+        clickZones: [{
+            'toStep': "m2-42",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87.5,
+                'width': 18.5,
+                'height': 8,
+                'rotate': 90
+            }
+        }]
+    },
+    // ****** ETAGE -9 *******
+    {
+        id: "m2-43",
+        img: "histoire2/43.png",
+        clickZones: [{
+            'toStep': "m2-44",
+            'type': 'arrow',
+            'pos': DOWNSTAIR_ARROW
+        }, {
+            'toStep': "m2-42",
+            'type': 'arrow',
+            'pos': UPSTAIR_ARROW
+        }, {
+            'toStep': "m2-67",
+            'type': 'square',
+            'pos': STAIRS_DOOR
+        }]
+    }, {
+        id: "m2-67",
+        img: "histoire2/67.png",
+        clickZones: [{
+            'toStep': "m2-43",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87,
+                'width': 18,
+                'height': 8,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-68",
+            'type': 'oval',
+            'pos': {
+                'left': 71.5,
+                'top': 82.5,
+                'width': 22,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "m2-68",
+        img: "histoire2/68.png",
+        clickZones: [{
+            'toStep': "m2-43",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87,
+                'width': 18,
+                'height': 8,
+                'rotate': 90
+            }
+        }],
+        receptacles: [{
+            request: "toilette",
+            exchange: "trampoline",
+            toStep: "m2-91"
+        }]
+    }, {
+        id: "m2-91",
+        img: "histoire2/91.png",
+        clickZones: [{
+            'toStep': "m2-43",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 86.5,
+                'width': 18,
+                'height': 9,
+                'rotate': 90
+            }
+        }]
+    },
+    // ****** ETAGE -10 *******
+    {
+        id: "m2-44",
+        img: "histoire2/44.png",
+        clickZones: [{
+            'toStep': "m2-45",
+            'type': 'arrow',
+            'pos': DOWNSTAIR_ARROW
+        }, {
+            'toStep': "m2-43",
+            'type': 'arrow',
+            'pos': UPSTAIR_ARROW
+        }, {
+            'toStep': "m2-69",
+            'type': 'square',
+            'pos': STAIRS_DOOR
+        }]
+    }, {
+        id: "m2-69",
+        img: "histoire2/69.png",
+        clickZones: [{
+            'toStep': "m2-44",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87,
+                'width': 18,
+                'height': 8,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-70",
+            'type': 'oval',
+            'pos': {
+                'left': 65.5,
+                'top': 83,
+                'width': 22,
+                'height': 9
+            }
+        }, {
+            'toStep': null,
+            'type': 'oval',
+            'pos': {
+                'left': 69.5,
+                'top': 69,
+                'width': 20,
+                'height': 8
+            }
+        }]
+    }, {
+        id: "m2-70",
+        img: "histoire2/70.png",
+        clickZones: [{
+            'toStep': "m2-44",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87,
+                'width': 18,
+                'height': 8,
+                'rotate': 90
+            }
+        }],
+        receptacles: [{
+            request: "argent",
+            exchange: "sapin-cle",
+            toStep: "m2-92"
+        }]
+    }, {
+        id: "m2-92",
+        img: "histoire2/92.png",
+        clickZones: [{
+            'toStep': "m2-44",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 86.5,
+                'width': 18,
+                'height': 9,
+                'rotate': 90
+            }
+        }]
+    },
+    // ****** ETAGE -11 *******
+    {
+        id: "m2-45",
+        img: "histoire2/45.png",
+        clickZones: [{
+            'toStep': "m2-46",
+            'type': 'arrow',
+            'pos': DOWNSTAIR_ARROW
+        }, {
+            'toStep': "m2-44",
+            'type': 'arrow',
+            'pos': UPSTAIR_ARROW
+        }, {
+            'toStep': "m2-71",
+            'type': 'square',
+            'pos': STAIRS_DOOR
+        }]
+    }, {
+        id: "m2-71",
+        img: "histoire2/71.png",
+        clickZones: [{
+            'toStep': "m2-45",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87,
+                'width': 18,
+                'height': 8,
+                'rotate': 90
+            }
+        }, {
+            'toStep': null,
+            'addObject': {
+                id: 'glaces',
+                top: -20,
+                left: -25, 
+                width: 150
+            },
+            'type': 'oval',
+            'pos': {
+                'left': 50.5,
+                'top': 44.5,
+                'width': 8.5,
+                'height': 4
+            }
+        }]
+    },
+    // ****** ETAGE -12 *******
+    {
+        id: "m2-46",
+        img: "histoire2/46.png",
+        clickZones: [{
+            'toStep': "m2-47",
+            'type': 'arrow',
+            'pos': DOWNSTAIR_ARROW
+        }, {
+            'toStep': "m2-45",
+            'type': 'arrow',
+            'pos': UPSTAIR_ARROW
+        }, {
+            'toStep': "m2-72",
+            'type': 'square',
+            'pos': STAIRS_DOOR
+        }]
+    }, {
+        id: "m2-72",
+        img: "histoire2/72.png",
+        clickZones: [{
+            'toStep': "m2-46",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87,
+                'width': 18,
+                'height': 8,
+                'rotate': 90
+            }
+        }, {
+            'toStep': null,
+            'type': 'square',
+            'pos': {
+                'left': 45.5,
+                'top': 43.5,
+                'width': 15.5,
+                'height': 22
+            }
+        }]
+    },
+    // ****** ETAGE -13 *******
+    {
+        id: "m2-47",
+        img: "histoire2/47.png",
+        clickZones: [{
+            'toStep': "m2-48",
+            'type': 'arrow',
+            'pos': DOWNSTAIR_ARROW
+        }, {
+            'toStep': "m2-46",
+            'type': 'arrow',
+            'pos': UPSTAIR_ARROW
+        }, {
+            'toStep': "m2-73",
+            'type': 'square',
+            'pos': STAIRS_DOOR
+        }]
+    }, {
+        id: "m2-73",
+        img: "histoire2/73.png",
+        clickZones: [{
+            'toStep': "m2-47",
+            'type': 'arrow',
+            'pos': {
+                'left': 27.5,
+                'top': 87,
+                'width': 18,
+                'height': 8,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-74",
+            'type': 'oval',
+            'pos': {
+                'left': 58.5,
+                'top': 84,
+                'width': 34,
+                'height': 10
+            }
+        }]
+    }, {
+        id: "m2-74",
+        img: "histoire2/74.png",
+        clickZones: [{
+            'toStep': "m2-75",
+            'type': 'oval',
+            'pos': {
+                'left': 55.5,
+                'top': 84.5,
+                'width': 34,
+                'height': 10
+            }
+        }]
+    }, {
+        id: "m2-75",
+        img: "histoire2/75.png",
+        clickZones: [{
+            'toStep': "m2-76",
+            'type': 'oval',
+            'pos': {
+                'left': 58.5,
+                'top': 84.5,
+                'width': 26,
+                'height': 10
+            }
+        }]
+    }, {
+        id: "m2-76",
+        img: "histoire2/76.png",
+        clickZones: [{
+            'toStep': "m2-47",
+            'type': 'arrow',
+            'pos': {
+                'left': 36.5,
+                'top': 86,
+                'width': 23,
+                'height': 10,
+                'rotate': 90
+            }
+        }],
+        receptacles: [{
+            request: "triangle-iso",
+            exchange: "tarte",
+            toStep: "m2-93"
+        }]
+    }, {
+        id: "m2-93",
+        img: "histoire2/93.png",
+        clickZones: [{
+            'toStep': "m2-47",
+            'type': 'arrow',
+            'pos': {
+                'left': 36.5,
+                'top': 85.5,
+                'width': 24,
+                'height': 11,
+                'rotate': 90
+            }
+        }]
+    },
+    // ****** ETAGE -14 *******
+    {
+        id: "m2-48",
+        img: "histoire2/48.png",
+        clickZones: [{
+            'toStep': "m2-49",
+            'type': 'arrow',
+            'pos': DOWNSTAIR_ARROW
+        }, {
+            'toStep': "m2-47",
+            'type': 'arrow',
+            'pos': UPSTAIR_ARROW
+        }, {
+            'toStep': "m2-77",
+            'type': 'square',
+            'pos': STAIRS_DOOR
+        }]
+    }, {
+        id: "m2-77",
+        img: "histoire2/77.png",
+        clickZones: [{
+            'toStep': "m2-48",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87,
+                'width': 18,
+                'height': 8,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-78",
+            'type': 'oval',
+            'pos': {
+                'left': 68.5,
+                'top': 82.5,
+                'width': 22,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "m2-78",
+        img: "histoire2/78.png",
+        clickZones: [{
+            'toStep': "m2-48",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87,
+                'width': 18,
+                'height': 8,
+                'rotate': 90
+            }
+        }],
+        receptacles: [{
+            request: "glaces", // glaces à la fraise UNE par UNE => comptage ?
+            exchange: "pinte",
+            toStep: "m2-94"
+        }]
+    }, {
+        id: "m2-94",
+        img: "histoire2/94.png",
+        clickZones: [{
+            'toStep': "m2-48",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87,
+                'width': 18,
+                'height': 9,
+                'rotate': 90
+            }
+        }]
+    },
+    // ****** ETAGE -15 *******
+    {
+        id: "m2-49",
+        img: "histoire2/49.png",
+        clickZones: [{
+            'toStep': "m2-50",
+            'type': 'arrow',
+            'pos': DOWNSTAIR_ARROW
+        }, {
+            'toStep': "m2-48",
+            'type': 'arrow',
+            'pos': UPSTAIR_ARROW
+        }, {
+            'toStep': "m2-79",
+            'type': 'square',
+            'pos': STAIRS_DOOR
+        }]
+    }, {
+        id: "m2-79",
+        img: "histoire2/79.png",
+        clickZones: [{
+            'toStep': "m2-49",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87,
+                'width': 18,
+                'height': 8,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-80",
+            'type': 'oval',
+            'pos': {
+                'left': 66.5,
+                'top': 82.5,
+                'width': 22,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "m2-80",
+        img: "histoire2/80.png",
+        clickZones: [{
+            'toStep': "m2-49",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87,
+                'width': 18,
+                'height': 8,
+                'rotate': 90
+            }
+        }],
+        receptacles: [{
+            request: "poesie", 
+            exchange: "argent",
+            toStep: "m2-95"
+        }]
+    }, {
+        id: "m2-95",
+        img: "histoire2/95.png",
+        clickZones: [{
+            'toStep': "m2-49",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 86.5,
+                'width': 18,
+                'height': 9,
+                'rotate': 90
+            }
+        }]
+    },
+    // ****** ETAGE -16 *******
+    {
+        id: "m2-50",
+        img: "histoire2/50.png",
+        clickZones: [{
+            'toStep': "m2-49",
+            'type': 'arrow',
+            'pos': UPSTAIR_ARROW
+        }, {
+            'toStep': "m2-81",
+            'type': 'square',
+            'pos': STAIRS_DOOR
+        }]
+    }, {
+        id: "m2-81",
+        img: "histoire2/81.png",
+        clickZones: [{
+            'toStep': "m2-50",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87,
+                'width': 18,
+                'height': 8,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-82",
+            'type': 'oval',
+            'pos': {
+                'left': 66.5,
+                'top': 82.5,
+                'width': 22,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "m2-82",
+        img: "histoire2/82.png",
+        clickZones: [{
+            'toStep': "m2-50",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 87,
+                'width': 18,
+                'height': 8,
+                'rotate': 90
+            }
+        }],
+        receptacles: [{
+            request: "sapin-cle",
+            exchange: "beerBottle",
+            toStep: "m2-96"
+        }]
+    }, {
+        id: "m2-96",
+        img: "histoire2/96.png",
+        clickZones: [{
+            'toStep': "m2-49",
+            'type': 'arrow',
+            'pos': {
+                'left': 39.5,
+                'top': 86.5,
+                'width': 18,
+                'height': 9,
+                'rotate': 90
+            }
+        }]
+    },
 ]

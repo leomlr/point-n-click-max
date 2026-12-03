@@ -371,6 +371,9 @@ body {
 
 .draggable {
     position: absolute;
+    width: 25%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
     pointer-events: auto;
     touch-action: none;
     cursor: grab;
@@ -384,26 +387,21 @@ body {
 #object-debug-tooltip {
     position: fixed;
     display: none;
-    padding: 4px 8px;
+    padding: 6px 10px;
     background: rgba(0, 0, 0, 0.85);
     color: white;
-    border-radius: 4px;
-    font-size: 12px;
+    font-size: 30px;
     font-family: monospace;
+    font-weight: bold;
+    border-radius: 6px;
     white-space: nowrap;
     pointer-events: none;
     z-index: 99999;
 }
 
-.paille {
-    position: absolute;
-    width: 25%;
-    height: auto;
-}
-
 .in-bag {
-    pointer-events: auto;
     object-fit: contain;
+    pointer-events: auto;
 }
 
 canvas {

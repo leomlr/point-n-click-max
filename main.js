@@ -190,6 +190,15 @@ const MarlenBrando = {
                     return await this.applyStep('m2-31');
                 }
             }
+            if (clickZone.addObject) {
+                const orientations = [-60, 0, 60];
+                this.Objects.createDraggableObject(clickZone.addObject.id, this.currentGame.stepId,
+                    clickZone.addObject.top, clickZone.addObject.left, clickZone.addObject.width,
+                    orientations[Math.floor(Math.random() * orientations.length)]);
+                this.Objects.showDraggableObjects();
+                MarlenBrando.saveGameInLS();
+                return;
+            }
             if (clickZone.isBack) {
                 clearInterval(this.intervalId);
                 this.currentGame.history.pop();
@@ -478,6 +487,8 @@ const MarlenBrando = {
                 await this.Objects.attachBag();
             }
         }
+        this.Objects.showReceptacles(step.receptacles ?? []);
+
         await this.Objects.showDraggableObjects();
     },
     createZone: function (id, clickZone) {
@@ -540,6 +551,7 @@ const MarlenBrando = {
         }
         this.Objects.removeSprites('draggable');
         this.Objects.removeSprites('bag');
+        this.Objects.removeReceptacles();
         if (this.readingVideoId && this.onEndsVideo[this.readingVideoId]) {
             this.videoEl.removeEventListener('ended', this.onEndsVideo[this.readingVideoId]);
             delete this.onEndsVideo[this.readingVideoId];
@@ -718,6 +730,15 @@ const MarlenBrando = {
             img.style.top = (row * 12) + "%";
             this.cataEl.appendChild(img);
         });
+    },
+    putObjectInBag: async function (type) {
+        this.currentGame.draggableObjects[type + "-0"].inBag = true;
+        this.currentGame.draggableObjects[type + "-0"].consumed = false;
+        this.currentGame.bagContent = {
+            id: type + "-0"
+        };
+        this.saveGameInLS();
+        await this.Objects.attachBag();
     },
     fadeOutAndStop: function (id, ms = 1200) {
         if (!this.audioEl(id)) return;
@@ -2145,7 +2166,6 @@ const MarlenBrando = {
                     'top': 67.5,
                     'width': 37,
                     'aspect-ratio': 2 / 1
-
                 }
             }, {
                 'path': 'marlene2',
@@ -2161,3 +2181,5 @@ const MarlenBrando = {
         }]
     },
 }
+
+
