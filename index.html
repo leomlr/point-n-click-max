@@ -45,9 +45,42 @@
         </div>
     </div>
 
-    <script src="marlene.js"></script>
-    <script src="brandon.js"></script>
+    <script src="1-marlene.js"></script>
+    <script src="1-brandon.js"></script>
+    <script src="2-marlene.js"></script>
+    <script src="2-zblugzor.js"></script>
     <script src="main.js"></script>
+    <script src="DraggableObjects.js"></script>
+
+    <script>
+        MarlenBrando.init();
+
+        window.addEventListener('resize', () => {
+            if (MarlenBrando && typeof MarlenBrando.resizeTextLabel === 'function') {
+                MarlenBrando.resizeTextLabel();
+            }
+        });
+
+        window.addEventListener("visibilitychange", function () {
+            if (document.visibilityState === 'visible') {
+                MarlenBrando.fadeInAndPlay(MarlenBrando.nextAmbianceEl);
+            } else {
+                for (const fade in MarlenBrando._fadeInRaf) {
+                    cancelAnimationFrame(MarlenBrando._fadeInRaf[fade]);
+                }
+                for (const fade in MarlenBrando._fadeOutRaf) {
+                    cancelAnimationFrame(MarlenBrando._fadeOutRaf[fade]);
+                }
+                if (MarlenBrando.audioEl(MarlenBrando.nextAmbianceEl)) {
+                    MarlenBrando.audioEl(MarlenBrando.nextAmbianceEl).pause();
+                }
+                if (MarlenBrando.audioEl(MarlenBrando.nextShortEl)) {
+                    MarlenBrando.audioEl(MarlenBrando.nextShortEl).pause();
+                }
+            }
+        });
+
+    </script>
 
 </body>
 

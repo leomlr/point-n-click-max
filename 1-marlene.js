@@ -24,8 +24,7 @@ const MARLENE_STEPS = [
                 'height': 9.5
             }
         }]
-    },
-    {
+    }, {
         id: "m-9",
         img: "9.png",
         ambiance: "Attente.mp3",
@@ -55,9 +54,9 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "page-suspens",
-        isThrowStep: true,
         img: "11.png",
         sound: "suspens.mp3",
+        isThrowStep: true,
         clickZones: [{
             'toStep': null,
             'type': 'arrow',
@@ -70,9 +69,9 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "page-suspens-bis",
-        isThrowStep: true,
         sound: "hyper_suspens.mp3",
         img: "11bis.png",
+        isThrowStep: true,
         clickZones: [{
             'toStep': null,
             'type': 'square',
