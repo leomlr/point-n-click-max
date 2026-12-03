@@ -311,8 +311,13 @@ MarlenBrando.Objects = {
 
             const zone = this.getBagDropZone();
 
-            // Ne pas déplacer le sac si on clique sur le réceptacle
+            // Vérifier si le sac contient un objet
+            const hasContent = !!this.currentGame.bagContent?.id;
+
+            // Bloquer le déplacement depuis le réceptacle
+            // uniquement si le sac contient un objet
             if (
+                hasContent &&
                 zone &&
                 e.clientX >= zone.x &&
                 e.clientX <= zone.x + zone.width &&
@@ -413,7 +418,7 @@ MarlenBrando.Objects = {
             0, 0, canvas.width, canvas.height
         );
 
-        if (id !== null && (id == 'bag' || id == 'paille')) {
+        if (id !== null && (id == 'paille')) {
             const data = imageData.data;
 
             for (let i = 0; i < data.length; i += 4) {
@@ -443,7 +448,7 @@ MarlenBrando.Objects = {
             img.src = src;
             await img.decode();
 
-            this.spriteCache[src] = this.removeBackground(img, /bag/.test(src) ? 'bag' : /paille/.test(src) ? 'paille' : null);
+            this.spriteCache[src] = this.removeBackground(img, /paille/.test(src) ? 'paille' : null);
         }
 
         const source = this.spriteCache[src];

@@ -123,7 +123,7 @@ const MARLENE_2_STEPS = [
         }]
     }, {
         id: "page-suspens",
-        img: "11.png",
+        img: "common/page-suspens.png",
         sound: "suspens.mp3",
         isThrowStep: true,
         hideBag: true,
@@ -267,10 +267,10 @@ const MARLENE_2_STEPS = [
             'toStep': "m2-30",
             'type': 'arrow',
             'pos': {
-                'left': 32.5,
-                'top': 86.5,
+                'left': 36,
+                'top': 89,
                 'width': 18,
-                'height': 9,
+                'height': 7,
                 'rotate': 90
             }
         }],

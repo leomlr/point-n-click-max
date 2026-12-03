@@ -787,13 +787,13 @@ const MarlenBrando = {
     GamePaths: {
         bouzin: {
             id: "bouzin",
-            img: "bouzin-error.png",
+            img: "common/bouzin-error.png",
             clickZones: []
         },
         starter: [
             {
                 id: "start-1",
-                img: "1.png",
+                img: "histoire1/1.png",
                 sound: "village_de_noel.mp3",
                 clickZones: [{
                     'toStep': "start-2",
@@ -807,7 +807,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "start-2",
-                img: "2.png",
+                img: "histoire1/2.png",
                 sound: "village_de_noel.mp3",
                 clickZones: [{
                     'toStep': "start-3",
@@ -821,7 +821,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "start-3",
-                img: "3.png",
+                img: "histoire1/3.png",
                 clickZones: [{
                     'toStep': "start-4",
                     'type': 'arrow',
@@ -834,7 +834,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "start-4",
-                img: "4.png",
+                img: "histoire1/4.png",
                 sound: "hyper_suspens.mp3",
                 clickZones: [{
                     'toStep': "start-5",
@@ -848,7 +848,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "start-5",
-                img: "5.png",
+                img: "histoire1/5.png",
                 clickZones: [{
                     'toStep': "start-6",
                     'type': 'arrow',
@@ -861,7 +861,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "start-6",
-                img: "6.png",
+                img: "histoire1/6.png",
                 clickZones: [{
                     'toStep': "go-partir",
                     'path': 'game-over',
@@ -884,7 +884,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "player-select",
-                img: "7.png",
+                img: "histoire1/7.png",
                 ambiance: "Attente.mp3",
                 hideBag: true,
                 clickZones: [{
@@ -914,7 +914,7 @@ const MarlenBrando = {
         SLPPE: [
             {
                 id: "SLPPE",
-                img: "SLPPE.png",
+                img: "histoire1/SLPPE.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "SLPPE2",
@@ -937,7 +937,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "SLPPE2",
-                img: "SLPPE2.png",
+                img: "histoire1/SLPPE2.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "game-over",
@@ -952,7 +952,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "SLPPE-corridor",
-                img: "SLPPE corridor.png",
+                img: "histoire1/SLPPE corridor.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': null,
@@ -1024,7 +1024,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "oeuvres",
-                img: "Oeuvres.png",
+                img: "histoire1/Oeuvres.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "SLPPE-corridor",
@@ -1039,7 +1039,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "statistiques",
-                img: "Statistiques.png",
+                img: "histoire1/Statistiques.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "SLPPE-corridor",
@@ -1054,7 +1054,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "credits",
-                img: "Crédits.png",
+                img: "histoire1/Crédits.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "SLPPE-corridor",
@@ -1078,7 +1078,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "credits-2",
-                img: "Crédits2.png",
+                img: "histoire1/Crédits2.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "credits",
@@ -1104,7 +1104,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "porte-piscine-1",
-                img: "Porte piscine1.png",
+                img: "histoire1/Porte piscine1.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "SLPPE-corridor",
@@ -1119,7 +1119,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "porte-piscine-2",
-                img: "Porte piscine2.png",
+                img: "histoire1/Porte piscine2.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "SLPPE-corridor",
@@ -1143,7 +1143,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "SLPPE-victoire",
-                img: "SLPPE victoire.png",
+                img: "histoire1/SLPPE victoire.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "start-1",
@@ -1167,7 +1167,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "porte-SLPPE-premium",
-                img: "Porte SLPPE premium.png",
+                img: "histoire1/Porte SLPPE premium.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "SLPPE-corridor",
@@ -1204,7 +1204,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "oui-sincere",
-                img: "Oui sincère.png",
+                img: "histoire1/Oui sincère.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "SLPPE-premium-corridor",
@@ -1218,7 +1218,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "oui-menteur",
-                img: "Oui menteur.png",
+                img: "histoire1/Oui menteur.png",
                 ambiance: "Baston.mp3",
                 clickZones: [{
                     'toStep': "game-over",
@@ -1233,7 +1233,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "non-sincere",
-                img: "Non sincère1.png",
+                img: "histoire1/Non sincère1.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "non-sincere-2",
@@ -1247,7 +1247,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "non-sincere-2",
-                img: "Non sincère2.png",
+                img: "histoire1/Non sincère2.png",
                 sound: "epiphanie.mp3",
                 clickZones: [{
                     'toStep': "SLPPE-corridor",
@@ -1262,7 +1262,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "non-menteur",
-                img: "Non menteur.png",
+                img: "histoire1/Non menteur.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "game-over",
@@ -1277,7 +1277,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "piscine-1",
-                img: "Piscine1.png",
+                img: "histoire1/Piscine1.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "SLPPE-corridor",
@@ -1311,7 +1311,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "piscine-2",
-                img: "Piscine2.png",
+                img: "histoire1/Piscine2.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "piscine-1",
@@ -1326,7 +1326,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "SLPPE-premium-corridor",
-                img: "SLPPE premium corridor.png",
+                img: "histoire1/SLPPE premium corridor.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "SLPPE-corridor",
@@ -1368,7 +1368,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "SLPPE-premium-bibliotheque",
-                img: "SLPPE premium bibliothèque.png",
+                img: "histoire1/SLPPE premium bibliothèque.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "SLPPE-premium-corridor",
@@ -1392,7 +1392,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "mag-1",
-                img: "mag1.png",
+                img: "histoire1/mag1.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "mag-2",
@@ -1406,7 +1406,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "mag-2",
-                img: "mag2.png",
+                img: "histoire1/mag2.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "SLPPE-premium-bibliotheque",
@@ -1420,7 +1420,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "SLPPE-premium-cine",
-                img: "SLPPE premium ciné.png",
+                img: "histoire1/SLPPE premium ciné.png",
                 video: "Rencontre Brandon_Marlene.mp4",
                 playbackRate: 1,
                 loopVideo: true,
@@ -1438,7 +1438,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "SLPPE-premium-distributeur",
-                img: "SLPPE premium distributeur.png",
+                img: "histoire1/SLPPE premium distributeur.png",
                 ambiance: "SLPPE.mp3",
                 clickZones: [{
                     'toStep': "SLPPE-premium-corridor",
@@ -1462,7 +1462,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "SLPPE-premium-ticket",
-                img: "SLPPE premium ticket.png",
+                img: "histoire1/SLPPE premium ticket.png",
                 sound: "epiphanie.mp3",
                 clickZones: [{
                     'toStep': "SLPPE-premium-corridor",
@@ -1479,7 +1479,7 @@ const MarlenBrando = {
         ],
         troptard: [{
             id: "TROP-TARD",
-            img: "Trop tard.png",
+            img: "histoire1/Trop tard.png",
             sound: "Trop_tard.mp3",
             clickZones: [{
                 'toStep': "TROP-TARD2",
@@ -1493,7 +1493,7 @@ const MarlenBrando = {
             }]
         }, {
             id: "TROP-TARD2",
-            img: "Trop tard2.png",
+            img: "histoire1/Trop tard2.png",
             clickZones: [{
                 'toStep': "TROP-TARD3",
                 'type': 'arrow',
@@ -1506,7 +1506,7 @@ const MarlenBrando = {
             }]
         }, {
             id: "TROP-TARD3",
-            img: "Trop tard3.png",
+            img: "histoire1/Trop tard3.png",
             clickZones: [{
                 'toStep': "TROP-TARD7",
                 'type': 'oval',
@@ -1528,7 +1528,7 @@ const MarlenBrando = {
             }]
         }, {
             id: "TROP-TARD7",
-            img: "Trop tard7.png",
+            img: "histoire1/Trop tard7.png",
             sound: "fail.mp3",
             clickZones: [{
                 'toStep': "oubliettes",
@@ -1552,7 +1552,7 @@ const MarlenBrando = {
             }]
         }, {
             id: "TROP-TARD4",
-            img: "Trop tard4.png",
+            img: "histoire1/Trop tard4.png",
             clickZones: [{
                 'toStep': "time-machine-construct",
                 'type': 'arrow',
@@ -1570,7 +1570,7 @@ const MarlenBrando = {
                 src: "under-construction-animated-gif-8.gif",
                 class: "time-machine-construct"
             }],
-            img: "machine.png",
+            img: "histoire1/machine.png",
             clickZones: [{
                 'toStep': "demolir-machine",
                 'type': 'oval',
@@ -1583,7 +1583,7 @@ const MarlenBrando = {
             }]
         }, {
             id: "TROP-TARD5",
-            img: "Trop tard5.png",
+            img: "histoire1/Trop tard5.png",
             sound: "Bravo.mp3",
             clickZones: [{
                 'toStep': "TROP-TARD6",
@@ -1608,7 +1608,7 @@ const MarlenBrando = {
             }]
         }, {
             id: "TROP-TARD6",
-            img: "Trop tard6.png",
+            img: "histoire1/Trop tard6.png",
             sound: "suspens.mp3",
             clickZones: [{
                 'toStep': null,
@@ -1623,7 +1623,7 @@ const MarlenBrando = {
             }]
         }, {
             id: "demolir-machine",
-            img: "bouzin.png",
+            img: "histoire1/bouzin.png",
             clickZones: [{
                 'toStep': "partir-bouzin",
                 'type': 'oval',
@@ -1646,7 +1646,7 @@ const MarlenBrando = {
             }]
         }, {
             id: "partir-bouzin",
-            img: "bouzin2.png",
+            img: "histoire1/bouzin2.png",
             sound: "epiphanie.mp3",
             clickZones: [{
                 'toStep': "bouzin-3",
@@ -1660,7 +1660,7 @@ const MarlenBrando = {
             }]
         }, {
             id: "bouzin-3",
-            img: "bouzin3.png",
+            img: "histoire1/bouzin3.png",
             sound: "fail.mp3",
             clickZones: [{
                 'toStep': "game-over",
@@ -1677,7 +1677,7 @@ const MarlenBrando = {
         'game-over': [
             {
                 id: "game-over",
-                img: "Game over.png",
+                img: "histoire1/Game over.png",
                 sound: "Game_over.mp3",
                 video: "chargement.mp4",
                 playbackRate: 0.1,
@@ -1687,7 +1687,7 @@ const MarlenBrando = {
                 clickZones: []
             }, {
                 id: "oubliettes",
-                img: "Oubliettes.png",
+                img: "histoire1/Oubliettes.png",
                 sound: "Oubliettes.mp3",
                 clickZones: [{
                     'toStep': "game-over",
@@ -1701,7 +1701,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "go-partir",
-                img: "29.png",
+                img: "histoire1/29.png",
                 clickZones: [{
                     'toStep': "go-30",
                     'type': 'arrow',
@@ -1714,7 +1714,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "go-30",
-                img: "30.png",
+                img: "histoire1/30.png",
                 ambiance: "Baston.mp3",
                 clickZones: [{
                     'toStep': "game-over",
@@ -1731,7 +1731,7 @@ const MarlenBrando = {
         Zblugzor: [
             {
                 id: "zz-199",
-                img: "199.png",
+                img: "histoire1/199.png",
                 ambiance: "Mozart.mp3",
                 clickZones: [{
                     'toStep': "zz-200",
@@ -1745,7 +1745,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-200",
-                img: "200.png",
+                img: "histoire1/200.png",
                 ambiance: "Baston.mp3",
                 clickZones: [{
                     'toStep': "zz-fusionner",
@@ -1770,7 +1770,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-fusionner",
-                img: "201.png",
+                img: "histoire1/201.png",
                 ambiance: "Baston.mp3",
                 clickZones: [{
                     'toStep': "zz-202",
@@ -1784,7 +1784,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-202",
-                img: "202.png",
+                img: "histoire1/202.png",
                 ambiance: "Baston.mp3",
                 clickZones: [{
                     'toStep': "zz-203",
@@ -1798,7 +1798,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-203",
-                img: "203.png",
+                img: "histoire1/203.png",
                 ambiance: "Baston.mp3",
                 clickZones: [{
                     'toStep': "brandir-frichtefracht",
@@ -1821,7 +1821,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "masque-halloween",
-                img: "204.png",
+                img: "histoire1/204.png",
                 sound: "fail.mp3",
                 clickZones: [{
                     'toStep': "game-over",
@@ -1836,7 +1836,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "brandir-frichtefracht",
-                img: "205.png",
+                img: "histoire1/205.png",
                 sound: "epiphanie.mp3",
                 clickZones: [{
                     'toStep': "zz-206",
@@ -1850,7 +1850,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-206",
-                img: "206.png",
+                img: "histoire1/206.png",
                 ambiance: "Baston.mp3",
                 clickZones: [{
                     'toStep': "zz-207",
@@ -1864,7 +1864,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-207",
-                img: "207.png",
+                img: "histoire1/207.png",
                 ambiance: "Baston.mp3",
                 clickZones: [{
                     'toStep': "zz-245",
@@ -1878,7 +1878,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-245",
-                img: "245.png",
+                img: "histoire1/245.png",
                 sound: "epiphanie.mp3",
                 isWin: true,
                 clickZones: [{
@@ -1893,7 +1893,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-208",
-                img: "208.png",
+                img: "histoire1/208.png",
                 ambiance: "emotion.mp3",
                 clickZones: [{
                     'toStep': "zz-209",
@@ -1907,7 +1907,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-209",
-                img: "209.png",
+                img: "histoire1/209.png",
                 ambiance: "emotion.mp3",
                 clickZones: [{
                     'toStep': "zz-72",
@@ -1921,7 +1921,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-72",
-                img: "72.png",
+                img: "histoire1/72.png",
                 ambiance: "emotion.mp3",
                 clickZones: [{
                     'toStep': "zz-210",
@@ -1935,7 +1935,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-210",
-                img: "210.png",
+                img: "histoire1/210.png",
                 clickZones: [{
                     'toStep': "game-win",
                     'type': 'oval',
@@ -1948,7 +1948,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "game-win",
-                img: "246.png",
+                img: "histoire1/246.png",
                 sound: "Bravo.mp3",
                 clickZones: [{
                     'toStep': "SLPPE-victoire",
