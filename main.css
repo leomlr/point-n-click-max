@@ -141,7 +141,7 @@ body {
     cursor: pointer;
     transition: background-color 0.25s ease;
     background-color: rgba(255, 255, 0, 0);
-    z-index: 10;
+    z-index: 100;
 }
 
 .clickable-zone.adminMode {
@@ -282,31 +282,11 @@ body {
     pointer-events: none;
 }
 
-#miroir-container {
+.custom-sprite {
     position: absolute;
-    left: 70%;
-    top: 40%;
-    height: 18%;
-    pointer-events: none;
-    z-index: 10;
-}
-
-.miroir {
-    height: 78%;
-    width: auto;
-}
-
-#bag-container {
-    position: absolute;
-    left: 30%;
-    top: 40%;
-    height: 15%;
-    z-index: 10;
-}
-
-.bag {
-    height: 150%;
-    width: auto;
+    height: auto;
+    pointer-events: auto;
+    z-index: 8;
 }
 
 #attached-bag-container {
@@ -322,11 +302,7 @@ body {
 
 .attached-bag {
     position: absolute;
-    left: 5%;
-    top: 82%;
-    height: 15.6%;
     width: auto;
-
     background-color: transparent;
     cursor: grab;
     pointer-events: auto;
@@ -344,7 +320,7 @@ body {
 }
 
 #attached-bag-container .in-bag.dragging {
-    z-index: 100;
+    z-index: 110;
 }
 
 #bag-drop-zone {
@@ -365,13 +341,13 @@ body {
     height: 100%;
     width: 100%;
     pointer-events: none;
-    z-index: 10;
+    z-index: 120;
     background-color: transparent;
 }
 
 .draggable {
     position: absolute;
-    width: 25%;
+    width: 35%;
     aspect-ratio: 1 / 1;
     object-fit: contain;
     pointer-events: auto;
@@ -381,7 +357,7 @@ body {
 
 .draggable.dragging {
     cursor: grabbing;
-    z-index: 100;
+    z-index: 120;
 }
 
 #object-debug-tooltip {
@@ -390,7 +366,7 @@ body {
     padding: 6px 10px;
     background: rgba(0, 0, 0, 0.85);
     color: white;
-    font-size: 30px;
+    font-size: 200%;
     font-family: monospace;
     font-weight: bold;
     border-radius: 6px;
@@ -491,6 +467,12 @@ canvas {
     background-color: transparent;
 }
 
+/* Survol avec un objet compatible */
+.receptacle.active {
+    background-color: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
 /* Mode administrateur */
 .receptacle.adminMode {
     background-color: rgba(0, 150, 255, 0.3);
@@ -505,8 +487,36 @@ canvas {
     font-weight: bold;
 }
 
-/* Survol avec un objet compatible */
-.receptacle.active {
-    background-color: rgba(255, 255, 255, 0.3);
-    border-color: rgba(255, 255, 255, 0.8);
+/* Coverage step */
+
+#coverage-debug {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 0.5em 0.8em;
+
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+
+    font-family: monospace;
+    font-size: clamp(14px, 2.8vmin, 32px);
+    font-weight: bold;
+
+    border-radius: 6px;
+    white-space: nowrap;
+
+    max-width: 95%;
+    box-sizing: border-box;
+
+    pointer-events: auto;
+    user-select: text;
+    cursor: text;
+
+    z-index: 999;
+}
+
+#coverage-debug.validated {
+    background-color: #1B855A;
 }

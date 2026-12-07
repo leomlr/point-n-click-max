@@ -168,10 +168,46 @@ const MarlenBrando = {
         const zone = this.createZone(clickZone.toStep, clickZone);
         this.gameContainer.appendChild(zone);
 
+        // NOUVEAU : extraction d'un objet depuis un stock
+        if (clickZone.extractObject) {
+
+            const config = clickZone.extractObject;
+
+            if (config.stock) {
+
+                this.Objects.showExtractionStock(
+                    zone,
+                    clickZone.spriteId,
+                    config
+                ).then(canvas => {
+
+                    if (canvas && zone.isConnected) {
+                        this.Objects.enableObjectExtraction(
+                            zone,
+                            config
+                        );
+                    }
+
+                }).catch(error => {
+                    console.error("Erreur de création du stock :", error);
+                });
+
+            } else {
+
+                this.Objects.enableObjectExtraction(
+                    zone,
+                    config
+                );
+            }
+
+            return;
+        }
+
         zone.onclick = async () => {
             if (this.currentGame.stepId == "village-6" && !this.adminMode) {
                 return;
             }
+
             if (clickZone.reset) {
                 delete this.currentGame.playerWin;
                 delete this.currentGame.remainingTime;
@@ -181,96 +217,161 @@ const MarlenBrando = {
                 this.currentGame.deads = 0;
                 this.currentGame.hasBag = false;
             }
+
             if (clickZone.manageCatapultes && typeof clickZone.manageCatapultes == 'function') {
                 return this.managingCatapultes(clickZone.manageCatapultes);
             }
+
             if (clickZone.pickUpBag) {
                 if (!this.currentGame.hasBag) {
                     this.currentGame.hasBag = true;
                     return await this.applyStep('m2-31');
                 }
             }
+
             if (clickZone.addObject) {
                 const orientations = [-60, 0, 60];
-                this.Objects.createDraggableObject(clickZone.addObject.id, this.currentGame.stepId,
-                    clickZone.addObject.top, clickZone.addObject.left, clickZone.addObject.width,
-                    orientations[Math.floor(Math.random() * orientations.length)]);
+
+                this.Objects.createDraggableObject(
+                    clickZone.addObject.id,
+                    this.currentGame.stepId,
+                    clickZone.addObject.top,
+                    clickZone.addObject.left,
+                    clickZone.addObject.width,
+                    orientations[Math.floor(Math.random() * orientations.length)]
+                );
+
                 this.Objects.showDraggableObjects();
-                MarlenBrando.saveGameInLS();
+                this.saveGameInLS();
+
+                // Vérifier si une énigme de recouvrement est active
+                if (MarlenBrando.Coverage.config) {
+                    await MarlenBrando.Coverage.checkCoverage();
+                }
+
                 return;
             }
+
             if (clickZone.isBack) {
                 clearInterval(this.intervalId);
                 this.currentGame.history.pop();
             }
+
             if (clickZone.toStepCondition) {
                 clickZone.toStep = clickZone.toStepCondition(this.currentGame);
             }
+
             let toStepId = clickZone.toStep;
+
             if (toStepId == "demolir-machine") {
                 clearInterval(this.intervalId);
                 delete this.currentGame.endTime;
             }
+
             if (clickZone.testPwd) {
                 const input = document.getElementById("mdp-input");
+
                 if (input.value) {
                     const inputValue = this.encodeText(input.value);
+
                     if (inputValue == this.MDP) {
-                        return await this.applyStep(clickZone.testPwd.correct.toStep, clickZone.isBack, followingSteps);
+                        return await this.applyStep(
+                            clickZone.testPwd.correct.toStep,
+                            clickZone.isBack,
+                            followingSteps
+                        );
                     } else {
-                        return await this.applyStep(clickZone.testPwd.incorrect.toStep, clickZone.isBack, followingSteps);
+                        return await this.applyStep(
+                            clickZone.testPwd.incorrect.toStep,
+                            clickZone.isBack,
+                            followingSteps
+                        );
                     }
                 } else {
                     return false;
                 }
             }
+
             // add time to machine construction
-            if (toStepId == 'time-machine-construct' && !clickZone.addTime && !clickZone.isRe) {
+            if (
+                toStepId == 'time-machine-construct' &&
+                !clickZone.addTime &&
+                !clickZone.isRe
+            ) {
                 delete this.currentGame.endTime;
             }
+
             if (clickZone.randomSteps) {
-                toStepId = clickZone.randomSteps[Math.floor(Math.random() * clickZone.randomSteps.length)];
+                toStepId = clickZone.randomSteps[
+                    Math.floor(Math.random() * clickZone.randomSteps.length)
+                ];
             }
+
             if (clickZone.toSavedStep) {
                 toStepId = this.currentGame.saveStepId;
                 this.currentGame.path = this.currentGame.player;
+
                 delete this.currentGame.endTime;
                 delete this.currentGame.remainingTime;
             }
+
             if (!clickZone.isBack) {
                 let throws;
+
                 if (Array.isArray(clickZone.throwSteps)) {
                     throws = clickZone.throwSteps;
-                } else if (clickZone.throwSteps && clickZone.throwSteps[toStepId]) {
+                } else if (
+                    clickZone.throwSteps &&
+                    clickZone.throwSteps[toStepId]
+                ) {
                     throws = clickZone.throwSteps[toStepId];
                 }
+
                 if (clickZone.toStep && throws) {
                     followingSteps = [];
+
                     if (throws) {
                         for (var i = 1; i < throws.length; i++) {
                             followingSteps.push(throws[i]);
                         }
+
                         followingSteps.push(toStepId);
                         toStepId = throws[0];
                     }
-                } else if (clickZone.toStep == null && followingSteps && followingSteps.length > 0) {
+
+                } else if (
+                    clickZone.toStep == null &&
+                    followingSteps &&
+                    followingSteps.length > 0
+                ) {
                     toStepId = followingSteps.shift();
                 }
             }
+
             if (clickZone.path) {
                 if (clickZone.throwSteps) {
                     this.currentGame.nextPath = clickZone.path;
                 } else {
                     this.currentGame.path = clickZone.path;
                 }
-                if (['brandon', 'marlene'].includes(clickZone.path)) {
+
+                if (
+                    ['brandon', 'marlene', 'marlene2', 'zblugzor2']
+                        .includes(clickZone.path)
+                ) {
                     this.currentGame.player = clickZone.path;
                 }
             }
+
             if (clickZone.isBack) {
                 followingSteps = this.getFollowingSteps(toStepId);
             }
-            await this.applyStep(toStepId, clickZone.isBack, followingSteps);
+
+            await this.applyStep(
+                toStepId,
+                clickZone.isBack,
+                followingSteps
+            );
         };
     },
     getTotalSteps: function () {
@@ -291,6 +392,7 @@ const MarlenBrando = {
         this.discoveryPercent = Math.round(this.currentGame.discovery.length / this.totalSteps * 100);
     },
     applyStep: async function (id, isBack = false, followingSteps = null) {
+        this.Coverage.reset();
         //console.log(id, isBack, followingSteps)
         if (id == 'start-1' || id == 'village-1') {
             this.currentGame.player = null;
@@ -322,6 +424,11 @@ const MarlenBrando = {
             console.error("Unable to find step: " + id + " for player " + this.currentGame.player + " (check also path)");
             return await this.applyStep('bouzin');
         } else {
+            if (step.level == 1) {
+                this.currentGame.level = { stepId: 'start-1', path: 'starter' }
+            } else if (step.level == 2) {
+                this.currentGame.level = { stepId: 'village-1', path: 'village' }
+            }
             this.addDiscoveredStep(step.id);
             this.updateDiscoveryPercent();
             if (this.adminMode) {
@@ -456,6 +563,9 @@ const MarlenBrando = {
             document.getElementById("stats-BG").innerHTML = stats;
             this.currentGame.playerWin = true;
         }
+        if (step.id == "zz2-107") {
+            await this.Objects.showSprite('zblugzor', -15, 60, 1100);
+        }
         if (this.currentGame.path == 'SLPPE') {
             if (step.id == "statistiques") {
                 document.getElementById("SLPPE-stats-game-over").style.display = 'block';
@@ -470,11 +580,16 @@ const MarlenBrando = {
                 this.currentGame.tickets -= 1;
             }
             if (this.adminMode && step.id == "SLPPE-corridor") {
-                this.Objects.showSprite('miroir');
+                await this.Objects.showSprite('miroir', 70, 40, 245);
+            }
+        }
+        if (this.currentGame.path == 'HEPETT') {
+            if (this.adminMode && step.id == "HEPETT-corridor") {
+                await this.Objects.showSprite('miroir', 3, 74, 245);
             }
         }
         if (step.id == "m2-30" && !this.currentGame.hasBag) {
-            this.Objects.showSprite('bag');
+            await this.Objects.showSprite("bag", 10, 40, 130);
         }
         const bagContainer = document.getElementById("attached-bag-container");
 
@@ -490,6 +605,13 @@ const MarlenBrando = {
         this.Objects.showReceptacles(step.receptacles ?? []);
 
         await this.Objects.showDraggableObjects();
+
+        if (step.coverage) {
+            this.Coverage.init(step.coverage);
+
+            this.Coverage.calculateCoverage();
+            this.Coverage.showDebug();
+        }
     },
     createZone: function (id, clickZone) {
         if (!id) {
@@ -497,8 +619,17 @@ const MarlenBrando = {
         }
         const z = document.createElement('a');
         z.id = id + '-zone';
-        z.className = 'clickable-zone' + (clickZone.type ? ' clickable-' + clickZone.type : '');
-        if (clickZone.pos) {
+        z.className = 'clickable-zone' +
+            (clickZone.type ? ' clickable-' + clickZone.type : '');
+
+        if (clickZone.spriteId) {
+            z.style.display = "none";
+            requestAnimationFrame(() => {
+                this.bindZoneToSprite(z, clickZone.spriteId);
+            });
+
+        } else if (clickZone.pos) {
+
             z.style.left = clickZone.pos.left + "%";
             z.style.top = clickZone.pos.top + "%";
             z.style.width = clickZone.pos.width + "%";
@@ -506,20 +637,54 @@ const MarlenBrando = {
                 z.style.height = clickZone.pos.height + "%";
             }
             if (clickZone.pos['aspect-ratio']) {
-                z.style['aspect-ratio'] = clickZone.pos['aspect-ratio'];
+                z.style['aspect-ratio'] =
+                    clickZone.pos['aspect-ratio'];
             }
             if (clickZone.pos.rotate) {
-                z.style.transform = "rotate(" + clickZone.pos.rotate + "deg)"
-            }
-            if (this.adminMode) {
-                if (clickZone.isBack) {
-                    z.classList.add('clickable-back');
-                } else {
-                    z.classList.add('adminMode');
-                }
+                z.style.transform =
+                    "rotate(" + clickZone.pos.rotate + "deg)";
             }
         }
+
+        if (this.adminMode) {
+            if (clickZone.isBack) {
+                z.classList.add('clickable-back');
+            } else {
+                z.classList.add('adminMode');
+            }
+        }
+
         return z;
+    },
+    bindZoneToSprite: function (zone, spriteId) {
+
+        const update = () => {
+
+            if (!zone.isConnected) return;
+
+            const sprite = document.getElementById(spriteId);
+
+            if (!sprite) {
+                zone.style.display = "none";
+            } else {
+
+                const rect = sprite.getBoundingClientRect();
+                const parent = this.gameContainer.getBoundingClientRect();
+
+                zone.style.left = `${rect.left - parent.left}px`;
+                zone.style.top = `${rect.top - parent.top}px`;
+
+                zone.style.width = `${rect.width}px`;
+                zone.style.height = `${rect.height}px`;
+
+                zone.style.display =
+                    rect.width && rect.height ? "block" : "none";
+            }
+
+            requestAnimationFrame(update);
+        };
+
+        requestAnimationFrame(update);
     },
     resizeTextLabel: function () {
         const img = this.imageEl;
@@ -549,31 +714,55 @@ const MarlenBrando = {
         if (this.adminMode) {
             this.Objects.removeSprites('miroir');
         }
+
         this.Objects.removeSprites('draggable');
         this.Objects.removeSprites('bag');
         this.Objects.removeReceptacles();
-        if (this.readingVideoId && this.onEndsVideo[this.readingVideoId]) {
-            this.videoEl.removeEventListener('ended', this.onEndsVideo[this.readingVideoId]);
+
+        document.querySelectorAll('.img-wrapper .custom-sprite')
+            .forEach(el => {
+                if (!el.closest('#attached-bag-container')) {
+                    el.remove();
+                }
+            });
+
+        if (
+            this.readingVideoId &&
+            this.onEndsVideo[this.readingVideoId]
+        ) {
+            this.videoEl.removeEventListener(
+                'ended',
+                this.onEndsVideo[this.readingVideoId]
+            );
+
             delete this.onEndsVideo[this.readingVideoId];
         }
-        document.querySelectorAll('.clickable-zone').forEach(el => el.remove());
-        document.querySelectorAll('.gif-overlay').forEach(el => el.remove());
-        document.querySelector('.chrono-wrapper').classList.remove('visible');
-        document.querySelector('.input-group').classList.remove('visible');
+
+        document.querySelectorAll('.clickable-zone')
+            .forEach(el => el.remove());
+
+        document.querySelectorAll('.gif-overlay')
+            .forEach(el => el.remove());
+
+        document.querySelector('.chrono-wrapper')
+            .classList.remove('visible');
+
+        document.querySelector('.input-group')
+            .classList.remove('visible');
+
         document.getElementById("mdp-input").value = "";
+
         clearInterval(this.intervalId);
+
         document.getElementById("loading-text").style.display = 'none';
+
         this.cataEl.innerHTML = "";
+
         //this.hideTextWindow();
+
         document.getElementById("stats-BG").style.display = 'none';
         document.getElementById("SLPPE-stats-game-over").style.display = 'none';
         document.getElementById("SLPPE-stats-percent").style.display = 'none';
-    },
-    encodeText(str) {
-        const utf8 = new TextEncoder().encode(str);
-        let binary = "";
-        utf8.forEach(b => binary += String.fromCharCode(b));
-        return btoa(binary);
     },
     saveGameInLS: function () {
         if (typeof localStorage !== 'undefined') {
@@ -699,7 +888,12 @@ const MarlenBrando = {
         if (step.atEndPath) {
             this.currentGame.path = step.atEndPath;
         }
-        return await this.applyStep(step.atEndStep);
+        let nextStepId = step.atEndStep;
+        if (step.id == 'game-over') {
+            this.currentGame.path = this.currentGame.level.path;
+            nextStepId = this.currentGame.level.stepId;
+        }
+        return await this.applyStep(nextStepId);
     },
     managingCatapultes: function (incrementor) {
         const n = document.querySelectorAll('.catapulte').length;
@@ -787,13 +981,14 @@ const MarlenBrando = {
     GamePaths: {
         bouzin: {
             id: "bouzin",
-            img: "bouzin-error.png",
+            img: "common/bouzin-error.png",
             clickZones: []
         },
         starter: [
             {
                 id: "start-1",
-                img: "1.png",
+                level: 1,
+                img: "histoire1/1.png",
                 sound: "village_de_noel.mp3",
                 clickZones: [{
                     'toStep': "start-2",
@@ -807,7 +1002,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "start-2",
-                img: "2.png",
+                img: "histoire1/2.png",
                 sound: "village_de_noel.mp3",
                 clickZones: [{
                     'toStep': "start-3",
@@ -821,7 +1016,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "start-3",
-                img: "3.png",
+                img: "histoire1/3.png",
                 clickZones: [{
                     'toStep': "start-4",
                     'type': 'arrow',
@@ -834,7 +1029,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "start-4",
-                img: "4.png",
+                img: "histoire1/4.png",
                 sound: "hyper_suspens.mp3",
                 clickZones: [{
                     'toStep': "start-5",
@@ -848,7 +1043,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "start-5",
-                img: "5.png",
+                img: "histoire1/5.png",
                 clickZones: [{
                     'toStep': "start-6",
                     'type': 'arrow',
@@ -861,7 +1056,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "start-6",
-                img: "6.png",
+                img: "histoire1/6.png",
                 clickZones: [{
                     'toStep': "go-partir",
                     'path': 'game-over',
@@ -884,7 +1079,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "player-select",
-                img: "7.png",
+                img: "histoire1/7.png",
                 ambiance: "Attente.mp3",
                 hideBag: true,
                 clickZones: [{
@@ -911,575 +1106,9 @@ const MarlenBrando = {
                 }]
             }
         ],
-        SLPPE: [
-            {
-                id: "SLPPE",
-                img: "SLPPE.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "SLPPE2",
-                    'type': 'arrow',
-                    'pos': {
-                        left: 74,
-                        top: 90,
-                        width: 23.5,
-                        height: 9,
-                    }
-                }, {
-                    'toStep': "SLPPE-corridor",
-                    'type': 'square',
-                    'pos': {
-                        left: 69,
-                        top: 4,
-                        width: 14.5,
-                        height: 21,
-                    }
-                }]
-            }, {
-                id: "SLPPE2",
-                img: "SLPPE2.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "game-over",
-                    'path': "game-over",
-                    'type': 'arrow',
-                    'pos': {
-                        left: 74,
-                        top: 90,
-                        width: 23.5,
-                        height: 8,
-                    }
-                }]
-            }, {
-                id: "SLPPE-corridor",
-                img: "SLPPE corridor.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': null,
-                    'toStepCondition': (currentGame) => currentGame.playerWin ? "SLPPE-victoire" : "SLPPE",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 1,
-                        'top': 92,
-                        'width': 20.5,
-                        'height': 7.5,
-                        'rotate': 180
-                    }
-                }, {
-                    'toStep': "oeuvres",
-                    'type': 'square',
-                    'pos': {
-                        'left': 27.5,
-                        'top': 78.5,
-                        'width': 16,
-                        'height': 22
-                    }
-                }, {
-                    'toStep': "statistiques",
-                    'type': 'square',
-                    'pos': {
-                        'left': 52.5,
-                        'top': 78,
-                        'width': 16,
-                        'height': 22
-                    }
-                }, {
-                    'toStep': "credits",
-                    'type': 'square',
-                    'pos': {
-                        'left': 25.5,
-                        'top': 45.5,
-                        'width': 13,
-                        'height': 19
-                    }
-                }, {
-                    'toStep': null,
-                    'toStepCondition': (currentGame) => currentGame.tickets > 0 ? "porte-piscine-2" : "porte-piscine-1",
-                    'type': 'square',
-                    'pos': {
-                        'left': 43.5,
-                        'top': 42,
-                        'width': 21,
-                        'height': 23
-                    }
-                }, {
-                    'toStep': 'porte-SLPPE-premium',
-                    'type': 'square',
-                    'pos': {
-                        'left': 56.5,
-                        'top': 9,
-                        'width': 22,
-                        'height': 23
-                    }
-                }, {
-                    'toStep': "village-1",
-                    'path': 'village',
-                    'type': 'oval',
-                    'pos': {
-                        'left': 72.5,
-                        'top': 41,
-                        'width': 20,
-                        'height': 12
-                    }
-                }]
-            }, {
-                id: "oeuvres",
-                img: "Oeuvres.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "SLPPE-corridor",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 3.5,
-                        'top': 89.5,
-                        'width': 25,
-                        'height': 8,
-                        'rotate': 180
-                    }
-                }]
-            }, {
-                id: "statistiques",
-                img: "Statistiques.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "SLPPE-corridor",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 3.5,
-                        'top': 89.5,
-                        'width': 25,
-                        'height': 8,
-                        'rotate': 180
-                    }
-                }]
-            }, {
-                id: "credits",
-                img: "Crédits.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "SLPPE-corridor",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 4.5,
-                        'top': 89,
-                        'width': 23.5,
-                        'height': 8,
-                        'rotate': 180
-                    }
-                }, {
-                    'toStep': "credits-2",
-                    'type': 'oval',
-                    'pos': {
-                        'left': 36.5,
-                        'top': 87,
-                        'width': 15.5,
-                        'height': 7.5
-                    }
-                }]
-            }, {
-                id: "credits-2",
-                img: "Crédits2.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "credits",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 4.5,
-                        'top': 89,
-                        'width': 23.5,
-                        'height': 8,
-                        'rotate': 180
-                    }
-                }, {
-                    'toStep': "start-1",
-                    'path': 'starter',
-                    'reset': true,
-                    'type': 'oval',
-                    'pos': {
-                        'left': 36.5,
-                        'top': 38,
-                        'width': 25.5,
-                        'height': 12.5
-                    }
-                }]
-            }, {
-                id: "porte-piscine-1",
-                img: "Porte piscine1.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "SLPPE-corridor",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 3.5,
-                        'top': 89.5,
-                        'width': 22.5,
-                        'height': 8,
-                        'rotate': 180
-                    }
-                }]
-            }, {
-                id: "porte-piscine-2",
-                img: "Porte piscine2.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "SLPPE-corridor",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 3.5,
-                        'top': 89.5,
-                        'width': 22.5,
-                        'height': 8,
-                        'rotate': 180
-                    }
-                }, {
-                    'toStep': "piscine-1",
-                    'type': 'oval',
-                    'pos': {
-                        'left': 48.5,
-                        'top': 84.5,
-                        'width': 24.5,
-                        'height': 9.5
-                    }
-                }]
-            }, {
-                id: "SLPPE-victoire",
-                img: "SLPPE victoire.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "start-1",
-                    'path': 'starter',
-                    'type': 'oval',
-                    'pos': {
-                        left: 7,
-                        top: 85.5,
-                        width: 17.5,
-                        height: 9,
-                    }
-                }, {
-                    'toStep': "SLPPE-corridor",
-                    'type': 'square',
-                    'pos': {
-                        left: 69,
-                        top: 4,
-                        width: 14.5,
-                        height: 21,
-                    }
-                }]
-            }, {
-                id: "porte-SLPPE-premium",
-                img: "Porte SLPPE premium.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "SLPPE-corridor",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 2.5,
-                        'top': 90,
-                        'width': 18.5,
-                        'height': 7.5,
-                        'rotate': 180
-                    }
-                }, {
-                    'toStep': null,
-                    'toStepCondition': (currentGame) => currentGame.playerWin ? "oui-sincere" : "oui-menteur",
-                    'type': 'oval',
-                    'pos': {
-                        'left': 36.5,
-                        'top': 81.5,
-                        'width': 20.5,
-                        'height': 9.5,
-                        'rotate': 180
-                    }
-                }, {
-                    'toStep': null,
-                    'toStepCondition': (currentGame) => currentGame.playerWin ? "non-menteur" : "non-sincere",
-                    'type': 'oval',
-                    'pos': {
-                        'left': 72.5,
-                        'top': 81.5,
-                        'width': 20.5,
-                        'height': 9.5,
-                        'rotate': 180
-                    }
-                }]
-            }, {
-                id: "oui-sincere",
-                img: "Oui sincère.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "SLPPE-premium-corridor",
-                    'type': 'oval',
-                    'pos': {
-                        'left': 57.5,
-                        'top': 83.5,
-                        'width': 21,
-                        'height': 9.5
-                    }
-                }]
-            }, {
-                id: "oui-menteur",
-                img: "Oui menteur.png",
-                ambiance: "Baston.mp3",
-                clickZones: [{
-                    'toStep': "game-over",
-                    'path': 'game-over',
-                    'type': 'oval',
-                    'pos': {
-                        'left': 11.5,
-                        'top': 82.5,
-                        'width': 24.5,
-                        'height': 10
-                    }
-                }]
-            }, {
-                id: "non-sincere",
-                img: "Non sincère1.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "non-sincere-2",
-                    'type': 'oval',
-                    'pos': {
-                        'left': 40.5,
-                        'top': 79.5,
-                        'width': 23.5,
-                        'height': 11
-                    }
-                }]
-            }, {
-                id: "non-sincere-2",
-                img: "Non sincère2.png",
-                sound: "epiphanie.mp3",
-                clickZones: [{
-                    'toStep': "SLPPE-corridor",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 8,
-                        'top': 86,
-                        'width': 28.5,
-                        'height': 11.5,
-                        'rotate': 180
-                    }
-                }]
-            }, {
-                id: "non-menteur",
-                img: "Non menteur.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "game-over",
-                    'path': 'game-over',
-                    'type': 'oval',
-                    'pos': {
-                        'left': 36.5,
-                        'top': 82.5,
-                        'width': 23.5,
-                        'height': 11
-                    }
-                }]
-            }, {
-                id: "piscine-1",
-                img: "Piscine1.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "SLPPE-corridor",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 2,
-                        'top': 90,
-                        'width': 21.5,
-                        'height': 8.5,
-                        'rotate': 180
-                    }
-                }, {
-                    'toStep': "oubliettes",
-                    'path': 'game-over',
-                    'type': 'oval',
-                    'pos': {
-                        'left': 5.5,
-                        'top': 21.5,
-                        'width': 46.5,
-                        'height': 11
-                    }
-                }, {
-                    'toStep': "piscine-2",
-                    'type': 'oval',
-                    'pos': {
-                        'left': 63.5,
-                        'top': 22,
-                        'width': 34,
-                        'height': 10
-                    }
-                }]
-            }, {
-                id: "piscine-2",
-                img: "Piscine2.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "piscine-1",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 2,
-                        'top': 90,
-                        'width': 21.5,
-                        'height': 8.5,
-                        'rotate': 180
-                    }
-                }]
-            }, {
-                id: "SLPPE-premium-corridor",
-                img: "SLPPE premium corridor.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "SLPPE-corridor",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': -2,
-                        'top': 88,
-                        'width': 23.5,
-                        'height': 8.5,
-                        'rotate': 90
-                    }
-                }, {
-                    'toStep': "SLPPE-premium-bibliotheque",
-                    'type': 'door',
-                    'pos': {
-                        'left': 7,
-                        'top': 40,
-                        'width': 22,
-                        'height': 43
-                    }
-                }, {
-                    'toStep': "SLPPE-premium-cine",
-                    'type': 'door',
-                    'pos': {
-                        'left': 48,
-                        'top': 47.5,
-                        'width': 16,
-                        'height': 27
-                    }
-                }, {
-                    'toStep': "SLPPE-premium-distributeur",
-                    'type': 'square',
-                    'pos': {
-                        'left': 75.5,
-                        'top': 49,
-                        'width': 8,
-                        'height': 7.5
-                    }
-                }]
-            }, {
-                id: "SLPPE-premium-bibliotheque",
-                img: "SLPPE premium bibliothèque.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "SLPPE-premium-corridor",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': -2,
-                        'top': 88,
-                        'width': 23.5,
-                        'height': 8.5,
-                        'rotate': 90
-                    }
-                }, {
-                    'toStep': "mag-1",
-                    'type': 'oval',
-                    'pos': {
-                        'left': 38,
-                        'top': 81,
-                        'width': 25.5,
-                        'height': 12
-                    }
-                }]
-            }, {
-                id: "mag-1",
-                img: "mag1.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "mag-2",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 62,
-                        'top': 87.5,
-                        'width': 30,
-                        'height': 10.5
-                    }
-                }]
-            }, {
-                id: "mag-2",
-                img: "mag2.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "SLPPE-premium-bibliotheque",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 62,
-                        'top': 87.5,
-                        'width': 30,
-                        'height': 10.5
-                    }
-                }]
-            }, {
-                id: "SLPPE-premium-cine",
-                img: "SLPPE premium ciné.png",
-                video: "Rencontre Brandon_Marlene.mp4",
-                playbackRate: 1,
-                loopVideo: true,
-                atEndStep: "SLPPE-premium-corridor",
-                clickZones: [{
-                    'toStep': "SLPPE-premium-corridor",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 82,
-                        'top': 90,
-                        'width': 17.5,
-                        'height': 7,
-                        'rotate': 90
-                    }
-                }]
-            }, {
-                id: "SLPPE-premium-distributeur",
-                img: "SLPPE premium distributeur.png",
-                ambiance: "SLPPE.mp3",
-                clickZones: [{
-                    'toStep': "SLPPE-premium-corridor",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 2.5,
-                        'top': 90,
-                        'width': 16.5,
-                        'height': 7,
-                        'rotate': 90
-                    }
-                }, {
-                    'toStep': "SLPPE-premium-ticket",
-                    'type': 'oval',
-                    'pos': {
-                        'left': 32,
-                        'top': 73.5,
-                        'width': 34.5,
-                        'height': 15
-                    }
-                }]
-            }, {
-                id: "SLPPE-premium-ticket",
-                img: "SLPPE premium ticket.png",
-                sound: "epiphanie.mp3",
-                clickZones: [{
-                    'toStep': "SLPPE-premium-corridor",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 7.5,
-                        'top': 86,
-                        'width': 29.5,
-                        'height': 11,
-                        'rotate': 180
-                    }
-                }]
-            }
-        ],
         troptard: [{
             id: "TROP-TARD",
-            img: "Trop tard.png",
+            img: "histoire1/Trop tard.png",
             sound: "Trop_tard.mp3",
             clickZones: [{
                 'toStep': "TROP-TARD2",
@@ -1493,7 +1122,7 @@ const MarlenBrando = {
             }]
         }, {
             id: "TROP-TARD2",
-            img: "Trop tard2.png",
+            img: "histoire1/Trop tard2.png",
             clickZones: [{
                 'toStep': "TROP-TARD3",
                 'type': 'arrow',
@@ -1506,7 +1135,7 @@ const MarlenBrando = {
             }]
         }, {
             id: "TROP-TARD3",
-            img: "Trop tard3.png",
+            img: "histoire1/Trop tard3.png",
             clickZones: [{
                 'toStep': "TROP-TARD7",
                 'type': 'oval',
@@ -1528,7 +1157,7 @@ const MarlenBrando = {
             }]
         }, {
             id: "TROP-TARD7",
-            img: "Trop tard7.png",
+            img: "histoire1/Trop tard7.png",
             sound: "fail.mp3",
             clickZones: [{
                 'toStep': "oubliettes",
@@ -1552,7 +1181,7 @@ const MarlenBrando = {
             }]
         }, {
             id: "TROP-TARD4",
-            img: "Trop tard4.png",
+            img: "histoire1/Trop tard4.png",
             clickZones: [{
                 'toStep': "time-machine-construct",
                 'type': 'arrow',
@@ -1570,7 +1199,7 @@ const MarlenBrando = {
                 src: "under-construction-animated-gif-8.gif",
                 class: "time-machine-construct"
             }],
-            img: "machine.png",
+            img: "histoire1/machine.png",
             clickZones: [{
                 'toStep': "demolir-machine",
                 'type': 'oval',
@@ -1583,7 +1212,7 @@ const MarlenBrando = {
             }]
         }, {
             id: "TROP-TARD5",
-            img: "Trop tard5.png",
+            img: "histoire1/Trop tard5.png",
             sound: "Bravo.mp3",
             clickZones: [{
                 'toStep': "TROP-TARD6",
@@ -1608,7 +1237,7 @@ const MarlenBrando = {
             }]
         }, {
             id: "TROP-TARD6",
-            img: "Trop tard6.png",
+            img: "histoire1/Trop tard6.png",
             sound: "suspens.mp3",
             clickZones: [{
                 'toStep': null,
@@ -1623,7 +1252,7 @@ const MarlenBrando = {
             }]
         }, {
             id: "demolir-machine",
-            img: "bouzin.png",
+            img: "histoire1/bouzin.png",
             clickZones: [{
                 'toStep': "partir-bouzin",
                 'type': 'oval',
@@ -1646,7 +1275,7 @@ const MarlenBrando = {
             }]
         }, {
             id: "partir-bouzin",
-            img: "bouzin2.png",
+            img: "histoire1/bouzin2.png",
             sound: "epiphanie.mp3",
             clickZones: [{
                 'toStep': "bouzin-3",
@@ -1660,7 +1289,7 @@ const MarlenBrando = {
             }]
         }, {
             id: "bouzin-3",
-            img: "bouzin3.png",
+            img: "histoire1/bouzin3.png",
             sound: "fail.mp3",
             clickZones: [{
                 'toStep': "game-over",
@@ -1677,7 +1306,7 @@ const MarlenBrando = {
         'game-over': [
             {
                 id: "game-over",
-                img: "Game over.png",
+                img: "histoire1/Game over.png",
                 sound: "Game_over.mp3",
                 video: "chargement.mp4",
                 playbackRate: 0.1,
@@ -1687,7 +1316,7 @@ const MarlenBrando = {
                 clickZones: []
             }, {
                 id: "oubliettes",
-                img: "Oubliettes.png",
+                img: "histoire1/Oubliettes.png",
                 sound: "Oubliettes.mp3",
                 clickZones: [{
                     'toStep': "game-over",
@@ -1701,7 +1330,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "go-partir",
-                img: "29.png",
+                img: "histoire1/29.png",
                 clickZones: [{
                     'toStep': "go-30",
                     'type': 'arrow',
@@ -1714,7 +1343,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "go-30",
-                img: "30.png",
+                img: "histoire1/30.png",
                 ambiance: "Baston.mp3",
                 clickZones: [{
                     'toStep': "game-over",
@@ -1731,7 +1360,7 @@ const MarlenBrando = {
         Zblugzor: [
             {
                 id: "zz-199",
-                img: "199.png",
+                img: "histoire1/199.png",
                 ambiance: "Mozart.mp3",
                 clickZones: [{
                     'toStep': "zz-200",
@@ -1745,7 +1374,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-200",
-                img: "200.png",
+                img: "histoire1/200.png",
                 ambiance: "Baston.mp3",
                 clickZones: [{
                     'toStep': "zz-fusionner",
@@ -1770,7 +1399,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-fusionner",
-                img: "201.png",
+                img: "histoire1/201.png",
                 ambiance: "Baston.mp3",
                 clickZones: [{
                     'toStep': "zz-202",
@@ -1784,7 +1413,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-202",
-                img: "202.png",
+                img: "histoire1/202.png",
                 ambiance: "Baston.mp3",
                 clickZones: [{
                     'toStep': "zz-203",
@@ -1798,7 +1427,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-203",
-                img: "203.png",
+                img: "histoire1/203.png",
                 ambiance: "Baston.mp3",
                 clickZones: [{
                     'toStep': "brandir-frichtefracht",
@@ -1821,7 +1450,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "masque-halloween",
-                img: "204.png",
+                img: "histoire1/204.png",
                 sound: "fail.mp3",
                 clickZones: [{
                     'toStep': "game-over",
@@ -1836,7 +1465,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "brandir-frichtefracht",
-                img: "205.png",
+                img: "histoire1/205.png",
                 sound: "epiphanie.mp3",
                 clickZones: [{
                     'toStep': "zz-206",
@@ -1850,7 +1479,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-206",
-                img: "206.png",
+                img: "histoire1/206.png",
                 ambiance: "Baston.mp3",
                 clickZones: [{
                     'toStep': "zz-207",
@@ -1864,7 +1493,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-207",
-                img: "207.png",
+                img: "histoire1/207.png",
                 ambiance: "Baston.mp3",
                 clickZones: [{
                     'toStep': "zz-245",
@@ -1878,7 +1507,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-245",
-                img: "245.png",
+                img: "histoire1/245.png",
                 sound: "epiphanie.mp3",
                 isWin: true,
                 clickZones: [{
@@ -1893,7 +1522,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-208",
-                img: "208.png",
+                img: "histoire1/208.png",
                 ambiance: "emotion.mp3",
                 clickZones: [{
                     'toStep': "zz-209",
@@ -1907,7 +1536,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-209",
-                img: "209.png",
+                img: "histoire1/209.png",
                 ambiance: "emotion.mp3",
                 clickZones: [{
                     'toStep': "zz-72",
@@ -1921,7 +1550,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-72",
-                img: "72.png",
+                img: "histoire1/72.png",
                 ambiance: "emotion.mp3",
                 clickZones: [{
                     'toStep': "zz-210",
@@ -1935,7 +1564,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "zz-210",
-                img: "210.png",
+                img: "histoire1/210.png",
                 clickZones: [{
                     'toStep': "game-win",
                     'type': 'oval',
@@ -1948,7 +1577,7 @@ const MarlenBrando = {
                 }]
             }, {
                 id: "game-win",
-                img: "246.png",
+                img: "histoire1/246.png",
                 sound: "Bravo.mp3",
                 clickZones: [{
                     'toStep': "SLPPE-victoire",
@@ -1969,6 +1598,7 @@ const MarlenBrando = {
         marlene2: MARLENE_2_STEPS,
         village: [{
             id: "village-1",
+            level: 2,
             img: "histoire2/1.png",
             sound: "village_de_noel.mp3",
             clickZones: [{

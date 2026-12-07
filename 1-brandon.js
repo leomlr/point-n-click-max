@@ -1,7 +1,7 @@
 const BRANDON_STEPS = [
     {
         id: "re-brandon",
-        img: "Re Brandon.png",
+        img: "histoire1/Re Brandon.png",
         clickZones: [{
             'toStep': null,
             'isRe': true,
@@ -12,22 +12,11 @@ const BRANDON_STEPS = [
                 'width': 29,
                 'height': 10
             }
-        }, {
-            'toStep': "SLPPE",
-            'path': 'SLPPE',
-            'isRe': true,
-            'type': 'oval',
-            'pos': {
-                'left': 11.5,
-                'top': 80,
-                'width': 19,
-                'height': 9.5
-            }
         }]
     },
     {
         id: "b-8",
-        img: "8.png",
+        img: "histoire1/8.png",
         ambiance: "Attente.mp3",
         clickZones: [{
             'toStep': "b-10",
@@ -41,7 +30,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-10",
-        img: "10.png",
+        img: "histoire1/10.png",
         ambiance: "Attente.mp3",
         clickZones: [{
             'toStep': "b-12",
@@ -55,7 +44,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "page-suspens",
-        img: "11.png",
+        img: "common/page-suspens.png",
         sound: "suspens.mp3",
         isThrowStep: true,
         clickZones: [{
@@ -70,7 +59,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-12",
-        img: "12.png",
+        img: "histoire1/12.png",
         sound: "terreur.mp3",
         clickZones: [{
             'toStep': "b-13",
@@ -84,7 +73,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-13",
-        img: "13.png",
+        img: "histoire1/13.png",
         clickZones: [{
             'toStep': null,
             'toStepCondition': (currentGame) => currentGame.playerWin ? "SLPPE-victoire" : "SLPPE",
@@ -108,7 +97,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "montagnes-lugubres",
-        img: "17.png",
+        img: "histoire1/17.png",
         ambiance: "Montagnes_hallucinees.mp3",
         clickZones: [{
             'toStep': "b-18",
@@ -122,7 +111,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-18",
-        img: "18.png",
+        img: "histoire1/18.png",
         ambiance: "Montagnes_hallucinees.mp3",
         clickZones: [{
             'toStep': "couper-gauche",
@@ -148,7 +137,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "couper-gauche",
-        img: "19.png",
+        img: "histoire1/19.png",
         ambiance: "Montagnes_hallucinees.mp3",
         clickZones: [{
             'toStep': "b-20",
@@ -162,7 +151,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-20",
-        img: "20.png",
+        img: "histoire1/20.png",
         ambiance: "Montagnes_hallucinees.mp3",
         clickZones: [{
             'toStep': "b-21",
@@ -176,7 +165,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-21",
-        img: "21.png",
+        img: "histoire1/21.png",
         ambiance: "Montagnes_hallucinees.mp3",
         clickZones: [{
             'toStep': "plonger-lac",
@@ -201,7 +190,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "plonger-lac",
-        img: "22.png",
+        img: "histoire1/22.png",
         ambiance: "Montagnes_hallucinees.mp3",
         isSaveStep: true,
         clickZones: [{
@@ -216,7 +205,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-23",
-        img: "23.png",
+        img: "histoire1/23.png",
         ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': "b-24",
@@ -230,7 +219,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-24",
-        img: "24.png",
+        img: "histoire1/24.png",
         ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': "parler-poisson-combattant",
@@ -253,7 +242,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "parler-poisson-combattant",
-        img: "25.png",
+        img: "histoire1/25.png",
         ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': "partir-37",
@@ -276,7 +265,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "ecole-poisson",
-        img: "26.png",
+        img: "histoire1/26.png",
         ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': "b-27",
@@ -290,7 +279,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-27",
-        img: "27.png",
+        img: "histoire1/27.png",
         ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': "TROP-TARD7",
@@ -315,7 +304,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "parler-poisson-combattant-2",
-        img: "28.png",
+        img: "histoire1/28.png",
         ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': "TROP-TARD",
@@ -330,7 +319,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "continuer-plus-haut",
-        img: "31.png",
+        img: "histoire1/31.png",
         ambiance: "Montagnes_hallucinees.mp3",
         isThrowStep: true,
         clickZones: [{
@@ -345,7 +334,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "partir-37",
-        img: "37.png",
+        img: "histoire1/37.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "b-49",
@@ -360,7 +349,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-32",
-        img: "32.png",
+        img: "histoire1/32.png",
         ambiance: "Montagnes_hallucinees.mp3",
         clickZones: [{
             'toStep': "b-33",
@@ -374,7 +363,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-33",
-        img: "33.png",
+        img: "histoire1/33.png",
         ambiance: "Montagnes_hallucinees.mp3",
         clickZones: [{
             'toStep': "b-34",
@@ -389,7 +378,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-34",
-        img: "34.png",
+        img: "histoire1/34.png",
         ambiance: "Montagnes_hallucinees.mp3",
         clickZones: [{
             'toStep': "b-35",
@@ -403,7 +392,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-35",
-        img: "35.png",
+        img: "histoire1/35.png",
         ambiance: "Montagnes_hallucinees.mp3",
         clickZones: [{
             'toStep': "lecher-empreinte",
@@ -428,7 +417,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "lecher-empreinte",
-        img: "36.png",
+        img: "histoire1/36.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "b-38",
@@ -442,7 +431,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-38",
-        img: "38.png",
+        img: "histoire1/38.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "b-39",
@@ -466,7 +455,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-39",
-        img: "39.png",
+        img: "histoire1/39.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': null,
@@ -491,7 +480,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-40",
-        img: "40.png",
+        img: "histoire1/40.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "b-41",
@@ -514,7 +503,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-42",
-        img: "42.png",
+        img: "histoire1/42.png",
         ambiance: "Montagnes_hallucinees.mp3",
         clickZones: [{
             'toStep': "b-43",
@@ -530,7 +519,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-43",
-        img: "43.png",
+        img: "histoire1/43.png",
         ambiance: "Montagnes_hallucinees.mp3",
         clickZones: [{
             'toStep': "b-44",
@@ -544,7 +533,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-44",
-        img: "44.png",
+        img: "histoire1/44.png",
         ambiance: "Montagnes_hallucinees.mp3",
         clickZones: [{
             'toStep': null,
@@ -579,7 +568,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "rentrer-grotte",
-        img: "45.png",
+        img: "histoire1/45.png",
         sound: "epiphanie.mp3",
         clickZones: [{
             'toStep': "b-46",
@@ -594,7 +583,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-46",
-        img: "46.png",
+        img: "histoire1/46.png",
         sound: "fail.mp3",
         clickZones: [{
             'toStep': "b-47",
@@ -608,7 +597,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-47",
-        img: "47.png",
+        img: "histoire1/47.png",
         clickZones: [{
             'toStep': "b-48",
             'type': 'arrow',
@@ -621,7 +610,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-48",
-        img: "48.png",
+        img: "histoire1/48.png",
         sound: "usine_de_recyclage.mp3",
         clickZones: [{
             'toStep': "game-over",
@@ -636,7 +625,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-41",
-        img: "41.png",
+        img: "histoire1/41.png",
         ambiance: "Montagnes_hallucinees.mp3",
         clickZones: [{
             'toStep': "b-42",
@@ -650,7 +639,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-49",
-        img: "49.png",
+        img: "histoire1/49.png",
         ambiance: "Hopital.mp3",
         clickZones: [{
             'toStep': "b-50",
@@ -664,7 +653,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-50",
-        img: "50.png",
+        img: "histoire1/50.png",
         ambiance: "Hopital.mp3",
         clickZones: [{
             'toStep': "b-51",
@@ -678,7 +667,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-51",
-        img: "51.png",
+        img: "histoire1/51.png",
         ambiance: "Hopital.mp3",
         clickZones: [{
             'toStep': "cantine",
@@ -701,7 +690,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "cantine",
-        img: "52.png",
+        img: "histoire1/52.png",
         ambiance: "Hopital.mp3",
         clickZones: [{
             'toStep': "frite",
@@ -724,7 +713,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "frite",
-        img: "53.png",
+        img: "histoire1/53.png",
         sound: "epiphanie.mp3",
         clickZones: [{
             'toStep': "b-54",
@@ -738,7 +727,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-54",
-        img: "54.png",
+        img: "histoire1/54.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "oubliettes",
@@ -753,7 +742,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "gauffre",
-        img: "55.png",
+        img: "histoire1/55.png",
         ambiance: "Hopital.mp3",
         clickZones: [{
             'toStep': "b-56",
@@ -767,7 +756,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-56",
-        img: "56.png",
+        img: "histoire1/56.png",
         ambiance: "Hopital.mp3",
         onInput: true,
         clickZones: [{
@@ -798,7 +787,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-57",
-        img: "57.png",
+        img: "histoire1/57.png",
         ambiance: "Hopital.mp3",
         onInput: true,
         clickZones: [{
@@ -830,7 +819,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-58",
-        img: "58.png",
+        img: "histoire1/58.png",
         ambiance: "Hopital.mp3",
         clickZones: [{
             'toStep': "aucune-idee",
@@ -844,7 +833,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "aucune-idee",
-        img: "59.png",
+        img: "histoire1/59.png",
         ambiance: "Hopital.mp3",
         clickZones: [{
             'toStep': "b-62",
@@ -858,7 +847,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-60",
-        img: "60.png",
+        img: "histoire1/60.png",
         ambiance: "Hopital.mp3",
         clickZones: [{
             'toStep': "b-61",
@@ -872,7 +861,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-61",
-        img: "61.png",
+        img: "histoire1/61.png",
         sound: "epiphanie.mp3",
         clickZones: [{
             'toStep': "b-63",
@@ -886,7 +875,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-62",
-        img: "62.png",
+        img: "histoire1/62.png",
         ambiance: "Hopital.mp3",
         clickZones: [{
             'toStep': "TROP-TARD",
@@ -901,7 +890,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-63",
-        img: "63.png",
+        img: "histoire1/63.png",
         ambiance: "Hopital.mp3",
         clickZones: [{
             'toStep': null,
@@ -926,7 +915,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-64",
-        img: "64.png",
+        img: "histoire1/64.png",
         sound: "Bravo.mp3",
         clickZones: [{
             'toStep': "b-65",
@@ -940,7 +929,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-65",
-        img: "65.png",
+        img: "histoire1/65.png",
         clickZones: [{
             'toStep': "donner-enfant-allergique",
             'type': 'oval',
@@ -962,7 +951,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "donner-enfant-allergique",
-        img: "66.png",
+        img: "histoire1/66.png",
         clickZones: [{
             'toStep': "miam-gauffre",
             'type': 'oval',
@@ -975,7 +964,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "miam-gauffre",
-        img: "67.png",
+        img: "histoire1/67.png",
         clickZones: [{
             'toStep': "b-68",
             'type': 'arrow',
@@ -988,7 +977,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-68",
-        img: "68.png",
+        img: "histoire1/68.png",
         sound: "terreur.mp3",
         clickZones: [{
             'toStep': "b-69",
@@ -1002,7 +991,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-69",
-        img: "69.png",
+        img: "histoire1/69.png",
         clickZones: [{
             'toStep': "b-70",
             'type': 'arrow',
@@ -1015,7 +1004,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-70",
-        img: "70.png",
+        img: "histoire1/70.png",
         sound: "Bravo.mp3",
         clickZones: [{
             'toStep': "b-71",
@@ -1029,7 +1018,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-71",
-        img: "71.png",
+        img: "histoire1/71.png",
         ambiance: "emotion.mp3",
         clickZones: [{
             'toStep': "zz-72",
@@ -1044,7 +1033,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "se-battre",
-        img: "73.png",
+        img: "histoire1/73.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "b-74",
@@ -1058,7 +1047,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-74",
-        img: "74.png",
+        img: "histoire1/74.png",
         ambiance: "Montagnes_hallucinees.mp3",
         isSaveStep: true,
         clickZones: [{
@@ -1085,7 +1074,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-75",
-        img: "75.png",
+        img: "histoire1/75.png",
         ambiance: "Montagnes_hallucinees.mp3",
         clickZones: [{
             'toStep': "b-76",
@@ -1099,7 +1088,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-76",
-        img: "76.png",
+        img: "histoire1/76.png",
         ambiance: "Montagnes_hallucinees.mp3",
         clickZones: [{
             'toStep': "b-77",
@@ -1113,7 +1102,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-77",
-        img: "77.png",
+        img: "histoire1/77.png",
         ambiance: "Montagnes_hallucinees.mp3",
         clickZones: [{
             'toStep': null,
@@ -1149,7 +1138,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "continuer-grimper",
-        img: "78.png",
+        img: "histoire1/78.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "b-79",
@@ -1163,7 +1152,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-79",
-        img: "79.png",
+        img: "histoire1/79.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "attaquer-monstre",
@@ -1195,7 +1184,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "attaquer-monstre",
-        img: "81.png",
+        img: "histoire1/81.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "b-82",
@@ -1209,7 +1198,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-82",
-        img: "82.png",
+        img: "histoire1/82.png",
         sound: "Bravo.mp3",
         clickZones: [{
             'toStep': "b-83",
@@ -1223,7 +1212,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-83",
-        img: "83.png",
+        img: "histoire1/83.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "b-84",
@@ -1237,7 +1226,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-84",
-        img: "84.png",
+        img: "histoire1/84.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "attaquer-boule-neige",
@@ -1260,7 +1249,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "foncer-frichtefracht",
-        img: "87.png",
+        img: "histoire1/87.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "b-88",
@@ -1274,7 +1263,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "attaquer-boule-neige",
-        img: "85.png",
+        img: "histoire1/85.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "b-86",
@@ -1288,7 +1277,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-86",
-        img: "86.png",
+        img: "histoire1/86.png",
         sound: "fail.mp3",
         clickZones: [{
             'toStep': "b-49",
@@ -1302,7 +1291,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "chanter-berceuse",
-        img: "80.png",
+        img: "histoire1/80.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "b-49",
@@ -1317,7 +1306,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "b-88",
-        img: "88.png",
+        img: "histoire1/88.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "suivre-zblugzor-tyro",
@@ -1351,7 +1340,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "suivre-zblugzor-tyro",
-        img: "197.png",
+        img: "histoire1/197.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "zz-199",
@@ -1366,7 +1355,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "sauter-zblugzor-films",
-        img: "89.png",
+        img: "histoire1/89.png",
         sound: "fail.mp3",
         clickZones: [{
             'toStep': "game-over",
@@ -1381,7 +1370,7 @@ const BRANDON_STEPS = [
         }]
     }, {
         id: "demander-n-catapultes",
-        img: "195.png",
+        img: "histoire1/195.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "attaquer-monstre",

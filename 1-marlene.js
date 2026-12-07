@@ -1,7 +1,7 @@
 const MARLENE_STEPS = [
     {
         id: "re-marlene",
-        img: "Re Marlène.png",
+        img: "histoire1/Re Marlène.png",
         clickZones: [{
             'toStep': null,
             'isRe': true,
@@ -12,21 +12,10 @@ const MARLENE_STEPS = [
                 'width': 29,
                 'height': 10
             }
-        }, {
-            'toStep': "SLPPE",
-            'path': 'SLPPE',
-            'isRe': true,
-            'type': 'oval',
-            'pos': {
-                'left': 11.5,
-                'top': 80,
-                'width': 19,
-                'height': 9.5
-            }
         }]
     }, {
         id: "m-9",
-        img: "9.png",
+        img: "histoire1/9.png",
         ambiance: "Attente.mp3",
         clickZones: [{
             'toStep': "m-14",
@@ -40,7 +29,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-14",
-        img: "14.png",
+        img: "histoire1/14.png",
         ambiance: "Attente.mp3",
         clickZones: [{
             'toStep': "m-15",
@@ -54,9 +43,10 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "page-suspens",
-        img: "11.png",
+        img: "common/page-suspens.png",
         sound: "suspens.mp3",
         isThrowStep: true,
+        hideBag: true,
         clickZones: [{
             'toStep': null,
             'type': 'arrow',
@@ -70,8 +60,9 @@ const MARLENE_STEPS = [
     }, {
         id: "page-suspens-bis",
         sound: "hyper_suspens.mp3",
-        img: "11bis.png",
+        img: "common/page-suspens-bis.png",
         isThrowStep: true,
+        hideBag: true,
         clickZones: [{
             'toStep': null,
             'type': 'square',
@@ -95,7 +86,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-15",
-        img: "15.png",
+        img: "histoire1/15.png",
         sound: "terreur.mp3",
         clickZones: [{
             'toStep': "m-16",
@@ -109,7 +100,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-16",
-        img: "16.png",
+        img: "histoire1/16.png",
         clickZones: [{
             'toStep': null,
             'toStepCondition': (currentGame) => currentGame.playerWin ? "SLPPE-victoire" : "SLPPE",
@@ -133,7 +124,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "souterrains-poisseuses",
-        img: "90.png",
+        img: "histoire1/90.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-91",
@@ -147,7 +138,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-91",
-        img: "91.png",
+        img: "histoire1/91.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-92",
@@ -161,7 +152,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-92",
-        img: "92.png",
+        img: "histoire1/92.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-93",
@@ -175,7 +166,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-93",
-        img: "93.png",
+        img: "histoire1/93.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-102",
@@ -199,7 +190,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-102",
-        img: "102.png",
+        img: "histoire1/102.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-93",
@@ -224,7 +215,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-103",
-        img: "103.png",
+        img: "histoire1/103.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-103",
@@ -258,7 +249,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-104",
-        img: "104.png",
+        img: "histoire1/104.png",
         isThrowStep: true,
         clickZones: [{
             'toStep': null,
@@ -273,7 +264,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "crier-fort",
-        img: "105.png",
+        img: "histoire1/105.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-106",
@@ -288,7 +279,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-106",
-        img: "106.png",
+        img: "histoire1/106.png",
         ambiance: "Bougie.mp3",
         isSaveStep: true,
         clickZones: [{
@@ -303,7 +294,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-107",
-        img: "107.png",
+        img: "histoire1/107.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-108",
@@ -317,7 +308,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-108",
-        img: "108.png",
+        img: "histoire1/108.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-110",
@@ -340,7 +331,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-109",
-        img: "109.png",
+        img: "histoire1/109.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-111",
@@ -354,7 +345,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-110",
-        img: "110.png",
+        img: "histoire1/110.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-111",
@@ -368,7 +359,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-111",
-        img: "111.png",
+        img: "histoire1/111.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-112",
@@ -382,7 +373,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-112",
-        img: "112.png",
+        img: "histoire1/112.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "non-je-reste",
@@ -405,7 +396,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "daccord-je-suis",
-        img: "117.png",
+        img: "histoire1/117.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "suivre-individu",
@@ -428,7 +419,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "direction-bruit",
-        img: "118.png",
+        img: "histoire1/118.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "m-119",
@@ -442,7 +433,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-119",
-        img: "119.png",
+        img: "histoire1/119.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "affront-QQR",
@@ -483,7 +474,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "non-je-reste",
-        img: "113.png",
+        img: "histoire1/113.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-114",
@@ -497,7 +488,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-114",
-        img: "114.png",
+        img: "histoire1/114.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-115",
@@ -511,7 +502,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-115",
-        img: "115.png",
+        img: "histoire1/115.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "affront-QQR",
@@ -525,7 +516,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "affront-QQR",
-        img: "116.png",
+        img: "histoire1/116.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "game-over",
@@ -540,7 +531,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "suivre-individu",
-        img: "120.png",
+        img: "histoire1/120.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "course-poursuite",
@@ -559,7 +550,7 @@ const MARLENE_STEPS = [
         atEndStep: 'm-121'
     }, {
         id: "m-121",
-        img: "121.png",
+        img: "histoire1/121.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "rentrer-chatiere",
@@ -583,7 +574,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "continuer-fuir",
-        img: "122.png",
+        img: "histoire1/122.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "m-123",
@@ -597,7 +588,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-123",
-        img: "123.png",
+        img: "histoire1/123.png",
         sound: "Bravo.mp3",
         clickZones: [{
             'toStep': "TROP-TARD",
@@ -612,7 +603,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-94",
-        img: "94.png",
+        img: "histoire1/94.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-93",
@@ -637,7 +628,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-95",
-        img: "95.png",
+        img: "histoire1/95.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-94",
@@ -662,7 +653,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-96",
-        img: "96.png",
+        img: "histoire1/96.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-95",
@@ -687,7 +678,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-97",
-        img: "97.png",
+        img: "histoire1/97.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-96",
@@ -712,7 +703,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-98",
-        img: "98.png",
+        img: "histoire1/98.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-99",
@@ -747,7 +738,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-99",
-        img: "99.png",
+        img: "histoire1/99.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-98",
@@ -772,7 +763,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-100",
-        img: "100.png",
+        img: "histoire1/100.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-99",
@@ -797,7 +788,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-101",
-        img: "101.png",
+        img: "histoire1/101.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-98",
@@ -822,7 +813,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-124",
-        img: "124.png",
+        img: "histoire1/124.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-125",
@@ -856,7 +847,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-125",
-        img: "125.png",
+        img: "histoire1/125.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-126",
@@ -890,7 +881,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-126",
-        img: "126.png",
+        img: "histoire1/126.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-125",
@@ -914,7 +905,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-127",
-        img: "127.png",
+        img: "histoire1/127.png",
         ambiance: "dnb_club_marlene2.mp3",
         clickZones: [{
             'toStep': "m-126",
@@ -938,7 +929,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-128",
-        img: "128.png",
+        img: "histoire1/128.png",
         ambiance: "dnb_club_marlene2.mp3",
         clickZones: [{
             'toStep': "m-129",
@@ -953,7 +944,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-129",
-        img: "129.png",
+        img: "histoire1/129.png",
         ambiance: "dnb_club_marlene2.mp3",
         clickZones: [{
             'toStep': "m-130",
@@ -968,7 +959,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-130",
-        img: "130.png",
+        img: "histoire1/130.png",
         ambiance: "dnb_club_marlene2.mp3",
         clickZones: [{
             'toStep': "aller-lidl",
@@ -992,7 +983,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "aller-lidl",
-        img: "131.png",
+        img: "histoire1/131.png",
         clickZones: [{
             'toStep': "m-132",
             'type': 'arrow',
@@ -1006,7 +997,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-132",
-        img: "132.png",
+        img: "histoire1/132.png",
         clickZones: [{
             'toStep': "m-132-5",
             'type': 'oval',
@@ -1028,7 +1019,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-132-5",
-        img: "132,5.png",
+        img: "histoire1/132,5.png",
         clickZones: [{
             'toStep': "m-133",
             'type': 'arrow',
@@ -1041,7 +1032,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-133",
-        img: "133.png",
+        img: "histoire1/133.png",
         ambiance: "dnb_club_marlene2.mp3",
         clickZones: [{
             'toStep': "m-134",
@@ -1056,7 +1047,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-134",
-        img: "134.png",
+        img: "histoire1/134.png",
         ambiance: "dnb_club_marlene3.mp3",
         clickZones: [{
             'toStep': "aller-bar",
@@ -1079,7 +1070,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "rester-danser",
-        img: "135.png",
+        img: "histoire1/135.png",
         ambiance: "dnb_club_marlene3.mp3",
         clickZones: [{
             'toStep': "marlene-danse",
@@ -1093,7 +1084,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "aller-bar",
-        img: "138.png",
+        img: "histoire1/138.png",
         ambiance: "ambiance_bar.mp3",
         clickZones: [{
             'toStep': "m-139",
@@ -1107,10 +1098,10 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "marlene-danse",
-        img: "136.png",
+        img: "histoire1/136.png",
         ambiance: "dnb_club_marlene.mp3",
         gif: [{
-            src: "danse marlène.gif",
+            src: "histoire1/danse marlène.gif",
             class: "danse-marlene"
         }],
         clickZones: [{
@@ -1125,10 +1116,10 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-137",
-        img: "137.png",
+        img: "histoire1/137.png",
         ambiance: "dnb_club_marlene.mp3",
         gif: [{
-            src: "danse marlène.gif",
+            src: "histoire1/danse marlène.gif",
             class: "danse-marlene-2"
         }],
         clickZones: [{
@@ -1143,7 +1134,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-139",
-        img: "139.png",
+        img: "histoire1/139.png",
         sound: "epiphanie.mp3",
         clickZones: [{
             'toStep': "m-140",
@@ -1157,7 +1148,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-140",
-        img: "140.png",
+        img: "histoire1/140.png",
         ambiance: "ambiance_bar.mp3",
         clickZones: [{
             'toStep': "oubliettes",
@@ -1181,7 +1172,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "defier-flechettes",
-        img: "141.png",
+        img: "histoire1/141.png",
         ambiance: "ambiance_bar.mp3",
         clickZones: [{
             'toStep': "m-142",
@@ -1195,7 +1186,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-142",
-        img: "142.png",
+        img: "histoire1/142.png",
         ambiance: "ambiance_bar.mp3",
         clickZones: [{
             'toStep': null,
@@ -1210,7 +1201,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-143",
-        img: "143.png",
+        img: "histoire1/143.png",
         ambiance: "ambiance_bar.mp3",
         clickZones: [{
             'toStep': "m-148",
@@ -1224,7 +1215,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-148",
-        img: "148.png",
+        img: "histoire1/148.png",
         ambiance: "ambiance_bar.mp3",
         clickZones: [{
             'toStep': "m-149",
@@ -1238,7 +1229,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-149",
-        img: "149.png",
+        img: "histoire1/149.png",
         ambiance: "ambiance_bar.mp3",
         clickZones: [{
             'toStep': "m-147",
@@ -1252,7 +1243,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-144",
-        img: "144.png",
+        img: "histoire1/144.png",
         ambiance: "ambiance_bar.mp3",
         clickZones: [{
             'toStep': "m-150",
@@ -1266,7 +1257,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-150",
-        img: "150.png",
+        img: "histoire1/150.png",
         ambiance: "ambiance_bar.mp3",
         clickZones: [{
             'toStep': "m-151",
@@ -1280,7 +1271,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-151",
-        img: "151.png",
+        img: "histoire1/151.png",
         ambiance: "ambiance_bar.mp3",
         clickZones: [{
             'toStep': "m-147",
@@ -1294,7 +1285,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-145",
-        img: "145.png",
+        img: "histoire1/145.png",
         ambiance: "ambiance_bar.mp3",
         clickZones: [{
             'toStep': "m-146",
@@ -1308,7 +1299,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-146",
-        img: "146.png",
+        img: "histoire1/146.png",
         ambiance: "ambiance_bar.mp3",
         clickZones: [{
             'toStep': "m-147",
@@ -1322,7 +1313,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-147",
-        img: "147.png",
+        img: "histoire1/147.png",
         ambiance: "ambiance_bar.mp3",
         clickZones: [{
             'toStep': "m-152",
@@ -1336,7 +1327,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-152",
-        img: "152.png",
+        img: "histoire1/152.png",
         ambiance: "dechirax.mp3",
         clickZones: [{
             'toStep': "m-153",
@@ -1350,7 +1341,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-153",
-        img: "153.png",
+        img: "histoire1/153.png",
         ambiance: "dechirax.mp3",
         clickZones: [{
             'toStep': "m-154",
@@ -1364,7 +1355,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-154",
-        img: "154.png",
+        img: "histoire1/154.png",
         ambiance: "dechirax.mp3",
         clickZones: [{
             'toStep': "m-155",
@@ -1378,7 +1369,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-155",
-        img: "155.png",
+        img: "histoire1/155.png",
         ambiance: "dechirax.mp3",
         clickZones: [{
             'toStep': "m-156",
@@ -1392,7 +1383,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-156",
-        img: "156.png",
+        img: "histoire1/156.png",
         ambiance: "dechirax.mp3",
         clickZones: [{
             'toStep': "m-157",
@@ -1406,7 +1397,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-157",
-        img: "157.png",
+        img: "histoire1/157.png",
         clickZones: [{
             'toStep': "m-158",
             'type': 'arrow',
@@ -1419,7 +1410,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-158",
-        img: "158.png",
+        img: "histoire1/158.png",
         sound: "suspens.mp3",
         clickZones: [{
             'toStep': "terreur-QQR",
@@ -1433,7 +1424,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-159",
-        img: "159.png",
+        img: "histoire1/159.png",
         sound: "suspens.mp3",
         clickZones: [{
             'toStep': "terreur-QQR",
@@ -1447,7 +1438,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "rentrer-chatiere",
-        img: "160.png",
+        img: "histoire1/160.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "affront-QQR",
@@ -1470,7 +1461,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "sortir-grotte",
-        img: "161.png",
+        img: "histoire1/161.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "terreur-QQR",
@@ -1485,10 +1476,10 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "terreur-QQR",
-        img: "162.png",
+        img: "histoire1/162.png",
         ambiance: "Baston.mp3",
         gif: [{
-            src: "QQR_leo.gif",
+            src: "histoire1/QQR_leo.gif",
             class: "QQR-0"
         }],
         clickZones: [{
@@ -1503,7 +1494,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-163",
-        img: "163.png",
+        img: "histoire1/163.png",
         sound: "Reflexion1.mp3",
         clickZones: [{
             'toStep': "m-164",
@@ -1517,7 +1508,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-164",
-        img: "164.png",
+        img: "histoire1/164.png",
         sound: "Reflexion1.mp3",
         clickZones: [{
             'toStep': "bombe-atomique",
@@ -1550,7 +1541,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "construire-catapulte",
-        img: "165.png",
+        img: "histoire1/165.png",
         sound: "epiphanie.mp3",
         clickZones: [{
             'toStep': "m-171",
@@ -1564,7 +1555,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "bombe-atomique",
-        img: "166.png",
+        img: "histoire1/166.png",
         sound: "epiphanie.mp3",
         clickZones: [{
             'toStep': "m-167",
@@ -1578,7 +1569,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-167",
-        img: "167.png",
+        img: "histoire1/167.png",
         sound: "Reflexion2.mp3",
         clickZones: [{
             'toStep': "m-168",
@@ -1601,7 +1592,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-168",
-        img: "168.png",
+        img: "histoire1/168.png",
         sound: "Reflexion2.mp3",
         clickZones: [{
             'toStep': "oui-appuyer",
@@ -1625,7 +1616,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "oui-appuyer",
-        img: "169.png",
+        img: "histoire1/169.png",
         sound: "terreur.mp3",
         clickZones: [{
             'toStep': "m-170",
@@ -1640,7 +1631,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-170",
-        img: "170.png",
+        img: "histoire1/170.png",
         clickZones: [{
             'toStep': "game-over",
             'path': 'game-over',
@@ -1654,10 +1645,10 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-171",
-        img: "171.png",
+        img: "histoire1/171.png",
         ambiance: "Baston.mp3",
         gif: [{
-            src: "QQR_leo.gif",
+            src: "histoire1/QQR_leo.gif",
             class: "QQR-1"
         }],
         clickZones: [{
@@ -1683,7 +1674,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "tirer-avec-catapulte",
-        img: "172.png",
+        img: "histoire1/172.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "faire-rien",
@@ -1707,7 +1698,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "faire-rien",
-        img: "173.png",
+        img: "histoire1/173.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "m-174",
@@ -1721,10 +1712,10 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-174",
-        img: "174.png",
+        img: "histoire1/174.png",
         ambiance: "Baston.mp3",
         gif: [{
-            src: "QQR_leo.gif",
+            src: "histoire1/QQR_leo.gif",
             class: "QQR-2"
         }],
         clickZones: [{
@@ -1739,7 +1730,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-175",
-        img: "175.png",
+        img: "histoire1/175.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "m-176",
@@ -1753,7 +1744,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-176",
-        img: "176.png",
+        img: "histoire1/176.png",
         ambiance: "emotion.mp3",
         clickZones: [{
             'toStep': "m-177",
@@ -1767,7 +1758,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-177",
-        img: "177.png",
+        img: "histoire1/177.png",
         ambiance: "emotion.mp3",
         clickZones: [{
             'toStep': "m-chargement",
@@ -1782,7 +1773,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-chargement",
-        img: "178.png",
+        img: "histoire1/178.png",
         ambiance: "Attente.mp3",
         video: "chargement.mp4",
         playbackRate: 0.3,
@@ -1790,7 +1781,7 @@ const MARLENE_STEPS = [
         clickZones: []
     }, {
         id: "m-179",
-        img: "179.png",
+        img: "histoire1/179.png",
         ambiance: "emotion.mp3",
         clickZones: [{
             'toStep': "m-180",
@@ -1804,7 +1795,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-180",
-        img: "180.png",
+        img: "histoire1/180.png",
         ambiance: "emotion.mp3",
         clickZones: [{
             'toStep': "m-181",
@@ -1818,7 +1809,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-181",
-        img: "181.png",
+        img: "histoire1/181.png",
         ambiance: "emotion.mp3",
         clickZones: [{
             'toStep': "m-182",
@@ -1832,7 +1823,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-182",
-        img: "182.png",
+        img: "histoire1/182.png",
         ambiance: "emotion.mp3",
         clickZones: [{
             'toStep': "m-183",
@@ -1846,7 +1837,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-183",
-        img: "183.png",
+        img: "histoire1/183.png",
         ambiance: "emotion.mp3",
         clickZones: [{
             'toStep': "m-184",
@@ -1860,7 +1851,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-184",
-        img: "184.png",
+        img: "histoire1/184.png",
         clickZones: [{
             'toStep': "m-185",
             'type': 'oval',
@@ -1873,7 +1864,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-185",
-        img: "185.png",
+        img: "histoire1/185.png",
         sound: "Bravo.mp3",
         clickZones: [{
             'toStep': null,
@@ -1898,7 +1889,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "reflechir",
-        img: "186.png",
+        img: "histoire1/186.png",
         clickZones: [{
             'toStep': "m-188",
             'throwSteps': ["m-187"],
@@ -1921,7 +1912,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-187",
-        img: "187.png",
+        img: "histoire1/187.png",
         isThrowStep: true,
         clickZones: [{
             'toStep': null,
@@ -1935,7 +1926,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-188",
-        img: "188.png",
+        img: "histoire1/188.png",
         sound: "usine_de_recyclage.mp3",
         clickZones: [{
             'toStep': "game-over",
@@ -1950,7 +1941,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "partir-multi-catapulte",
-        img: "189.png",
+        img: "histoire1/189.png",
         ambiance: "Attente.mp3",
         clickZones: [{
             'toStep': "fabrique-de-catapultes",
@@ -1964,7 +1955,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "fabrique-de-catapultes",
-        img: "190.png",
+        img: "histoire1/190.png",
         ambiance: "Attente.mp3",
         clickZones: [{
             'toStep': null,
@@ -2003,7 +1994,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-191",
-        img: "191.png",
+        img: "histoire1/191.png",
         ambiance: "Attente.mp3",
         clickZones: [{
             'toStep': "fabrique-de-catapultes-2",
@@ -2027,7 +2018,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "fabrique-de-catapultes-2",
-        img: "193.png",
+        img: "histoire1/193.png",
         ambiance: "Attente.mp3",
         clickZones: [{
             'toStep': null,
@@ -2066,7 +2057,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-192",
-        img: "192.png",
+        img: "histoire1/192.png",
         sound: "Bravo.mp3",
         isThrowStep: true,
         clickZones: [{
@@ -2081,7 +2072,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-194",
-        img: "194.png",
+        img: "histoire1/194.png",
         sound: "epiphanie.mp3",
         clickZones: [{
             'toStep': "m-188",
@@ -2095,7 +2086,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-196",
-        img: "196.png",
+        img: "histoire1/196.png",
         clickZones: [{
             'toStep': "m-198",
             'type': 'arrow',
@@ -2108,7 +2099,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-198",
-        img: "198.png",
+        img: "histoire1/198.png",
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "zz-199",
@@ -2123,7 +2114,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-211",
-        img: "211.png",
+        img: "histoire1/211.png",
         ambiance: "dnb_club_marlene.mp3",
         clickZones: [{
             'toStep': "m-212",
@@ -2137,10 +2128,10 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-212",
-        img: "212.png",
+        img: "histoire1/212.png",
         ambiance: "dnb_club_marlene.mp3",
         gif: [{
-            src: "danse marlène.gif",
+            src: "histoire1/danse marlène.gif",
             class: "danse-marlene-2"
         }],
         clickZones: [{
@@ -2155,13 +2146,13 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-213",
-        img: "213.png",
+        img: "histoire1/213.png",
         ambiance: "dnb_club_marlene.mp3",
         gif: [{
-            src: "danse marlène.gif",
+            src: "histoire1/danse marlène.gif",
             class: "danse-marlene-2"
         }, {
-            src: "danse cheval.gif",
+            src: "histoire1/danse cheval.gif",
             class: "danse-cheval"
         }],
         clickZones: [{
@@ -2176,10 +2167,10 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-214",
-        img: "214.png",
+        img: "histoire1/214.png",
         ambiance: "dnb_club_marlene.mp3",
         gif: [{
-            src: "danse marlène.gif",
+            src: "histoire1/danse marlène.gif",
             class: "danse-marlene-2"
         }],
         clickZones: [{
@@ -2194,10 +2185,10 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-215",
-        img: "215.png",
+        img: "histoire1/215.png",
         ambiance: "dnb_club_marlene.mp3",
         gif: [{
-            src: "danse marlène.gif",
+            src: "histoire1/danse marlène.gif",
             class: "danse-marlene-2"
         }],
         clickZones: [{
@@ -2212,10 +2203,10 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-216",
-        img: "216.png",
+        img: "histoire1/216.png",
         ambiance: "dnb_club_marlene.mp3",
         gif: [{
-            src: "danse marlène.gif",
+            src: "histoire1/danse marlène.gif",
             class: "danse-marlene-2"
         }],
         clickZones: [{
@@ -2239,7 +2230,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-217",
-        img: "217.png",
+        img: "histoire1/217.png",
         ambiance: "dnb_club_marlene.mp3",
         clickZones: [{
             'toStep': "m-218",
@@ -2262,7 +2253,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-218",
-        img: "218.png",
+        img: "histoire1/218.png",
         ambiance: "dnb_club_marlene.mp3",
         clickZones: [{
             'toStep': "m-219",
@@ -2276,10 +2267,10 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-219",
-        img: "219.png",
+        img: "histoire1/219.png",
         ambiance: "dnb_club_marlene.mp3",
         gif: [{
-            src: "danse marlène.gif",
+            src: "histoire1/danse marlène.gif",
             class: "danse-marlene-2"
         }],
         clickZones: [{
@@ -2294,7 +2285,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-220",
-        img: "220.png",
+        img: "histoire1/220.png",
         ambiance: "dnb_club_marlene.mp3",
         clickZones: [{
             'toStep': "m-221",
@@ -2308,7 +2299,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-221",
-        img: "221.png",
+        img: "histoire1/221.png",
         ambiance: "dnb_club_marlene.mp3",
         clickZones: [{
             'toStep': "m-222",
@@ -2322,7 +2313,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-222",
-        img: "222.png",
+        img: "histoire1/222.png",
         ambiance: "dnb_club_marlene.mp3",
         clickZones: [{
             'toStep': "m-223",
@@ -2336,10 +2327,10 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-223",
-        img: "223.png",
+        img: "histoire1/223.png",
         ambiance: "dnb_club_marlene.mp3",
         gif: [{
-            src: "danse marlène.gif",
+            src: "histoire1/danse marlène.gif",
             class: "danse-marlene-2"
         }],
         clickZones: [{
@@ -2354,10 +2345,10 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-224",
-        img: "224.png",
+        img: "histoire1/224.png",
         ambiance: "dnb_club_marlene.mp3",
         gif: [{
-            src: "danse marlène.gif",
+            src: "histoire1/danse marlène.gif",
             class: "danse-marlene-2"
         }],
         clickZones: [{
@@ -2372,7 +2363,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-225",
-        img: "225.png",
+        img: "histoire1/225.png",
         sound: "epiphanie.mp3",
         clickZones: [{
             'toStep': "m-226",
@@ -2386,7 +2377,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-226",
-        img: "226.png",
+        img: "histoire1/226.png",
         ambiance: "dnb_club_marlene.mp3",
         clickZones: [{
             'toStep': "m-227",
@@ -2400,7 +2391,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-227",
-        img: "227.png",
+        img: "histoire1/227.png",
         clickZones: [{
             'toStep': "m-159",
             'type': 'oval',
@@ -2413,7 +2404,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-228",
-        img: "228.png",
+        img: "histoire1/228.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-234",
@@ -2448,7 +2439,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-229",
-        img: "229.png",
+        img: "histoire1/229.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-230",
@@ -2482,7 +2473,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-230",
-        img: "230.png",
+        img: "histoire1/230.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-229",
@@ -2507,7 +2498,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-232",
-        img: "232.png",
+        img: "histoire1/232.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-230",
@@ -2532,7 +2523,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-233",
-        img: "233.png",
+        img: "histoire1/233.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-232",
@@ -2557,7 +2548,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-243",
-        img: "243.png",
+        img: "histoire1/243.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-233",
@@ -2581,7 +2572,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-231",
-        img: "231.png",
+        img: "histoire1/231.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-229",
@@ -2606,7 +2597,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-242",
-        img: "242.png",
+        img: "histoire1/242.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-231",
@@ -2621,7 +2612,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-234",
-        img: "234.png",
+        img: "histoire1/234.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-235",
@@ -2655,7 +2646,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-235",
-        img: "235.png",
+        img: "histoire1/235.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-234",
@@ -2680,7 +2671,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-244",
-        img: "244.png",
+        img: "histoire1/244.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-235",
@@ -2705,7 +2696,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-236",
-        img: "236.png",
+        img: "histoire1/236.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-234",
@@ -2730,7 +2721,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-237",
-        img: "237.png",
+        img: "histoire1/237.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-236",
@@ -2755,7 +2746,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-238",
-        img: "238.png",
+        img: "histoire1/238.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-124",
@@ -2780,7 +2771,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-239",
-        img: "239.png",
+        img: "histoire1/239.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-238",
@@ -2795,7 +2786,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-240",
-        img: "240.png",
+        img: "histoire1/240.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-125",
@@ -2820,7 +2811,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-241",
-        img: "241.png",
+        img: "histoire1/241.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-240",
@@ -2835,7 +2826,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "catatract-247",
-        img: "247.png",
+        img: "histoire1/247.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-243",
@@ -2849,7 +2840,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "catatract-248",
-        img: "248.png",
+        img: "histoire1/248.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-244",
@@ -2863,7 +2854,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "catatract-249",
-        img: "249.png",
+        img: "histoire1/249.png",
         ambiance: "Bougie.mp3",
         clickZones: [{
             'toStep': "m-100",
