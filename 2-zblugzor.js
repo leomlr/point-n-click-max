@@ -132,7 +132,7 @@ const ZBLUGZOR_2_STEPS = [
         coverage: {
             target: 'zblugzor',
             objects: ['menthe', 'erable'],
-            threshold: 70,
+            threshold: 80,
             scale: 0.5,
             toStep: 'coco-max'
         },
@@ -142,11 +142,10 @@ const ZBLUGZOR_2_STEPS = [
             'type': 'square',
             'extractObject': {
                 id: 'menthe',
-                width: 15,
                 stock: {
-                    left: 85,
-                    top: 82,
-                    width: 120
+                    left: 10,
+                    top: 15,
+                    width: 20
                 }
             }
         }, {
@@ -155,11 +154,10 @@ const ZBLUGZOR_2_STEPS = [
             'type': 'square',
             'extractObject': {
                 id: 'erable',
-                width: 15,
                 stock: {
-                    left: 85,
-                    top: 90,
-                    width: 120
+                    left: 30,
+                    top: 15,
+                    width: 20
                 }
             }
         }]
