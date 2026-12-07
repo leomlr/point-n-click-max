@@ -564,7 +564,7 @@ const MarlenBrando = {
             this.currentGame.playerWin = true;
         }
         if (step.id == "zz2-107") {
-            await this.Objects.showSprite('zblugzor', -15, 60, 1100);
+            await this.Objects.showSprite('zblugzor', 2, 60, 100);
         }
         if (this.currentGame.path == 'SLPPE') {
             if (step.id == "statistiques") {
@@ -580,29 +580,18 @@ const MarlenBrando = {
                 this.currentGame.tickets -= 1;
             }
             if (this.adminMode && step.id == "SLPPE-corridor") {
-                await this.Objects.showSprite('miroir', 70, 40, 245);
+                await this.Objects.showSprite('miroir', 74, 40, 22);
             }
         }
         if (this.currentGame.path == 'HEPETT') {
             if (this.adminMode && step.id == "HEPETT-corridor") {
-                await this.Objects.showSprite('miroir', 3, 74, 245);
+                await this.Objects.showSprite('miroir', 3, 74, 22);
             }
         }
         if (step.id == "m2-30" && !this.currentGame.hasBag) {
-            await this.Objects.showSprite("bag", 10, 40, 130);
+            await this.Objects.showSprite("bag", 10, 40, 25);
         }
-        const bagContainer = document.getElementById("attached-bag-container");
-
-        if (step.hideBag || !this.currentGame.hasBag) {
-            bagContainer.style.display = "none";
-        } else {
-            bagContainer.style.display = "";
-
-            if (!bagContainer.querySelector(".attached-bag")) {
-                await this.Objects.attachBag();
-            }
-        }
-        this.Objects.showReceptacles(step.receptacles ?? []);
+        await this.Objects.manageBagView(step);
 
         await this.Objects.showDraggableObjects();
 

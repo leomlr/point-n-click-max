@@ -1,5 +1,5 @@
 MarlenBrando.Objects = {
-    DEFAULT_OBJ_SIZE: 35,
+    DEFAULT_OBJ_SIZE: 32,
     init: function (currentGame, adminMode) {
         this.currentGame = currentGame;
         this.adminMode = adminMode;
@@ -36,7 +36,7 @@ MarlenBrando.Objects = {
             canvas.style.top = `${top ?? 0}%`;
 
             if (width !== null) {
-                canvas.style.width = `${width}px`;
+                canvas.style.width = `${width}%`;
             }
 
             canvas.style.height = "auto";
@@ -189,7 +189,7 @@ MarlenBrando.Objects = {
         );
 
         if (!bag) {
-            bag = await this.showSprite("attached-bag", 5, 70, 250);
+            bag = await this.showSprite("attached-bag", 5, 70, 25);
 
             // Restaurer la position sauvegardée
             const position = this.currentGame.bagPosition;
@@ -489,6 +489,24 @@ MarlenBrando.Objects = {
         MarlenBrando.saveGameInLS();
 
         console.log("Sac réinitialisé.");
+    },
+    manageBagView: async function (step) {
+        const bagContainer = document.getElementById("attached-bag-container");
+        const allowedBagPaths = ["marlene2"];
+        if (
+            step.hideBag ||
+            !this.currentGame.hasBag ||
+            !allowedBagPaths.includes(this.currentGame.path)
+        ) {
+            bagContainer.style.display = "none";
+        } else {
+            bagContainer.style.display = "";
+
+            if (!bagContainer.querySelector(".attached-bag")) {
+                await this.attachBag();
+            }
+        }
+        this.showReceptacles(step.receptacles ?? []);
     },
     removeBackground: function (img, id = null) {
         const canvas = document.createElement("canvas");
@@ -949,7 +967,7 @@ MarlenBrando.Objects = {
 
         canvas.style.left = `${stock.left}%`;
         canvas.style.top = `${stock.top}%`;
-        canvas.style.width = `${stock.width ?? 100}px`;
+        canvas.style.width = `${stock.width ?? 20}%`;
         canvas.style.height = "auto";
 
         // Placer le stock derrière les objets déplacables
