@@ -436,38 +436,8 @@ const MarlenBrando = {
                 document.getElementById("stepId-text").textContent = id + ": " + step.img;
             }
         }
-        if (step.ambiance) {
-            const src = 'media/audio/' + step.ambiance;
-            const audioEl = this.audioEl(this.nextAmbianceEl);
-            if (audioEl && !audioEl.src.endsWith(src)) {
-                this.fadeOutAndStop(this.nextAmbianceEl);
-                if (this.nextAmbianceEl == "bg-sound-A") {
-                    this.nextAmbianceEl = "bg-sound-B";
-                } else if (this.nextAmbianceEl == "bg-sound-B") {
-                    this.nextAmbianceEl = "bg-sound-A";
-                }
-                this.audioEl(this.nextAmbianceEl).src = src;
-                this.fadeInAndPlay(this.nextAmbianceEl);
-            }
-        } else {
-            this.fadeOutAndStop(this.nextAmbianceEl);
-        }
-        if (step.sound) {
-            const src = 'media/audio/' + step.sound;
-            const audioEl = this.audioEl(this.nextShortEl);
-            if (audioEl && !audioEl.src.endsWith(src)) {
-                this.fadeOutAndStop(this.nextShortEl);
-                if (this.nextShortEl == "short-sound-A") {
-                    this.nextShortEl = "short-sound-B";
-                } else if (this.nextShortEl == "short-sound-B") {
-                    this.nextShortEl = "short-sound-A";
-                }
-                this.audioEl(this.nextShortEl).src = src;
-                this.fadeInAndPlay(this.nextShortEl);
-            }
-        } else {
-            this.fadeOutAndStop(this.nextShortEl);
-        }
+        this.updateAudio(step);
+
         if (id == "game-over") {
             if (!this.currentGame.isArrivingToGame) {
                 this.currentGame.deads += 1;
@@ -922,6 +892,46 @@ const MarlenBrando = {
         };
         this.saveGameInLS();
         await this.Objects.attachBag();
+    },
+    updateAudioChannel: function (file, channel, prefix) {
+
+        const currentId = this[channel];
+
+        if (!file) {
+            this.fadeOutAndStop(currentId);
+            return;
+        }
+
+        const src = `media/audio/${file}`;
+        const audio = this.audioEl(currentId);
+
+        if (!audio || audio.src.endsWith(src)) {
+            return;
+        }
+
+        this.fadeOutAndStop(currentId);
+
+        const nextId = currentId === `${prefix}-A`
+            ? `${prefix}-B`
+            : `${prefix}-A`;
+
+        this[channel] = nextId;
+
+        this.audioEl(nextId).src = src;
+        this.fadeInAndPlay(nextId);
+    },
+
+    updateAudio: function (step) {
+        this.updateAudioChannel(
+            step.ambiance,
+            "nextAmbianceEl",
+            "bg-sound"
+        );
+        this.updateAudioChannel(
+            step.sound,
+            "nextShortEl",
+            "short-sound"
+        );
     },
     fadeOutAndStop: function (id, ms = 1200) {
         if (!this.audioEl(id)) return;
