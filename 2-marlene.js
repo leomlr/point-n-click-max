@@ -208,12 +208,7 @@ const MARLENE_2_STEPS = [
             'toStep': null,
             'pickUpBag': true,
             'type': 'square',
-            'pos': {
-                'left': 32.5,
-                'top': 40,
-                'width': 33,
-                'height': 22
-            }
+            'spriteId': 'bag'
         }, {
             'toStep': "m2-32",
             'type': 'square',
@@ -920,7 +915,7 @@ const MARLENE_2_STEPS = [
             }
         }],
         receptacles: [{
-            request: "gwindules", 
+            request: "gwindules",
             exchange: "poesie",
             toStep: "m2-90"
         }]
@@ -1131,7 +1126,7 @@ const MARLENE_2_STEPS = [
             'addObject': {
                 id: 'glaces',
                 top: -20,
-                left: -25, 
+                left: -25,
                 width: 150
             },
             'type': 'oval',
@@ -1413,7 +1408,7 @@ const MARLENE_2_STEPS = [
             }
         }],
         receptacles: [{
-            request: "poesie", 
+            request: "poesie",
             exchange: "argent",
             toStep: "m2-95"
         }]

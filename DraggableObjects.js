@@ -1,4 +1,5 @@
 MarlenBrando.Objects = {
+    DEFAULT_OBJ_SIZE: 35,
     init: function (currentGame, adminMode) {
         this.currentGame = currentGame;
         this.adminMode = adminMode;
@@ -10,19 +11,47 @@ MarlenBrando.Objects = {
         // Initialiser les 10 bottes de paille
         this.createDraggableObjects();
     },
-    showSprite: async function (sprite) {
+    showSprite: async function (
+        id,
+        left = null,
+        top = null,
+        width = null
+    ) {
         const canvas = await this.createSpriteCanvas(
-            `media/objets/${sprite}.png`
+            `media/objets/${ObjectMedias[id] ?? id + ".png"}`
         );
 
-        canvas.classList.add(sprite);
-        canvas.style.left = "70%";
+        canvas.classList.add(id);
 
         const container = document.getElementById(
-            sprite + "-container"
+            id + "-container"
         );
 
-        container.appendChild(canvas);
+        if (left !== null || top !== null || width !== null) {
+
+            canvas.classList.add("custom-sprite");
+            canvas.id = id;
+
+            canvas.style.left = `${left ?? 0}%`;
+            canvas.style.top = `${top ?? 0}%`;
+
+            if (width !== null) {
+                canvas.style.width = `${width}px`;
+            }
+
+            canvas.style.height = "auto";
+
+            if (this.adminMode) {
+                canvas.style.pointerEvents = "auto";
+            }
+
+        } else {
+
+            canvas.style.left = "70%";
+        }
+
+        (container ?? document.querySelector(".img-wrapper"))
+            .appendChild(canvas);
 
         return canvas;
     },
@@ -49,7 +78,22 @@ MarlenBrando.Objects = {
         });
     },
     removeSprites: function (sprite) {
-        const container = document.getElementById(sprite + "-container").replaceChildren();
+        const container = document.getElementById(
+            sprite + "-container"
+        );
+
+        // Supprimer les sprites utilisant un conteneur spécifique
+        if (container) {
+            container.replaceChildren();
+        }
+
+        // Supprimer les sprites positionnés directement dans la scène
+        document.querySelectorAll(".custom-sprite")
+            .forEach(canvas => {
+                if (canvas.classList.contains(sprite)) {
+                    canvas.remove();
+                }
+            });
     },
     showDraggableObjects: async function () {
         const container = document.getElementById("draggable-container");
@@ -145,7 +189,7 @@ MarlenBrando.Objects = {
         );
 
         if (!bag) {
-            bag = await this.showSprite("attached-bag");
+            bag = await this.showSprite("attached-bag", 5, 70, 250);
 
             // Restaurer la position sauvegardée
             const position = this.currentGame.bagPosition;
@@ -231,11 +275,14 @@ MarlenBrando.Objects = {
             return null;
         }
 
-        const x = bagRect.left + 155 / 470 * bagRect.width;
-        const y = bagRect.top + 155 / 510 * bagRect.height;
+        const dropZone_w = 155 / 470 * bagRect.width;
+        const dropZone_h = 155 / 510 * bagRect.height;
 
-        const width = 155 / 470 * bagRect.width * 1.5;
-        const height = 155 / 510 * bagRect.height * 1.5;
+        const x = bagRect.left + dropZone_w;
+        const y = bagRect.top + dropZone_h;
+
+        const width = dropZone_w * 1.5;
+        const height = dropZone_h * 1.5;
 
         return {
             container: container,
@@ -402,6 +449,47 @@ MarlenBrando.Objects = {
         bag.addEventListener("pointercancel", stopDrag);
         bag.addEventListener("lostpointercapture", stopDrag);
     },
+    resetBag: function () {
+        const bagObjectId = this.currentGame.bagContent?.id;
+
+        // Supprimer définitivement l'objet contenu dans le sac
+        if (bagObjectId) {
+            delete this.currentGame.draggableObjects[bagObjectId];
+            document.getElementById(bagObjectId)?.remove();
+        }
+
+        // Réinitialiser les données du sac
+        this.currentGame.hasBag = false;
+        this.currentGame.bagContent = {};
+
+        delete this.currentGame.bagPosition;
+
+        // Supprimer le canvas du sac attaché
+        document.querySelector(
+            "#attached-bag-container .attached-bag"
+        )?.remove();
+
+        // Masquer le conteneur du sac
+        const container = document.getElementById(
+            "attached-bag-container"
+        );
+
+        if (container) {
+            container.style.display = "none";
+        }
+
+        // Masquer le réceptacle sans le supprimer
+        const dropZone = document.getElementById("bag-drop-zone");
+
+        if (dropZone) {
+            dropZone.style.display = "none";
+        }
+
+        // Sauvegarder la partie
+        MarlenBrando.saveGameInLS();
+
+        console.log("Sac réinitialisé.");
+    },
     removeBackground: function (img, id = null) {
         const canvas = document.createElement("canvas");
 
@@ -463,13 +551,14 @@ MarlenBrando.Objects = {
 
         return canvas;
     },
-    enableDrag: function (element) {
+    enableDrag: function (element, initialEvent = null) {
         let offsetX = 0;
         let offsetY = 0;
         let activePointer = null;
         let initialStyle = "";
         let startedInBag = false;
         let hasMoved = false;
+        let isExtraction = false;
 
         const dropZone = document.getElementById("bag-drop-zone");
 
@@ -494,7 +583,7 @@ MarlenBrando.Objects = {
         };
 
         // Début du déplacement
-        element.addEventListener("pointerdown", (e) => {
+        const startDrag = (e, extracted = false) => {
             if (activePointer !== null) return;
             if (this.activeDraggedObject) return;
 
@@ -502,7 +591,9 @@ MarlenBrando.Objects = {
 
             this.activeDraggedObject = element;
             activePointer = e.pointerId;
-            hasMoved = false;
+
+            isExtraction = extracted;
+            hasMoved = extracted;
 
             initialStyle = element.style.cssText;
 
@@ -520,10 +611,14 @@ MarlenBrando.Objects = {
 
             element.setPointerCapture(e.pointerId);
             element.classList.add("dragging");
+        };
+
+        element.addEventListener("pointerdown", (e) => {
+            startDrag(e);
         });
 
         // Déplacement
-        element.addEventListener("pointermove", (e) => {
+        const moveDrag = (e) => {
             if (e.pointerId !== activePointer) return;
 
             hasMoved = true;
@@ -551,7 +646,9 @@ MarlenBrando.Objects = {
                 getCollision(zone) && canDropInBag()
                     ? "block"
                     : "none";
-        });
+        };
+
+        element.addEventListener("pointermove", moveDrag);
 
         // Fin du déplacement
         const stopDrag = async (e) => {
@@ -570,7 +667,21 @@ MarlenBrando.Objects = {
 
             // Annulation ou simple clic
             if (e.type !== "pointerup" || !hasMoved) {
-                element.style.cssText = initialStyle;
+
+                if (isExtraction) {
+
+                    // Supprimer l'objet si son extraction est annulée
+                    delete this.currentGame.draggableObjects[element.id];
+                    element.remove();
+
+                    MarlenBrando.saveGameInLS();
+
+                } else {
+
+                    // Comportement habituel
+                    element.style.cssText = initialStyle;
+                }
+
                 return;
             }
 
@@ -633,7 +744,8 @@ MarlenBrando.Objects = {
             }
 
             // Restaurer la taille originale de l'objet
-            element.style.width = `${data.width ?? 25}%`;
+            element.style.width =
+                `${data.width ?? this.DEFAULT_OBJ_SIZE}%`;
 
             element.style.removeProperty("height");
             element.style.removeProperty("object-fit");
@@ -661,11 +773,192 @@ MarlenBrando.Objects = {
             data.left = parseFloat(element.style.left);
 
             MarlenBrando.saveGameInLS();
+
+            await MarlenBrando.Coverage.checkCoverage();
         };
 
         element.addEventListener("pointerup", stopDrag);
         element.addEventListener("pointercancel", stopDrag);
         element.addEventListener("lostpointercapture", stopDrag);
+
+        // Démarrer immédiatement le déplacement en cas d'extraction
+        if (initialEvent) {
+            startDrag(initialEvent, true);
+            moveDrag(initialEvent);
+        }
+    },
+    enableObjectExtraction: function (zone, config) {
+        let activePointer = null;
+        let startX = 0;
+        let startY = 0;
+
+        let template = null;
+
+        const type = config.id;
+        const width = config.width ?? this.DEFAULT_OBJ_SIZE;
+
+        if (!ObjectMedias[type]) {
+            console.error("Type d'objet inconnu :", type);
+            return;
+        }
+
+        // Désactiver les gestes natifs du navigateur
+        zone.style.touchAction = "none";
+        zone.style.cursor = "grab";
+
+        // Précharger l'image de l'objet
+        this.createSpriteCanvas(
+            `media/objets/${ObjectMedias[type]}`
+        ).then(canvas => {
+            template = canvas;
+        }).catch(error => {
+            console.error("Erreur de chargement :", type, error);
+        });
+
+        // Saisie du stock
+        zone.addEventListener("pointerdown", (e) => {
+            if (activePointer !== null) return;
+            if (this.activeDraggedObject) return;
+            if (e.button !== 0) return;
+            if (!template) return;
+
+            e.preventDefault();
+
+            activePointer = e.pointerId;
+
+            startX = e.clientX;
+            startY = e.clientY;
+
+            zone.setPointerCapture(e.pointerId);
+            zone.style.cursor = "grabbing";
+        });
+
+        // Extraction de l'objet
+        zone.addEventListener("pointermove", (e) => {
+            if (e.pointerId !== activePointer) return;
+            if (this.activeDraggedObject) return;
+            if (!template) return;
+
+            const distance = Math.hypot(
+                e.clientX - startX,
+                e.clientY - startY
+            );
+
+            // Ne rien créer lors d'un simple clic
+            if (distance < 5) return;
+
+            const container = document.getElementById(
+                "draggable-container"
+            );
+
+            if (!container) return;
+
+            const rect = container.getBoundingClientRect();
+
+            if (!rect.width || !rect.height) return;
+
+            // Centrer le nouvel objet sous le pointeur
+            const size = rect.width * width / 100;
+
+            const left =
+                (e.clientX - rect.left - size / 2)
+                / rect.width * 100;
+
+            const top =
+                (e.clientY - rect.top - size / 2)
+                / rect.height * 100;
+
+            const id = this.createDraggableObject(
+                type,
+                this.currentGame.stepId,
+                top,
+                left,
+                width,
+                0
+            );
+
+            if (!id) return;
+
+            // Créer un canvas à partir de l'image préchargée
+            const canvas = document.createElement("canvas");
+
+            canvas.width = template.width;
+            canvas.height = template.height;
+
+            canvas.getContext("2d").drawImage(template, 0, 0);
+
+            canvas.id = id;
+            canvas.draggable = false;
+
+            canvas.classList.add("draggable");
+
+            canvas.style.left = `${left}%`;
+            canvas.style.top = `${top}%`;
+            canvas.style.width = `${width}%`;
+            canvas.style.transform = "rotate(0deg)";
+
+            container.appendChild(canvas);
+
+            // Terminer la saisie du stock
+            activePointer = null;
+            zone.style.cursor = "grab";
+
+            // Transférer directement le déplacement au nouvel objet
+            this.enableDrag(canvas, e);
+        });
+
+        // Relâchement sans extraction ou annulation
+        const stopExtraction = (e) => {
+            if (e.pointerId !== activePointer) return;
+
+            activePointer = null;
+            zone.style.cursor = "grab";
+        };
+
+        zone.addEventListener("pointerup", stopExtraction);
+        zone.addEventListener("pointercancel", stopExtraction);
+        zone.addEventListener("lostpointercapture", stopExtraction);
+
+        // Cette zone ne doit pas déclencher de navigation
+        zone.onclick = (e) => {
+            e.preventDefault();
+        };
+    },
+    showExtractionStock: async function (zone, spriteId, config) {
+
+        const stock = config.stock;
+        const type = config.id;
+
+        if (!stock || !spriteId || !ObjectMedias[type]) {
+            return null;
+        }
+
+        const canvas = await this.createSpriteCanvas(
+            `media/objets/${ObjectMedias[type]}`
+        );
+
+        // Vérifier que le joueur n'a pas changé d'étape
+        if (!zone.isConnected) return null;
+
+        canvas.id = spriteId;
+
+        canvas.classList.add(
+            "custom-sprite",
+            "extraction-stock"
+        );
+
+        canvas.style.left = `${stock.left}%`;
+        canvas.style.top = `${stock.top}%`;
+        canvas.style.width = `${stock.width ?? 100}px`;
+        canvas.style.height = "auto";
+
+        // Placer le stock derrière les objets déplacables
+        canvas.style.zIndex = "9";
+
+        document.querySelector(".img-wrapper")
+            .appendChild(canvas);
+
+        return canvas;
     },
     moveToContainer: function (element, container) {
         const elementRect = element.getBoundingClientRect();
@@ -718,7 +1011,7 @@ MarlenBrando.Objects = {
         stepId,
         top = 60,
         left = 40,
-        width = 25,
+        width = this.DEFAULT_OBJ_SIZE,
         rotation = 0
     ) {
         if (!ObjectMedias[type]) {
@@ -797,6 +1090,7 @@ MarlenBrando.Objects = {
             if (type === "paille") {
                 data.consumed = true;
                 data.inBag = false;
+                delete objects[id];
             } else {
                 delete objects[id];
             }
@@ -824,6 +1118,7 @@ MarlenBrando.Objects = {
 };
 
 const ObjectMedias = {
+    'paille': 'paille.png',
     'argent': 'argent.png',
     'triangle-equi': "triangle équilatéral.png",
     'sandBowl': 'bol de sable.png',
@@ -838,6 +1133,8 @@ const ObjectMedias = {
     'tarte': 'tarte mâche.png',
     'toilette': 'toilette sèche.png',
     'trampoline': 'trampoline.png',
-    'paille': 'paille.png',
-    'triangle-iso': 'triangle isocèle.png'
+    'triangle-iso': 'triangle isocèle.png',
+    'zblugzor': 'Zblugzor.png',
+    'menthe': 'feuille 1.png',
+    'erable': 'feuille 2.png'
 };
