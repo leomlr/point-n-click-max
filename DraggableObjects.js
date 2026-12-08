@@ -181,6 +181,27 @@ MarlenBrando.Objects = {
 
         return id;
     },
+    addObject: async function (clickZone) {
+
+        const config = clickZone.addObject;
+
+        const id = this.createDraggableObject(
+            config.id,
+            this.currentGame.stepId,
+            this.getRandomPosition(config.top),
+            this.getRandomPosition(config.left),
+            config.width,
+            this.randomObjectRotation()
+        );
+
+        if (!id) return;
+
+        await this.showDraggableObjects();
+
+        MarlenBrando.saveGameInLS();
+
+        return id;
+    },
     attachBag: async function (zoneId) {
         this.currentGame.bagContent ??= {};
 
@@ -770,13 +791,8 @@ MarlenBrando.Objects = {
 
             element.classList.remove("in-bag");
 
-            // Nouvelle orientation à la sortie du sac
             if (startedInBag) {
-                const orientations = [-60, 0, 60];
-
-                data.rotation = orientations[
-                    Math.floor(Math.random() * orientations.length)
-                ];
+                data.rotation = this.randomObjectRotation();
             }
 
             element.style.transform = `rotate(${data.rotation ?? 0}deg)`;
@@ -1132,7 +1148,21 @@ MarlenBrando.Objects = {
         }
 
         MarlenBrando.saveGameInLS();
-    }
+    },
+    randomObjectRotation: function () {
+        const orientations = [-60, 0, 60];
+        return orientations[
+            Math.floor(Math.random() * orientations.length)
+        ];
+    },
+    getRandomPosition: function (value) {
+        if (Array.isArray(value)) {
+            const [min, max] = value;
+            return min + Math.random() * (max - min);
+        }
+
+        return value;
+    },
 };
 
 const ObjectMedias = {

@@ -134,7 +134,7 @@ const ZBLUGZOR_2_STEPS = [
             objects: ['menthe', 'erable'],
             threshold: 80,
             scale: 0.5,
-            toStep: 'coco-max'
+            toStep: null
         },
         clickZones: [{
             'toStep': null,
@@ -159,21 +159,6 @@ const ZBLUGZOR_2_STEPS = [
                     top: 15,
                     width: 20
                 }
-            }
-        }]
-    }, {
-        id: "coco-max",
-        img: "histoire2/coco-max.png",
-        sound: "epiphanie.mp3",
-        hideBag: true,
-        clickZones: [{
-            'toStep': null,
-            'type': 'arrow',
-            'pos': {
-                'left': 71,
-                'top': 88.5,
-                'width': 24,
-                'height': 9
             }
         }]
     }, {

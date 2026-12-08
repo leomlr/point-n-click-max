@@ -230,25 +230,11 @@ const MarlenBrando = {
             }
 
             if (clickZone.addObject) {
-                const orientations = [-60, 0, 60];
+                await this.Objects.addObject(clickZone);
 
-                this.Objects.createDraggableObject(
-                    clickZone.addObject.id,
-                    this.currentGame.stepId,
-                    clickZone.addObject.top,
-                    clickZone.addObject.left,
-                    clickZone.addObject.width,
-                    orientations[Math.floor(Math.random() * orientations.length)]
-                );
-
-                this.Objects.showDraggableObjects();
-                this.saveGameInLS();
-
-                // Vérifier si une énigme de recouvrement est active
-                if (MarlenBrando.Coverage.config) {
-                    await MarlenBrando.Coverage.checkCoverage();
+                if (this.Coverage.config) {
+                    await this.Coverage.checkCoverage();
                 }
-
                 return;
             }
 
