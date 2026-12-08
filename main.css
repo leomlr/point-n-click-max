@@ -141,7 +141,7 @@ body {
     cursor: pointer;
     transition: background-color 0.25s ease;
     background-color: rgba(255, 255, 0, 0);
-    z-index: 130;
+    z-index: 120;
 }
 
 .clickable-zone.adminMode {
@@ -341,7 +341,7 @@ body {
     height: 100%;
     width: 100%;
     pointer-events: none;
-    z-index: 120;
+    z-index: 130;
     background-color: transparent;
 }
 
@@ -357,7 +357,7 @@ body {
 
 .draggable.dragging {
     cursor: grabbing;
-    z-index: 120;
+    z-index: 130;
 }
 
 #object-debug-tooltip {

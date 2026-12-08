@@ -208,6 +208,11 @@ const MarlenBrando = {
                 return;
             }
 
+            if (clickZone.resetSudoku) {
+                this.Sudoku.resetGrid();
+                return;
+            }
+
             if (clickZone.reset) {
                 delete this.currentGame.playerWin;
                 delete this.currentGame.remainingTime;
@@ -379,6 +384,7 @@ const MarlenBrando = {
     },
     applyStep: async function (id, isBack = false, followingSteps = null) {
         this.Coverage.reset();
+        this.Sudoku.reset();
         //console.log(id, isBack, followingSteps)
         if (id == 'start-1' || id == 'village-1') {
             this.currentGame.player = null;
@@ -519,8 +525,8 @@ const MarlenBrando = {
             document.getElementById("stats-BG").innerHTML = stats;
             this.currentGame.playerWin = true;
         }
-        if (step.id == "zz2-107") {
-            await this.Objects.showSprite('zblugzor', 2, 60, 100);
+        if (step.sprite && step.sprite.id) {
+            await this.Objects.showSprite(step.sprite.id, step.sprite.left, step.sprite.top, step.sprite.width);
         }
         if (this.currentGame.path == 'SLPPE') {
             if (step.id == "statistiques") {
@@ -548,6 +554,10 @@ const MarlenBrando = {
             await this.Objects.showSprite("bag", 10, 40, 25);
         }
         await this.Objects.manageBagView(step);
+
+        if (step.sudoku) {
+            await this.Sudoku.init(step.sudoku);
+        }
 
         await this.Objects.showDraggableObjects();
 

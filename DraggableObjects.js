@@ -567,6 +567,10 @@ MarlenBrando.Objects = {
         return canvas;
     },
     createSpriteCanvas: async function (src) {
+        const digit = MarlenBrando.Sudoku?.createDigitCanvas(src);
+
+        if (digit) return digit;
+
         this.spriteCache ??= {};
 
         if (!this.spriteCache[src]) {
@@ -721,6 +725,17 @@ MarlenBrando.Objects = {
                     element.style.cssText = initialStyle;
                 }
 
+                return;
+            }
+
+            // Dépôt dans une grille de Sudoku
+            if (
+                await MarlenBrando.Sudoku?.handleDrop(
+                    element,
+                    e,
+                    initialStyle
+                )
+            ) {
                 return;
             }
 
@@ -1076,23 +1091,55 @@ MarlenBrando.Objects = {
         return id;
     },
     createDraggableObjects: function () {
-        const orientations = [-60, 0, 60];
+        this.initObjectGroup("paille", "m2-24", 10, {
+            left: [20, 40],
+            top: [60, 80]
+        });
 
-        for (let i = 0; i < 10; i++) {
-            const id = `paille-${i}`;
+        this.initObjectGroup("menthe", "zz2-109", 4, {
+            left: [56, 82],
+            top: [75, 90],
+            width: 25
+        });
 
-            if (!this.currentGame.draggableObjects[id]) {
-                this.currentGame.draggableObjects[id] = {
-                    type: "paille",
-                    stepId: "m2-24",
-                    top: 60 + Math.random() * 20,
-                    left: 20 + Math.random() * 20,
-                    rotation: orientations[i % orientations.length],
-                    inBag: false,
-                    consumed: false,
-                    src: `media/objets/${ObjectMedias.paille}`
-                };
-            }
+        this.initObjectGroup("erable", "zz2-109", 4, {
+            startIndex: 1,
+            left: [56, 82],
+            top: [75, 90],
+            width: 25
+        });
+
+        this.initObjectGroup("erable", "zz2-115", 8, {
+            startIndex: 5,
+            left: [2, 15],
+            top: [80, 90],
+            width: 25
+        });
+    },
+    initObjectGroup: function (type, stepId, count, options = {}) {
+
+        const {
+            startIndex = 0,
+            left = [40, 60],
+            top = [60, 80],
+            width = this.DEFAULT_OBJ_SIZE
+        } = options;
+
+        for (let i = 0; i < count; i++) {
+
+            const id = `${type}-${i + startIndex}`;
+
+            this.currentGame.draggableObjects[id] ??= {
+                type,
+                stepId,
+                left: this.getRandomPosition(left),
+                top: this.getRandomPosition(top),
+                width,
+                rotation: this.randomObjectRotation(),
+                inBag: false,
+                consumed: false,
+                src: `media/objets/${ObjectMedias[type]}`
+            };
         }
     },
     removeAllObjectsExceptBag: async function () {
@@ -1166,6 +1213,7 @@ MarlenBrando.Objects = {
 };
 
 const ObjectMedias = {
+    'sudoku': 'sudoku.png',
     'paille': 'paille.png',
     'argent': 'argent.png',
     'triangle-equi': "triangle équilatéral.png",
