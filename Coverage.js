@@ -390,12 +390,7 @@ MarlenBrando.Coverage = {
         if (percent >= this.config.threshold) {
 
             this.validated = true;
-
-            const toStep = this.config.toStep;
-
-            if (toStep) {
-                await MarlenBrando.applyStep(toStep);
-            }
+            await MarlenBrando.applyStep(this.config.toStep);
 
             return true;
         }

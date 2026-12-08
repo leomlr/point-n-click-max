@@ -1125,9 +1125,9 @@ const MARLENE_2_STEPS = [
             'toStep': null,
             'addObject': {
                 id: 'glaces',
-                top: -20,
-                left: -25,
-                width: 150
+                top: [-10, 20],
+                left: [-10, 20],
+                width: 100
             },
             'type': 'oval',
             'pos': {
