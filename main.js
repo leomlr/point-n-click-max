@@ -139,6 +139,9 @@ const MarlenBrando = {
         }
         return followingSteps;
     },
+    encodeText: function (text) {
+        return btoa(text.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
+    },
     isInFirstAdventure: function (stepId) {
         const paths = ["SLPPE", "Zblugzor", "brandon", "marlene", "game-over", "starter"];
         return paths.some(path =>
