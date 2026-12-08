@@ -7,7 +7,7 @@ MarlenBrando.Sudoku = {
 
     RED_COLOR: "#E85A1F",
     BLACK_COLOR: "#111111",
-    PAIR_COLOR: "#1E5BFF",
+    PAIR_COLOR: "#215CFF",
 
     _resizeHandler: null,
     _resizeRaf: null,
@@ -229,7 +229,11 @@ MarlenBrando.Sudoku = {
             width = 220,
             height = 220,
             color = "#111111",
-            font = "normal 155px Arial, sans-serif"
+            font = "normal 155px Arial, sans-serif",
+            strokeColor = "rgba(255,255,255,0.95)",
+            strokeWidth = 10,
+            shadowColor = "rgba(0,0,0,0.15)",
+            shadowBlur = 4
         } = {}
     ) {
         const canvas = document.createElement("canvas");
@@ -240,9 +244,20 @@ MarlenBrando.Sudoku = {
         ctx.clearRect(0, 0, width, height);
 
         ctx.font = font;
-        ctx.fillStyle = color;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
+
+        ctx.shadowColor = shadowColor;
+        ctx.shadowBlur = shadowBlur;
+
+        if (strokeWidth > 0) {
+            ctx.lineJoin = "round";
+            ctx.lineWidth = strokeWidth;
+            ctx.strokeStyle = strokeColor;
+            ctx.strokeText(text, width / 2, height / 2 + 4);
+        }
+
+        ctx.fillStyle = color;
         ctx.fillText(text, width / 2, height / 2 + 4);
 
         return canvas;
@@ -653,10 +668,14 @@ MarlenBrando.Sudoku = {
             const col = cell % 9;
 
             const hint = this.createTextCanvas(pair.join(" "), {
-                width: 320,
-                height: 160,
+                width: 360,
+                height: 170,
                 color: this.PAIR_COLOR,
-                font: "1000 150px Arial Black, Arial, sans-serif"
+                font: "900 132px Arial Black, Arial, sans-serif",
+                strokeColor: "rgba(255,255,255,0.98)",
+                strokeWidth: 12,
+                shadowColor: "rgba(0,0,0,0.08)",
+                shadowBlur: 2
             });
 
             Object.assign(hint.style, {

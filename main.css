@@ -520,3 +520,26 @@ canvas {
 #coverage-debug.validated {
     background-color: #1B855A;
 }
+
+/* Sudoku step */
+
+.sudoku-board-panel {
+    position: absolute;
+    left: 2%;
+    top: 20%;
+    width: 96%;
+    padding: 2%;
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    backdrop-filter: blur(1px);
+}
+
+.sudoku-digit-button {
+    background: rgba(108, 92, 231, 0.72);
+    border: 2px solid rgba(255,255,255,0.45);
+    color: #221a72;
+    border-radius: 8px;
+    font-weight: 700;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}

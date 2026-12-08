@@ -48,7 +48,7 @@ MarlenBrando.GamePaths.HEPETT = [
         }]
     }, {
         id: "sudoku",
-        img: "histoire2/blanc.png",
+        img: "histoire2/mur-sudoku.png",
         hideBag: true,
 
         clickZones: [{
