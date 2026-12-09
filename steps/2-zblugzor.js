@@ -252,7 +252,12 @@ const ZBLUGZOR_2_STEPS = [
             objects: ['menthe', 'erable'],
             threshold: 20,
             scale: 0.5,
-            toStep: 'zz2-108'
+            toStep: "zz2-108"
+        },
+        draggableObjects: {
+            resetOnEnter: true,
+            clearOnExit: true,
+            transferTo: "zz2-108"
         },
         clickZones: [{
             'toStep': null,
@@ -282,6 +287,15 @@ const ZBLUGZOR_2_STEPS = [
     }, {
         id: "zz2-108",
         img: "histoire2/108.png",
+        sprite: {
+            id: 'zblugzor',
+            left: 2,
+            top: 60,
+            width: 100
+        },
+        draggableObjects: {
+            clearOnExit: true
+        },
         clickZones: [{
             'toStep': "zz2-109",
             'type': 'arrow',
@@ -295,6 +309,23 @@ const ZBLUGZOR_2_STEPS = [
     }, {
         id: "zz2-109",
         img: "histoire2/109.png",
+        draggableObjects: {
+            resetOnEnter: true,
+            clearOnExit: true,
+            groups: [{
+                type: "menthe",
+                count: 4,
+                left: [56, 82],
+                top: [75, 90],
+                width: 25
+            }, {
+                type: "erable",
+                count: 4,
+                left: [56, 82],
+                top: [75, 90],
+                width: 25
+            }]
+        },
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'path': 'HEPETT',
@@ -343,6 +374,10 @@ const ZBLUGZOR_2_STEPS = [
             threshold: 20,
             scale: 0.5,
             toStep: 'zz2-112'
+        },
+        draggableObjects: {
+            resetOnEnter: true,
+            clearOnExit: true
         },
         clickZones: [{
             'toStep': null,
@@ -431,6 +466,17 @@ const ZBLUGZOR_2_STEPS = [
     }, {
         id: "zz2-115",
         img: "histoire2/115.png",
+        draggableObjects: {
+            resetOnEnter: true,
+            clearOnExit: true,
+            groups: [{
+                type: "erable",
+                count: 8,
+                left: [2, 15],
+                top: [80, 90],
+                width: 25
+            }]
+        },
         clickZones: [{
             'toStep': "zz2-116",
             'type': 'arrow',

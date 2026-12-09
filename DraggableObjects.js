@@ -1055,6 +1055,34 @@ MarlenBrando.Objects = {
     removeReceptacles: function () {
         this.receptacles = [];
     },
+    removeStepObjects: function (stepId) {
+
+        const objects = this.currentGame.draggableObjects;
+
+        for (const [id, data] of Object.entries(objects)) {
+
+            if (data.stepId !== stepId) continue;
+
+            document.getElementById(id)?.remove();
+
+            delete objects[id];
+
+            if (this.currentGame.bagContent?.id === id) {
+                this.currentGame.bagContent = {};
+            }
+        }
+    },
+    transferStepObjects: function (fromStep, toStep) {
+
+        const objects = this.currentGame.draggableObjects;
+
+        for (const data of Object.values(objects)) {
+
+            if (data.stepId === fromStep) {
+                data.stepId = toStep;
+            }
+        }
+    },
     createDraggableObject: function (
         type,
         stepId,
@@ -1095,26 +1123,40 @@ MarlenBrando.Objects = {
             left: [20, 40],
             top: [60, 80]
         });
+    },
+    createLeafGroup: function (type, stepId, count, options) {
 
-        this.initObjectGroup("menthe", "zz2-109", 4, {
-            left: [56, 82],
-            top: [75, 90],
-            width: 25
-        });
+        for (let i = 0; i < count; i++) {
 
-        this.initObjectGroup("erable", "zz2-109", 4, {
-            startIndex: 1,
-            left: [56, 82],
-            top: [75, 90],
-            width: 25
-        });
+            this.createDraggableObject(
+                type,
+                stepId,
+                this.getRandomPosition(options.top),
+                this.getRandomPosition(options.left),
+                options.width ?? this.DEFAULT_OBJ_SIZE,
+                this.randomObjectRotation()
+            );
+        }
+    },
 
-        this.initObjectGroup("erable", "zz2-115", 8, {
-            startIndex: 5,
-            left: [2, 15],
-            top: [80, 90],
-            width: 25
-        });
+    initStepObjects: function (step) {
+
+        const groups = step.draggableObjects?.groups ?? [];
+
+        for (const group of groups) {
+
+            for (let i = 0; i < group.count; i++) {
+
+                this.createDraggableObject(
+                    group.type,
+                    step.id,
+                    this.getRandomPosition(group.top ?? [60, 80]),
+                    this.getRandomPosition(group.left ?? [40, 60]),
+                    group.width ?? this.DEFAULT_OBJ_SIZE,
+                    this.randomObjectRotation()
+                );
+            }
+        }
     },
     initObjectGroup: function (type, stepId, count, options = {}) {
 
@@ -1140,6 +1182,51 @@ MarlenBrando.Objects = {
                 consumed: false,
                 src: `media/objets/${ObjectMedias[type]}`
             };
+        }
+    },
+    prepareStepObjects: function (nextStep) {
+
+        const previousStepId = this.currentGame.stepId;
+
+        // Récupérer la configuration de l'étape précédente
+        const previousStep = Object.values(MarlenBrando.GamePaths)
+            .flat()
+            .find(step => step.id === previousStepId);
+
+        const previousConfig = previousStep?.draggableObjects ?? {};
+        const nextConfig = nextStep.draggableObjects ?? {};
+
+        // 1. Nettoyer l'étape de destination si nécessaire
+        if (nextConfig.resetOnEnter) {
+            this.removeStepObjects(nextStep.id);
+        }
+
+        // 2. Gérer les objets de l'étape quittée
+        if (previousStepId !== nextStep.id) {
+
+            if (previousConfig.transferTo === nextStep.id) {
+
+                this.removeStepObjects(nextStep.id);
+
+                this.transferStepObjects(
+                    previousStepId,
+                    nextStep.id
+                );
+
+            } else if (previousConfig.clearOnExit) {
+
+                this.removeStepObjects(previousStepId);
+            }
+        }
+
+        // 3. Vérifier si l'étape possède déjà des objets
+        const hasObjects = Object.values(
+            this.currentGame.draggableObjects
+        ).some(data => data.stepId === nextStep.id);
+
+        // 4. Générer les objets de la nouvelle étape
+        if (nextConfig.resetOnEnter || !hasObjects) {
+            this.initStepObjects(nextStep);
         }
     },
     removeAllObjectsExceptBag: async function () {
@@ -1213,8 +1300,8 @@ MarlenBrando.Objects = {
 };
 
 const ObjectMedias = {
-    'sudoku': 'sudoku.png',
     'paille': 'paille.png',
+
     'argent': 'argent.png',
     'triangle-equi': "triangle équilatéral.png",
     'sandBowl': 'bol de sable.png',
@@ -1230,7 +1317,19 @@ const ObjectMedias = {
     'toilette': 'toilette sèche.png',
     'trampoline': 'trampoline.png',
     'triangle-iso': 'triangle isocèle.png',
+
     'zblugzor': 'Zblugzor.png',
     'menthe': 'feuille 1.png',
-    'erable': 'feuille 2.png'
+    'erable': 'feuille 2.png',
+
+    'sudoku': 'sudoku.png',
+    'pressoir': 'pressoir.png',
+    'grille-pain': 'grille-pain.png',
+    'autocuiseur': 'autocuiseur-riz.png',
+    'four': 'four.png',
+    'raclette': 'raclette.png',
+    'cafetiere': 'cafetiere.png',
+    'lave-linge': 'lave-linge.png',
+    'frigo': 'frigo.png',
+    'yaourtiere': 'yaourtiere.png'
 };

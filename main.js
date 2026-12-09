@@ -18,6 +18,25 @@ const MarlenBrando = {
         'Vidange du réservoir d\'huile du serveur...',
         'Retour au village de Noël ...'
     ],
+    ADVENTURE_PATHS: {
+        1: [
+            "starter",
+            "brandon",
+            "marlene",
+            "Zblugzor",
+            "SLPPE"
+        ],
+        2: [
+            "village",
+            "zblugzor2",
+            "marlene2",
+            "HEPETT"
+        ],
+        common: [
+            "game-over",
+            "troptard",
+        ]
+    },
     MAX_CATA: 64,
     MDP: 'U0xJUFZPVVBMQUk=',
     _fadeInRaf: {},
@@ -34,9 +53,32 @@ const MarlenBrando = {
 
         this.Objects.init(this.currentGame, this.adminMode);
 
-        await this.initAdventure(params.get("adventure"));
+        const adventure =
+            params.get("adventure") ?? document.documentElement.dataset.adventure ?? "1";
+
+        await this.initAdventure(adventure);
     },
     initAdventure: async function (adventure) {
+
+        const path = this.currentGame.path;
+
+        const resumeCurrentStep =
+            path === "SLPPE" ||
+            path === "HEPETT" ||
+            (
+                path === "game-over" &&
+                this.currentGame.level?.stepId &&
+                this.currentGame.level?.path
+            );
+
+        if (resumeCurrentStep && this.currentGame.stepId) {
+
+            this.currentGame.history ??= [];
+
+            return await this.applyStep(
+                this.currentGame.stepId
+            );
+        }
         if (!this.currentGame.stepId) {
             this.currentGame.history = [];
             if (adventure == "2") {
@@ -50,6 +92,7 @@ const MarlenBrando = {
             }
             this.currentGame.catapultes = 0;
             this.currentGame.deads = 0;
+            this.currentGame.deads2 = 0;
             this.currentGame.tickets = 0;
             this.currentGame.hasBag = false;
             this.currentGame.bagContent = null;
@@ -171,6 +214,20 @@ const MarlenBrando = {
         const zone = this.createZone(clickZone.toStep, clickZone);
         this.gameContainer.appendChild(zone);
 
+        // Zone de déplacement par clics
+        if (clickZone.clickMove) {
+
+            zone.classList.add("click-move-zone");
+
+            Object.assign(zone.style, {
+                touchAction: "manipulation",
+                userSelect: "none",
+                pointerEvents: "none"
+            });
+
+            return;
+        }
+
         // NOUVEAU : extraction d'un objet depuis un stock
         if (clickZone.extractObject) {
 
@@ -207,9 +264,9 @@ const MarlenBrando = {
         }
 
         zone.onclick = async () => {
-            if (this.currentGame.stepId == "village-6" && !this.adminMode) {
-                return;
-            }
+            // if (this.currentGame.stepId == "village-6" && !this.adminMode) {
+            //     return;
+            // }
 
             if (clickZone.resetSudoku) {
                 this.Sudoku.resetGrid();
@@ -223,6 +280,7 @@ const MarlenBrando = {
                 this.currentGame.tickets = 0;
                 this.currentGame.discovery = ['start-1'];
                 this.currentGame.deads = 0;
+                this.currentGame.deads2 = 0;
                 this.currentGame.hasBag = false;
             }
 
@@ -382,8 +440,38 @@ const MarlenBrando = {
             this.currentGame.discovery.push(id);
         }
     },
+    getAdventureDiscoveryPercent: function (adventure) {
+
+        const paths = [
+            ...(this.ADVENTURE_PATHS[adventure] ?? []),
+            ...this.ADVENTURE_PATHS.common
+        ];
+        // Récupérer toutes les étapes de l'histoire
+        const steps = paths.flatMap(
+            path => this.GamePaths[path] ?? []
+        );
+
+        // Récupérer les identifiants uniques
+        const stepIds = new Set(
+            steps.map(step => step.id)
+        );
+
+        // Compter les étapes découvertes dans cette histoire
+        const discovered = new Set(
+            this.currentGame.discovery
+        );
+
+        const discoveredCount = [...stepIds].filter(
+            id => discovered.has(id)
+        ).length;
+
+        return stepIds.size > 0
+            ? Math.round(discoveredCount / stepIds.size * 100)
+            : 0;
+    },
     updateDiscoveryPercent: function () {
-        this.discoveryPercent = Math.round(this.currentGame.discovery.length / this.totalSteps * 100);
+        this.discoveryPercent = this.getAdventureDiscoveryPercent(1);
+        this.discoveryPercent2 = this.getAdventureDiscoveryPercent(2);
     },
     applyStep: async function (id, isBack = false, followingSteps = null) {
         this.Coverage.reset();
@@ -419,10 +507,12 @@ const MarlenBrando = {
             console.error("Unable to find step: " + id + " for player " + this.currentGame.player + " (check also path)");
             return await this.applyStep('bouzin');
         } else {
-            if (step.level == 1) {
-                this.currentGame.level = { stepId: 'start-1', path: 'starter' }
-            } else if (step.level == 2) {
-                this.currentGame.level = { stepId: 'village-1', path: 'village' }
+            const path = this.currentGame.path;
+
+            if (this.ADVENTURE_PATHS[1].includes(path)) {
+                this.currentGame.level = { stepId: "start-1", path: "starter" };
+            } else if (this.ADVENTURE_PATHS[2].includes(path)) {
+                this.currentGame.level = { stepId: "village-1", path: "village" };
             }
             this.addDiscoveredStep(step.id);
             this.updateDiscoveryPercent();
@@ -433,14 +523,17 @@ const MarlenBrando = {
         }
         this.updateAudio(step);
 
-        if (id == "game-over") {
-            if (!this.currentGame.isArrivingToGame) {
+        if (id === "game-over" && !this.isArrivingToGame) {
+            if (this.currentGame.level?.stepId === "start-1") {
                 this.currentGame.deads += 1;
+            } else if (this.currentGame.level?.stepId === "village-1") {
+                this.currentGame.deads2 += 1;
             }
         }
         if (step.isSaveStep) {
             this.currentGame.saveStepId = id;
         }
+        this.Objects.prepareStepObjects(step);
         this.currentGame.stepId = step.id;
         if (this.isArrivingToGame && step.video && step.atEndStep) {
             this.isArrivingToGame = false;
@@ -549,6 +642,12 @@ const MarlenBrando = {
             }
         }
         if (this.currentGame.path == 'HEPETT') {
+            if (step.id == "statistiques") {
+                document.getElementById("HEPETT-stats-game-over").style.display = 'block';
+                document.getElementById("HEPETT-stats-percent").style.display = 'block';
+                document.getElementById("HEPETT-stats-game-over").innerHTML = this.currentGame.deads2;
+                document.getElementById("HEPETT-stats-percent").innerHTML = this.discoveryPercent2 + " %";
+            }
             if (this.adminMode && step.id == "HEPETT-corridor") {
                 await this.Objects.showSprite('miroir', 3, 74, 22);
             }
@@ -563,6 +662,16 @@ const MarlenBrando = {
         }
 
         await this.Objects.showDraggableObjects();
+
+        if (step.clickMove) {
+            await this.initClickMove(step.clickMove);
+        }
+
+        if (step.id === "zz2-108") {
+            objects.forEach(element => {
+                element.style.pointerEvents = "none";
+            });
+        }
 
         if (step.coverage) {
             this.Coverage.init(step.coverage);
@@ -716,11 +825,183 @@ const MarlenBrando = {
 
         this.cataEl.innerHTML = "";
 
-        //this.hideTextWindow();
+        document.getElementById("stats-BG").style.display = "none";
 
-        document.getElementById("stats-BG").style.display = 'none';
-        document.getElementById("SLPPE-stats-game-over").style.display = 'none';
-        document.getElementById("SLPPE-stats-percent").style.display = 'none';
+        document.getElementById("SLPPE-stats-game-over").style.display = "none";
+        document.getElementById("SLPPE-stats-percent").style.display = "none";
+
+        document.getElementById("HEPETT-stats-game-over").style.display = "none";
+        document.getElementById("HEPETT-stats-percent").style.display = "none";
+    },
+    initClickMove: async function (config) {
+
+        const totalClicks = config.clicks ?? 100;
+        const decaySpeed = config.decaySpeed ?? 10;
+        const decayDelay = config.decayDelay ?? 300;
+
+        const [fromLeft, fromTop] = config.from;
+        const [toLeft, toTop] = config.to;
+
+        let currentClicks = 0;
+        let completed = false;
+
+        const stepId = this.currentGame.stepId;
+        const path = this.currentGame.path;
+
+        // Récupérer la zone cliquable existante
+        const zone = this.gameContainer.querySelector(
+            ".click-move-zone"
+        );
+
+        if (!zone) {
+            console.error("clickMove : zone cliquable introuvable");
+            return;
+        }
+
+        // Créer le sprite au point A
+        let sprite;
+
+        try {
+
+            sprite = await this.Objects.showSprite(
+                config.id,
+                fromLeft,
+                fromTop,
+                config.width ?? 15
+            );
+
+        } catch (error) {
+
+            console.error("clickMove : erreur de chargement", error);
+            return;
+        }
+
+        // Vérifier que le joueur est toujours sur la bonne étape
+        const isActive = () =>
+            zone.isConnected &&
+            sprite.isConnected &&
+            this.currentGame.stepId === stepId &&
+            this.currentGame.path === path;
+
+        if (!isActive()) {
+            sprite.remove();
+            return;
+        }
+
+        this.gameContainer.appendChild(sprite);
+
+        sprite.classList.add("click-move-sprite");
+
+        Object.assign(sprite.style, {
+            position: "absolute",
+            transform: "translate(-50%, -50%)",
+            pointerEvents: "none",
+            transition: "none"
+        });
+
+        // Activer la zone cliquable
+        zone.style.pointerEvents = "auto";
+
+        let lastClickTime = performance.now();
+        let lastUpdateTime = lastClickTime;
+
+        // Actualiser la position du sprite
+        const updatePosition = () => {
+
+            const progress = Math.max(
+                0,
+                Math.min(currentClicks / totalClicks, 1)
+            );
+
+            const left =
+                fromLeft + (toLeft - fromLeft) * progress;
+
+            const top =
+                fromTop + (toTop - fromTop) * progress;
+
+            sprite.style.left = `${left}%`;
+            sprite.style.top = `${top}%`;
+        };
+
+        // Faire reculer progressivement le sprite
+        const applyDecay = (now) => {
+
+            const decayStart = Math.max(
+                lastUpdateTime,
+                lastClickTime + decayDelay
+            );
+
+            const elapsed = Math.max(
+                0,
+                now - decayStart
+            ) / 1000;
+
+            lastUpdateTime = now;
+
+            if (elapsed > 0 && currentClicks > 0) {
+
+                currentClicks = Math.max(
+                    0,
+                    currentClicks - decaySpeed * elapsed
+                );
+
+                updatePosition();
+            }
+        };
+
+        // Boucle d'animation
+        const animate = () => {
+
+            if (completed || !isActive()) return;
+
+            applyDecay(performance.now());
+
+            requestAnimationFrame(animate);
+        };
+
+        // Initialisation
+        updatePosition();
+
+        requestAnimationFrame(animate);
+
+        // Déplacement à chaque clic
+        zone.onclick = async (event) => {
+
+            event.preventDefault();
+
+            if (completed || !isActive()) return;
+
+            const now = performance.now();
+
+            applyDecay(now);
+
+            lastClickTime = now;
+
+            currentClicks = Math.min(
+                totalClicks,
+                currentClicks + 1
+            );
+
+            updatePosition();
+
+            // Le centre du sprite atteint le point B
+            if (currentClicks >= totalClicks) {
+
+                completed = true;
+
+                zone.style.pointerEvents = "none";
+
+                await this.sleep_ms(120);
+
+                if (!isActive()) return;
+
+                if (config.path) {
+                    this.currentGame.path = config.path;
+                }
+
+                await this.applyStep(config.toStep);
+            }
+        };
     },
     saveGameInLS: function () {
         if (typeof localStorage !== 'undefined') {
@@ -737,6 +1018,9 @@ const MarlenBrando = {
         }
         if (!this.currentGame.deads) {
             this.currentGame.deads = 0;
+        }
+        if (!this.currentGame.deads2) {
+            this.currentGame.deads2 = 0;
         }
         if (!this.currentGame.tickets) {
             this.currentGame.tickets = 0;
@@ -1194,7 +1478,7 @@ const MarlenBrando = {
             id: "time-machine-construct",
             ambiance: "Attente.mp3",
             gif: [{
-                src: "under-construction-animated-gif-8.gif",
+                src: "histoire1/under-construction-animated-gif-8.gif",
                 class: "time-machine-construct"
             }],
             img: "histoire1/machine.png",

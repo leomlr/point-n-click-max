@@ -26,7 +26,6 @@ MarlenBrando.Coverage = {
     },
 
     reset: function () {
-        this.clearCoveringObjects();
         this.config = null;
         this.reference = null;
 

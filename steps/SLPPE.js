@@ -41,6 +41,7 @@ MarlenBrando.GamePaths.SLPPE = [
         id: "SLPPE-corridor",
         img: "histoire1/SLPPE corridor.png",
         ambiance: "SLPPE.mp3",
+        level: 1,
         clickZones: [{
             'toStep': null,
             'toStepCondition': (currentGame) => currentGame.playerWin ? "SLPPE-victoire" : "SLPPE",

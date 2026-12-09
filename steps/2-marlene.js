@@ -112,7 +112,7 @@ const MARLENE_2_STEPS = [
                 'height': 37
             }
         }, {
-            'toStep': null,
+            'toStep': 'tyrolienne',
             'type': 'oval',
             'pos': {
                 'left': 56,
@@ -1496,5 +1496,29 @@ const MARLENE_2_STEPS = [
                 'rotate': 90
             }
         }]
+    }, {
+        id: "tyrolienne",
+        img: "histoire2/tyrolienne.png",
+        clickZones: [{
+            'toStep': null,
+            'clickMove': true,
+            'type': 'oval',
+            'pos': {
+                'left': 66,
+                'top': 78,
+                'width': 23,
+                'height': 10
+            }
+        }],
+        clickMove: {
+            id: "zblugzor",
+            width: 50,
+            from: [15, 70],
+            to: [80, 35],
+            clicks: 100,
+            decaySpeed: 8,
+            decayDelay: 150,
+            toStep: "caisse-deplacee"
+        }
     },
 ]

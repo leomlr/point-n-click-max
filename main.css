@@ -399,13 +399,15 @@ canvas {
     width: 35%;
 }
 
-#SLPPE-stats-game-over {
+#SLPPE-stats-game-over,
+#HEPETT-stats-game-over {
     top: 30%;
     left: 16%;
     width: 69%;
 }
 
-#SLPPE-stats-percent {
+#SLPPE-stats-percent,
+#HEPETT-stats-percent {
     top: 49%;
     left: 23%;
     width: 55%;

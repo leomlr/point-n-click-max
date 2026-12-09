@@ -2,90 +2,26 @@
 <html lang="fr">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="favicon.ico">
-    <meta property="og:title" content="Gaufre sacrée de Noël">
-    <meta property="og:description"
-        content="Dans ce jeu hyper immersif, choisis ton enquêteureuse favorite et tente de retrouver la gauffre sacrée de Noël.">
-    <meta property="og:image" content="https://leomlr.github.io/point-n-click-max/main-image.png">
-    <meta property="og:type" content="website">
+    <meta charset="UTF-8">
     <title>Jeu de Noël Hypeeeer immersif</title>
-    <link rel="stylesheet" href="main.css">
-</head>
-
-<body>
-    <div class="game-container">
-        <div class="img-wrapper">
-            <div class="input-group">
-                <input id="mdp-input" type="text" placeholder="Écris le mot magique ici ...">
-            </div>
-            <img id="current-img" class="current-img">
-            <video id="video-step" class="overlay-video" playsinline></video>
-            <div class="chrono-wrapper">
-                <div id="countdown">00:00</div>
-            </div>
-            <p class="text-label" id="loading-text"></p>
-            <p class="text-label" id="stepId-text"></p>
-            <p class="text-label" id="stats-BG"></p>
-            <p class="text-label text-number" id="SLPPE-stats-game-over"></p>
-            <p class="text-label text-number" id="SLPPE-stats-percent"></p>
-            <div id="catapultes-container"></div>
-            <div id="miroir-container"></div>
-            <div id="slppe-btn-container"></div>
-            <div id="draggable-container"></div>
-            <div id="bag-container"></div>
-            <div id="attached-bag-container">
-                <div id="bag-drop-zone"></div>
-            </div>
-            <audio id="bg-sound-A" loop></audio>
-            <audio id="bg-sound-B" loop></audio>
-            <audio id="short-sound-A"></audio>
-            <audio id="short-sound-B"></audio>
-        </div>
-    </div>
-
-    <script src="steps/1-marlene.js"></script>
-    <script src="steps/1-brandon.js"></script>
-    <script src="steps/2-marlene.js"></script>
-    <script src="steps/2-zblugzor.js"></script>
-    <script src="main.js"></script>
-    <script src="DraggableObjects.js"></script>
-    <script src="Coverage.js"></script>
-    <script src="steps/SLPPE.js"></script>
-    <script src="steps/HEPETT.js"></script>
-    <script src="Sudoku.js"></script>
 
     <script>
-        MarlenBrando.init();
+        const params = new URLSearchParams(window.location.search);
 
-        window.addEventListener('resize', () => {
-            if (MarlenBrando && typeof MarlenBrando.resizeTextLabel === 'function') {
-                MarlenBrando.resizeTextLabel();
-            }
-        });
+        const page = params.get("adventure") === "2"
+            ? "adventure2.html"
+            : "adventure1.html";
 
-        window.addEventListener("visibilitychange", function () {
-            if (document.visibilityState === 'visible') {
-                MarlenBrando.fadeInAndPlay(MarlenBrando.nextAmbianceEl);
-            } else {
-                for (const fade in MarlenBrando._fadeInRaf) {
-                    cancelAnimationFrame(MarlenBrando._fadeInRaf[fade]);
-                }
-                for (const fade in MarlenBrando._fadeOutRaf) {
-                    cancelAnimationFrame(MarlenBrando._fadeOutRaf[fade]);
-                }
-                if (MarlenBrando.audioEl(MarlenBrando.nextAmbianceEl)) {
-                    MarlenBrando.audioEl(MarlenBrando.nextAmbianceEl).pause();
-                }
-                if (MarlenBrando.audioEl(MarlenBrando.nextShortEl)) {
-                    MarlenBrando.audioEl(MarlenBrando.nextShortEl).pause();
-                }
-            }
-        });
+        params.delete("adventure");
 
+        const query = params.toString();
+
+        window.location.replace(
+            page + (query ? "?" + query : "")
+        );
     </script>
+</head>
 
-</body>
+<body></body>
 
 </html>
