@@ -476,6 +476,7 @@ const MarlenBrando = {
     applyStep: async function (id, isBack = false, followingSteps = null) {
         this.Coverage.reset();
         this.Sudoku.reset();
+        this.Snake.reset();
         //console.log(id, isBack, followingSteps)
         if (id == 'start-1' || id == 'village-1') {
             this.currentGame.player = null;
@@ -661,6 +662,21 @@ const MarlenBrando = {
             await this.Sudoku.init(step.sudoku);
         }
 
+        if (step.snakeBrandon) {
+            await this.Snake.init(step.snakeBrandon);
+        }
+
+        if (step.snakeMarlene) {
+            await this.Snake.init(step.snakeMarlene);
+        }
+
+        if (step.id == "snake-score") {
+            document.getElementById("snake-score").style.display = 'block';
+            document.getElementById("snake-max-score").style.display = 'block';
+            document.getElementById("snake-score").innerHTML = this.Snake.score;
+            document.getElementById("snake-max-score").innerHTML = this.currentGame.snakeMaxScore;
+        }
+
         await this.Objects.showDraggableObjects();
 
         if (step.clickMove) {
@@ -829,6 +845,9 @@ const MarlenBrando = {
 
         document.getElementById("SLPPE-stats-game-over").style.display = "none";
         document.getElementById("SLPPE-stats-percent").style.display = "none";
+
+        document.getElementById("snake-score").style.display = 'none';
+        document.getElementById("snake-max-score").style.display = 'none';
 
         document.getElementById("HEPETT-stats-game-over").style.display = "none";
         document.getElementById("HEPETT-stats-percent").style.display = "none";
@@ -1033,6 +1052,9 @@ const MarlenBrando = {
         }
         if (this.currentGame.hasBag === undefined) {
             this.currentGame.hasBag = false;
+        }
+        if (!this.currentGame.snakeMaxScore) {
+            this.currentGame.snakeMaxScore = 0;
         }
     },
     startCountDown: async function () {

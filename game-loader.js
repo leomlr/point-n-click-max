@@ -50,7 +50,8 @@
             "Coverage.js",
             "steps/SLPPE.js",
             "steps/HEPETT.js",
-            "Sudoku.js"
+            "Sudoku.js",
+            "Snake.js"
         ];
 
         for (const src of scripts) {
