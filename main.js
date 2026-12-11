@@ -684,9 +684,8 @@ const MarlenBrando = {
         }
 
         if (step.id === "zz2-108") {
-            objects.forEach(element => {
-                element.style.pointerEvents = "none";
-            });
+            document.querySelectorAll("#draggable-container .draggable")
+                .forEach(el => el.style.pointerEvents = "none");
         }
 
         if (step.coverage) {
