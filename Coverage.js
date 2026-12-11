@@ -13,7 +13,12 @@ MarlenBrando.Coverage = {
     currentCoverage: 0,
     validated: false,
 
+    timerInterval: null,
+    timerTimeout: null,
+    timerDeadline: null,
+
     init: function (config) {
+
         this.reset();
 
         if (!config) return;
@@ -23,9 +28,15 @@ MarlenBrando.Coverage = {
             objects: [],
             ...config
         };
+
+        if (this.config.timeLimit) {
+            this.startTimer();
+        }
     },
 
     reset: function () {
+        this.stopTimer();
+
         this.config = null;
         this.reference = null;
 
@@ -378,24 +389,37 @@ MarlenBrando.Coverage = {
 
     // Vérifier si l'énigme est résolue
     checkCoverage: async function () {
+
         if (!this.config || this.validated) return false;
 
+        // Vérifier si le temps est écoulé
+        if (
+            this.timerDeadline !== null &&
+            performance.now() >= this.timerDeadline
+        ) {
+            return await this.finishCoverage(
+                this.config.toStepTimeout
+            );
+        }
+
+        // Calculer le recouvrement
         const percent = this.calculateCoverage();
 
         this.showDebug();
 
         if (!this.targetSurface) return false;
 
+        // Vérifier si l'objectif est atteint
         if (percent >= this.config.threshold) {
 
-            this.validated = true;
-            await MarlenBrando.applyStep(this.config.toStep);
-
-            return true;
+            return await this.finishCoverage(
+                this.config.toStep
+            );
         }
 
         return false;
     },
+
     clearCoveringObjects: function () {
 
         if (!this.config) return;
@@ -437,5 +461,76 @@ MarlenBrando.Coverage = {
         }
 
         return removed;
+    },
+
+    startTimer: function () {
+
+        if (!this.config?.timeLimit) return;
+
+        const duration = this.config.timeLimit * 1000;
+
+        this.timerDeadline = performance.now() + duration;
+
+        const chrono = document.querySelector(".chrono-wrapper");
+        const countdown = document.getElementById("countdown");
+
+        chrono?.classList.add("visible");
+
+        const updateTimer = () => {
+
+            const remaining = Math.max(
+                0,
+                this.timerDeadline - performance.now()
+            );
+
+            const seconds = Math.ceil(remaining / 1000);
+
+            if (countdown) {
+                countdown.textContent =
+                    "00:" + String(seconds).padStart(2, "0");
+            }
+        };
+
+        updateTimer();
+
+        this.timerInterval = setInterval(updateTimer, 50);
+
+        this.timerTimeout = setTimeout(() => {
+
+            if (!this.config || this.validated) return;
+
+            this.finishCoverage(this.config.toStepTimeout);
+
+        }, duration);
+    },
+
+    stopTimer: function () {
+
+        clearInterval(this.timerInterval);
+        clearTimeout(this.timerTimeout);
+
+        if (this.timerDeadline !== null) {
+            document.querySelector(".chrono-wrapper")
+                ?.classList.remove("visible");
+        }
+
+        this.timerInterval = null;
+        this.timerTimeout = null;
+        this.timerDeadline = null;
+    },
+
+    finishCoverage: async function (toStep) {
+
+        if (!this.config || this.validated) return false;
+
+        this.validated = true;
+
+        this.stopTimer();
+
+        if (toStep) {
+            await MarlenBrando.applyStep(toStep);
+        }
+
+        return true;
     },
 };

@@ -558,13 +558,96 @@ const ZBLUGZOR_2_STEPS = [
                 'height': 9
             }
         }, {
-            'toStep': null,
+            'toStep': 'zz2-120',
             'type': 'oval',
             'pos': {
                 'left': 74,
                 'top': 86,
                 'width': 20,
                 'height': 10
+            }
+        }]
+    }, {
+        id: "zz2-120",
+        img: "histoire2/120.png",
+        clickZones: [{
+            'toStep': 'zz2-121',
+            'type': 'oval',
+            'pos': {
+                'left': 7,
+                'top': 78,
+                'width': 37,
+                'height': 13
+            }
+        }, {
+            'toStep': 'zz2-122',
+            'type': 'oval',
+            'pos': {
+                'left': 58,
+                'top': 76.5,
+                'width': 34,
+                'height': 14
+            }
+        }]
+    }, {
+        id: "zz2-121",
+        img: "histoire2/121.png",
+        clickZones: [{
+            'toStep': "game-over",
+            'path': 'game-over',
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 90,
+                'width': 23,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-122",
+        img: "histoire2/122.png",
+        sprite: {
+            id: 'zblugzor',
+            left: -3,
+            top: 66,
+            width: 54
+        },
+        coverage: {
+            target: 'zblugzor',
+            objects: ['menthe', 'erable'],
+            threshold: 40,
+            scale: 0.5,
+            timeLimit: 5,
+            toStep: 'zz2-123',
+            toStepTimeout: 'zz2-124'
+        },
+        draggableObjects: {
+            resetOnEnter: true,
+            clearOnExit: true
+        },
+        clickZones: [{
+            'toStep': null,
+            'spriteId': 'menthe',
+            'type': 'square',
+            'extractObject': {
+                id: 'menthe',
+                stock: {
+                    left: 50,
+                    top: 85,
+                    width: 20
+                }
+            }
+        }, {
+            'toStep': null,
+            'spriteId': 'erable',
+            'type': 'square',
+            'extractObject': {
+                id: 'erable',
+                stock: {
+                    left: 70,
+                    top: 85,
+                    width: 20
+                }
             }
         }]
     }
