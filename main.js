@@ -39,6 +39,7 @@ const MarlenBrando = {
     },
     MAX_CATA: 64,
     MDP: 'U0xJUFZPVVBMQUk=',
+    ascenseurname: 'Isildur Caillera',
     _fadeInRaf: {},
     _fadeOutRaf: {},
     sleep_ms: (ms) => new Promise(resolve => setTimeout(resolve, ms)),
@@ -344,6 +345,30 @@ const MarlenBrando = {
                 }
             }
 
+            if (clickZone.testascenseurname) {
+                const input = document.getElementById("ascenseur-1-name-input");
+
+                if (input.value) {
+                    const inputValue = input.value;
+
+                    if (inputValue.toLowerCase() == this.ascenseurname.toLowerCase()) {
+                        return await this.applyStep(
+                            clickZone.testascenseurname.correct.toStep,
+                            clickZone.isBack,
+                            followingSteps
+                        );
+                    } else {
+                        return await this.applyStep(
+                            clickZone.testascenseurname.incorrect.toStep,
+                            clickZone.isBack,
+                            followingSteps
+                        );
+                    }
+                } else {
+                    return false;
+                }
+            }
+
             // add time to machine construction
             if (
                 toStepId == 'time-machine-construct' &&
@@ -568,6 +593,10 @@ const MarlenBrando = {
         // add input
         if (step.onInput) {
             document.querySelector('.input-group').classList.add('visible');
+        }
+
+        if (step.ascenseurOnInput) {
+            document.querySelector('.ascenseurinput-group').classList.add('visible');
         }
         // Manage game history
         if (!isBack) {
@@ -832,8 +861,12 @@ const MarlenBrando = {
 
         document.querySelector('.input-group')
             .classList.remove('visible');
+        
+        document.querySelector('.ascenseurinput-group')
+            .classList.remove('visible');
 
         document.getElementById("mdp-input").value = "";
+        document.getElementById("ascenseur-1-name-input").value = "";
 
         clearInterval(this.intervalId);
 

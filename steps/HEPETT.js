@@ -66,7 +66,16 @@ MarlenBrando.GamePaths.HEPETT = [
                 'width': 16,
                 'height': 13
             }
-        },]
+        }, {
+            'toStep': "HEPETT-serveur-ascenseur-1",
+            'type': 'square',
+            'pos': {
+                'left': 80,
+                'top': 53,
+                'width': 16,
+                'height': 13
+            }
+        }]
     }, {
         id: "sudoku",
         img: "histoire2/mur-sudoku.png",
@@ -156,9 +165,20 @@ MarlenBrando.GamePaths.HEPETT = [
         }
     }, {
         id: "snakeBrandon",
-        img: "histoire2/fondnoir.png",
+        img: "histoire2/fond-snake.png",
         hideBag: true,
         ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "salle-de-jeux",
+            'type': 'arrow',
+            'pos': {
+                'left': 1.5,
+                'top': 92,
+                'width': 20,
+                'height': 8,
+                'rotate': 180
+            }
+        }],
 
         snakeBrandon: {
             snakeIMG: "Brandon.png",
@@ -167,9 +187,21 @@ MarlenBrando.GamePaths.HEPETT = [
         }
     }, {
         id: "snakeMarlene",
-        img: "histoire2/fondnoir.png",
+        img: "histoire2/fond-snake.png",
         hideBag: true,
         ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "salle-de-jeux",
+            'type': 'arrow',
+            'pos': {
+                'left': 1.5,
+                'top': 92,
+                'width': 20,
+                'height': 8,
+                'rotate': 180
+            }
+        }],
+
         snakeMarlene: {
             snakeIMG: "Marlène.png",
             gaufreIMG: "gaufre-sacree-snake.png",
@@ -269,6 +301,121 @@ MarlenBrando.GamePaths.HEPETT = [
                 'width': 23,
                 'height': 9,
                 'rotate': 180
+            }
+        }]
+    }, {
+        id: "HEPETT-serveur-ascenseur-1",
+        img: "histoire2/HEPETT-serveur-ascenseur-1.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-serveur-ascenseur-1-non",
+            'type': 'oval',
+            'pos': {
+                'left': 61.5,
+                'top': 80,
+                'width': 25,
+                'height': 8
+            }
+        }, {
+            'toStep': "HEPETT-serveur-ascenseur-1-oui",
+            'type': 'oval',
+            'pos': {
+                'left': 62,
+                'top': 61.5,
+                'width': 23,
+                'height': 10
+            }
+        }]
+    }, {
+        id: "HEPETT-serveur-ascenseur-1-non",
+        img: "histoire2/HEPETT-serveur-ascenseur-1-non.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 54.5,
+                'top': 80.5,
+                'width': 37,
+                'height': 15,
+                'rotate': 180
+            }
+        }]
+    }, {
+        id: "HEPETT-serveur-ascenseur-1-oui",
+        img: "histoire2/HEPETT-serveur-ascenseur-1-oui.png",
+        ambiance: "SLPPE.mp3",
+        ascenseurOnInput: true,
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'type': 'oval',
+            'pos': {
+                'left': 10,
+                'top': 79.5,
+                'width': 23.5,
+                'height': 10.5
+            }
+        }, {
+            'testascenseurname': {
+                'correct': {
+                    'toStep': "HEPETT-serveur-ascenseur-1-victoire"
+                },
+                'incorrect': {
+                    'toStep': "HEPETT-serveur-ascenseur-1-retente"
+                }
+            },
+            'type': 'arrow',
+            'pos': {
+                'left': 61,
+                'top': 78,
+                'width': 34.5,
+                'height': 12
+            }
+        }]
+    }, {
+        id: "HEPETT-serveur-ascenseur-1-retente",
+        img: "histoire2/HEPETT-serveur-ascenseur-1-retente.png",
+        ambiance: "SLPPE.mp3",
+        ascenseurOnInput: true,
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'type': 'oval',
+            'pos': {
+                'left': 10,
+                'top': 79.5,
+                'width': 23.5,
+                'height': 10.5
+            }
+        }, {
+            'testascenseurname': {
+                'correct': {
+                    'toStep': "HEPETT-serveur-ascenseur-1-victoire"
+                },
+                'incorrect': {
+                    'toStep': "HEPETT-serveur-ascenseur-1-retente"
+                }
+            },
+            'type': 'arrow',
+            'pos': {
+                'left': 61,
+                'top': 78,
+                'width': 34.5,
+                'height': 12
+            }
+        }]
+    }, {
+        id: "HEPETT-serveur-ascenseur-1-victoire",
+        img: "histoire2/HEPETT-serveur-ascenseur-1-victoire.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 56.5,
+                'top': 81.5,
+                'width': 36,
+                'height': 14,
+                'rotate': 0
             }
         }]
     }

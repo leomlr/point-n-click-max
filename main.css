@@ -232,6 +232,13 @@ body {
     z-index: 10;
 }
 
+.input-group input:focus {
+    border-color: #4f9cff;
+    box-shadow: 0 0 0 4px rgba(79, 156, 255, 0.3);
+    background: #121212;
+    border-radius: 10px;
+}
+
 /* input stylé */
 #mdp-input {
     width: 100%;
@@ -248,11 +255,48 @@ body {
     color: #5c5c5c;
 }
 
-.input-group input:focus {
+/* passowrd input */
+
+.ascenseurinput-group.visible {
+    display: block;
+}
+
+.ascenseurinput-group {
+    display: none;
+    position: absolute;
+    top: 64%;
+    left: 74%;
+    height: 4%;
+    width: 39%;
+    transform: translateX(-50%);
+    text-align: center;
+    background: white;
+    z-index: 10;
+}
+
+.ascenseurinput-group input:focus {
     border-color: #4f9cff;
     box-shadow: 0 0 0 4px rgba(79, 156, 255, 0.3);
     background: #121212;
     border-radius: 10px;
+}
+
+/* input stylé */
+
+#ascenseur-1-name-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    font-family: "DejaVu Sans", system-ui, sans-serif;
+    font-weight: bold;
+    color: #000000;
+    text-align: center;
+}
+
+#ascenseur-1-name-input::placeholder {
+    color: #5c5c5c;
 }
 
 /* text */
@@ -570,6 +614,11 @@ canvas {
     user-select: none;
 
     z-index: 3;
+}
+
+@font-face {
+        font-family: Latin Modern Mono Caps;
+        src: url("./fonts/lmmonocaps10-regular.otf");
 }
 
 #snake-score {
