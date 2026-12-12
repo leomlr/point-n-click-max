@@ -300,9 +300,9 @@ const ZBLUGZOR_2_STEPS = [
             'toStep': "zz2-109",
             'type': 'arrow',
             'pos': {
-                'left': 73,
-                'top': 89.5,
-                'width': 23.5,
+                'left': 72,
+                'top': 89,
+                'width': 24,
                 'height': 9
             }
         }]
@@ -615,7 +615,7 @@ const ZBLUGZOR_2_STEPS = [
         coverage: {
             target: 'zblugzor',
             objects: ['menthe', 'erable'],
-            threshold: 40,
+            threshold: 60,
             scale: 0.5,
             timeLimit: 5,
             toStep: 'zz2-123',
@@ -648,6 +648,240 @@ const ZBLUGZOR_2_STEPS = [
                     top: 85,
                     width: 20
                 }
+            }
+        }]
+    }, {
+        id: "zz2-124",
+        img: "histoire2/124.png",
+        clickZones: [{
+            'toStep': "zz2-125",
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 89,
+                'width': 23,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-125",
+        img: "histoire2/125.png",
+        clickZones: [{
+            'toStep': "zz2-126",
+            'type': 'arrow',
+            'pos': {
+                'left': 72,
+                'top': 88.5,
+                'width': 23.5,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-126",
+        img: "histoire2/126.png",
+        clickZones: [{
+            'toStep': "game-over",
+            'path': 'game-over',
+            'type': 'arrow',
+            'pos': {
+                'left': 72,
+                'top': 88.5,
+                'width': 23,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-123",
+        img: "histoire2/123.png",
+        clickZones: [{
+            'toStep': "zz2-127",
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 89.5,
+                'width': 24,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-127",
+        img: "histoire2/127.png",
+        clickZones: [{
+            'toStep': "zz2-128",
+            'type': 'oval',
+            'pos': {
+                'left': 26,
+                'top': 86,
+                'width': 39,
+                'height': 9
+            }
+        }, {
+            'toStep': "HEPETT-corridor",
+            'path': 'HEPETT',
+            'type': 'oval',
+            'pos': {
+                'left': 76,
+                'top': 85,
+                'width': 22,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-128",
+        img: "histoire2/128.png",
+        clickZones: [{
+            'toStep': "zz2-129",
+            'type': 'square',
+            'pos': {
+                'left': 70,
+                'top': 30,
+                'width': 30,
+                'height': 25
+            }
+        }, {
+            'toStep': "zz2-131",
+            'type': 'square',
+            'pos': {
+                'left': 46,
+                'top': 36,
+                'width': 20,
+                'height': 22
+            }
+        }, {
+            'toStep': "zz2-132",
+            'type': 'square',
+            'pos': {
+                'left': 66,
+                'top': 13,
+                'width': 26,
+                'height': 10
+            }
+        }, {
+            'toStep': "zz2-133",
+            'type': 'oval',
+            'pos': {
+                'left': 8,
+                'top': 37,
+                'width': 34,
+                'height': 15
+            }
+        }]
+    }, {
+        id: "zz2-129",
+        img: "histoire2/129.png",
+        clickZones: [{
+            'toStep': "zz2-128",
+            'type': 'arrow',
+            'pos': {
+                'left': 6,
+                'top': 86.5,
+                'width': 27,
+                'height': 10,
+                'rotate': 180
+            }
+        }, {
+            'toStep': "zz2-130",
+            'type': 'oval',
+            'pos': {
+                'left': 53,
+                'top': 73.5,
+                'width': 33,
+                'height': 15
+            }
+        }]
+    }, {
+        id: "zz2-130",
+        img: "histoire2/130.png",
+        clickZones: [{
+            'toStep': "zz2-128",
+            'type': 'arrow',
+            'pos': {
+                'left': 5.5,
+                'top': 86.5,
+                'width': 27,
+                'height': 10,
+                'rotate': 180
+            }
+        }]
+    }, {
+        id: "zz2-131",
+        img: "histoire2/131.png",
+        clickZones: [{
+            'toStep': "zz2-128",
+            'type': 'arrow',
+            'pos': {
+                'left': 5.5,
+                'top': 86.5,
+                'width': 27,
+                'height': 10,
+                'rotate': 180
+            }
+        }]
+    }, {
+        id: "zz2-132",
+        img: "histoire2/132.png",
+        clickZones: [{
+            'toStep': "zz2-128",
+            'type': 'arrow',
+            'pos': {
+                'left': 5.5,
+                'top': 86.5,
+                'width': 27,
+                'height': 10,
+                'rotate': 180
+            }
+        }]
+    }, {
+        id: "zz2-133",
+        img: "histoire2/133.png",
+        clickZones: [{
+            'toStep': "zz2-134",
+            'type': 'catatract',
+            'pos': {
+                'left': 8,
+                'top': 2,
+                'width': 49,
+                'height': 41,
+                'rotate': 330
+            }
+        }]
+    }, {
+        id: "zz2-134",
+        img: "histoire2/134.png",
+        clickZones: [{
+            'toStep': "zz2-135",
+            'type': 'arrow',
+            'pos': {
+                'left': 74,
+                'top': 85.5,
+                'width': 23.5,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-135",
+        img: "histoire2/135.png",
+        clickZones: [{
+            'toStep': "zz2-136",
+            'type': 'arrow',
+            'pos': {
+                'left': 72,
+                'top': 88,
+                'width': 24,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-136",
+        img: "histoire2/136.png",
+        clickZones: [{
+            'toStep': null,
+            'type': 'arrow',
+            'pos': {
+                'left': 71,
+                'top': 89,
+                'width': 24,
+                'height': 9
             }
         }]
     }
