@@ -9,7 +9,7 @@
             script.async = false;
 
             script.onload = () => {
-                console.log("Script chargé :", src);
+                //console.log("Script chargé :", src);
                 resolve();
             };
 
@@ -37,19 +37,17 @@
             await response.text()
         );
 
-        console.log("HTML du jeu chargé");
-
         // 2. Charger les scripts dans le bon ordre
         const scripts = [
             "steps/1-marlene.js",
             "steps/1-brandon.js",
-            "steps/2-marlene.js",
-            "steps/2-zblugzor.js",
             "main.js",
             "DraggableObjects.js",
             "Coverage.js",
             "steps/SLPPE.js",
             "steps/HEPETT.js",
+            "steps/2-marlene.js",
+            "steps/2-zblugzor.js",
             "Sudoku.js",
             "Snake.js"
         ];
@@ -97,11 +95,11 @@
         });
 
         // 5. Initialiser le jeu
-        console.log("Initialisation de MarlenBrando");
+        //console.log("Initialisation de MarlenBrando");
 
         await MarlenBrando.init();
 
-        console.log("Jeu initialisé");
+        //console.log("Jeu initialisé");
 
     } catch (error) {
 

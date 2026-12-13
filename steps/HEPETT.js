@@ -66,7 +66,7 @@ MarlenBrando.GamePaths.HEPETT = [
                 'width': 16,
                 'height': 13
             }
-        }, ]
+        },]
     }, {
         id: "sudoku",
         img: "histoire2/mur-sudoku.png",
@@ -158,22 +158,21 @@ MarlenBrando.GamePaths.HEPETT = [
         id: "snakeBrandon",
         img: "histoire2/fondnoir.png",
         hideBag: true,
-        ambiance: "SLPPE.MP3",
+        ambiance: "SLPPE.mp3",
 
         snakeBrandon: {
             snakeIMG: "Brandon.png",
-            gaufreIMG : "gaufre-sacree-snake.png",
+            gaufreIMG: "gaufre-sacree-snake.png",
             toStep: 'snake-score'
         }
     }, {
         id: "snakeMarlene",
         img: "histoire2/fondnoir.png",
         hideBag: true,
-        ambiance: "SLPPE.MP3",
-
+        ambiance: "SLPPE.mp3",
         snakeMarlene: {
             snakeIMG: "Marlène.png",
-            gaufreIMG : "gaufre-sacree-snake.png",
+            gaufreIMG: "gaufre-sacree-snake.png",
             toStep: 'snake-score'
         }
     }, {
