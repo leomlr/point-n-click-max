@@ -168,7 +168,7 @@ MarlenBrando.Snake = {
       new Promise((resolve, reject) => {
         this.gaufrier.onload = resolve;
         this.gaufrier.onerror = () => reject(
-          'Impossible de charger gaufrier.png'
+          'Impossible de charger gaufre-sacree-snake.png'
         );
         this.gaufrier.src = 'media/objets/' + this.data.snakeIMG;
       }),
@@ -176,7 +176,7 @@ MarlenBrando.Snake = {
       new Promise((resolve, reject) => {
         this.gaufre.onload = resolve;
         this.gaufre.onerror = () => reject(
-          'Impossible de charger gaufre.png'
+          'Impossible de charger gaufre-sacree-snake.png'
         );
         this.gaufre.src = 'media/objets/' + this.data.gaufreIMG;
       })

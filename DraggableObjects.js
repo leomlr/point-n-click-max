@@ -77,6 +77,31 @@ MarlenBrando.Objects = {
             }
         });
     },
+    addObjectToBag: async function (type) {
+
+        if (!this.currentGame.hasBag) return;
+
+        if (this.currentGame.bagContent?.id) {
+            console.warn("Le sac est déjà plein.");
+            return;
+        }
+
+        const id = this.createDraggableObject(
+            type,
+            this.currentGame.stepId
+        );
+
+        if (!id) return;
+
+        this.currentGame.draggableObjects[id].inBag = true;
+        this.currentGame.bagContent = { id };
+
+        await this.attachBag();
+
+        MarlenBrando.saveGameInLS();
+
+        return id;
+    },
     removeSprites: function (sprite) {
         const container = document.getElementById(
             sprite + "-container"
@@ -595,6 +620,7 @@ MarlenBrando.Objects = {
         return canvas;
     },
     enableDrag: function (element, initialEvent = null) {
+
         let offsetX = 0;
         let offsetY = 0;
         let activePointer = null;
@@ -611,8 +637,9 @@ MarlenBrando.Objects = {
             return !id || id === element.id;
         };
 
-        // Détection de collision entre l'objet et le réceptacle
+        // Détection de collision avec le sac
         const getCollision = (zone) => {
+
             if (!zone) return false;
 
             const rect = element.getBoundingClientRect();
@@ -627,6 +654,7 @@ MarlenBrando.Objects = {
 
         // Début du déplacement
         const startDrag = (e, extracted = false) => {
+
             if (activePointer !== null) return;
             if (this.activeDraggedObject) return;
 
@@ -662,6 +690,7 @@ MarlenBrando.Objects = {
 
         // Déplacement
         const moveDrag = (e) => {
+
             if (e.pointerId !== activePointer) return;
 
             hasMoved = true;
@@ -674,8 +703,12 @@ MarlenBrando.Objects = {
             element.style.left = `${x * 100}%`;
             element.style.top = `${y * 100}%`;
 
+            // Actualiser les réceptacles visuels
+            this.updateReceptacleHover(element, e);
+
             dropZone.style.display = "none";
 
+            // Gestion du sac
             if (!this.currentGame.hasBag) return;
 
             const zone = this.getBagDropZone();
@@ -684,7 +717,6 @@ MarlenBrando.Objects = {
 
             Object.assign(dropZone.style, zone.style);
 
-            // Surligner le réceptacle dès la collision
             dropZone.style.display =
                 getCollision(zone) && canDropInBag()
                     ? "block"
@@ -695,12 +727,16 @@ MarlenBrando.Objects = {
 
         // Fin du déplacement
         const stopDrag = async (e) => {
+
             if (e.pointerId !== activePointer) return;
 
             activePointer = null;
             this.activeDraggedObject = null;
 
             element.classList.remove("dragging");
+
+            // Masquer le surlignage des réceptacles
+            this.updateReceptacleHover();
 
             dropZone.style.display = "none";
 
@@ -713,7 +749,6 @@ MarlenBrando.Objects = {
 
                 if (isExtraction) {
 
-                    // Supprimer l'objet si son extraction est annulée
                     delete this.currentGame.draggableObjects[element.id];
                     element.remove();
 
@@ -721,7 +756,6 @@ MarlenBrando.Objects = {
 
                 } else {
 
-                    // Comportement habituel
                     element.style.cssText = initialStyle;
                 }
 
@@ -775,10 +809,15 @@ MarlenBrando.Objects = {
                 element.remove();
 
                 if (receptacle.exchange) {
+
                     this.createDraggableObject(
                         receptacle.exchange,
                         receptacle.toStep
                     );
+                }
+
+                if (receptacle.setFlag) {
+                    this.currentGame[receptacle.setFlag] = true;
                 }
 
                 MarlenBrando.saveGameInLS();
@@ -789,6 +828,52 @@ MarlenBrando.Objects = {
             }
 
             // 3. Dépôt dans la scène
+            const visualReceptacle =
+                this.getVisualReceptacleCollision(element, e);
+
+            // Récupérer la configuration de l'étape actuelle
+            const currentStep = MarlenBrando.GamePaths[
+                this.currentGame.path
+            ]?.find(step => step.id === this.currentGame.stepId);
+
+            const onLeaveReceptacle =
+                currentStep?.draggableObjects?.onLeaveReceptacle;
+
+            // Vérifier que l'objet occupait déjà un réceptacle
+            const wasInReceptacle =
+                !data.inBag &&
+                [...(this.receptacleZones ?? [])].some(([config]) =>
+                    !config.request &&
+                    config.id === data.receptacleId &&
+                    config.id != null
+                );
+
+            // Le personnage est relâché hors des réceptacles
+            if (
+                onLeaveReceptacle &&
+                wasInReceptacle &&
+                !visualReceptacle
+            ) {
+                await MarlenBrando.applyStep(onLeaveReceptacle);
+                return;
+            }
+
+            // Vérifier si une permutation est possible
+            const swap = visualReceptacle
+                ? this.getReceptacleSwap(element, visualReceptacle)
+                : null;
+
+            // Refuser uniquement si le réceptacle est occupé
+            // et qu'aucune permutation n'est possible
+            if (
+                visualReceptacle &&
+                this.isReceptacleOccupied(visualReceptacle, element) &&
+                !swap
+            ) {
+                element.style.cssText = initialStyle;
+                return;
+            }
+
             const container = document.getElementById(
                 "draggable-container"
             );
@@ -810,18 +895,76 @@ MarlenBrando.Objects = {
                 data.rotation = this.randomObjectRotation();
             }
 
-            element.style.transform = `rotate(${data.rotation ?? 0}deg)`;
+            element.style.transform =
+                `rotate(${data.rotation ?? 0}deg)`;
 
             if (this.currentGame.bagContent?.id === element.id) {
                 this.currentGame.bagContent = {};
             }
 
+            // Positionner l'objet sur le réceptacle visuel
+            // Positionner l'objet sur le réceptacle visuel
+            if (visualReceptacle) {
+
+                // Permuter les deux personnages si nécessaire
+                if (swap) {
+
+                    this.snapToReceptacle(
+                        swap.occupantElement,
+                        swap.sourceZone
+                    );
+
+                    swap.occupantData.receptacleId =
+                        data.receptacleId;
+
+                    // Sauvegarder la nouvelle position
+                    // du personnage déplacé automatiquement
+                    swap.occupantData.left =
+                        parseFloat(swap.occupantElement.style.left);
+
+                    swap.occupantData.top =
+                        parseFloat(swap.occupantElement.style.top);
+                }
+
+                // Positionner le personnage actuellement draggé
+                this.snapToReceptacle(element, visualReceptacle);
+
+                const visualConfig =
+                    [...this.receptacleZones.entries()]
+                        .find(([config, el]) =>
+                            el === visualReceptacle
+                        )?.[0];
+
+                data.receptacleId = visualConfig?.id;
+
+            } else {
+
+                // Libérer le réceptacle précédent
+                delete data.receptacleId;
+            }
+
+            // Sauvegarder la nouvelle position
             data.inBag = false;
             data.stepId = this.currentGame.stepId;
             data.top = parseFloat(element.style.top);
             data.left = parseFloat(element.style.left);
 
+            // Actualiser les occupants de la pirogue
+            if (currentStep?.piroguePositions?.[data.type]) {
+
+                data.piroguePassenger =
+                    ['gauche', 'droite'].includes(data.receptacleId);
+
+                this.savePirogue(this.currentGame.stepId);
+            }
+
             MarlenBrando.saveGameInLS();
+
+            // Vérifier la réussite de la traversée
+            if (this.checkRiverSuccess()) {
+                await MarlenBrando.applyStep('zz2-155');
+                return;
+            }
 
             await MarlenBrando.Coverage.checkCoverage();
         };
@@ -832,6 +975,7 @@ MarlenBrando.Objects = {
 
         // Démarrer immédiatement le déplacement en cas d'extraction
         if (initialEvent) {
+
             startDrag(initialEvent, true);
             moveDrag(initialEvent);
         }
@@ -1025,7 +1169,38 @@ MarlenBrando.Objects = {
         element.style.top = `${top}%`;
     },
     showReceptacles: function (receptacles = []) {
+
+        this.removeReceptacles();
+
         this.receptacles = receptacles;
+        this.receptacleZones = new Map();
+
+        const container = document.querySelector(".img-wrapper");
+
+        for (const receptacle of receptacles) {
+
+            if (!receptacle.pos) continue;
+
+            const pos = receptacle.pos;
+            const zone = document.createElement("div");
+
+            zone.classList.add("receptacle-zone");
+
+            if (this.adminMode) {
+                zone.classList.add("admin-visible");
+            }
+
+            Object.assign(zone.style, {
+                left: `${pos.left}%`,
+                top: `${pos.top}%`,
+                width: `${pos.width}%`,
+                height: `${pos.height}%`
+            });
+
+            container.appendChild(zone);
+
+            this.receptacleZones.set(receptacle, zone);
+        }
     },
     getReceptacleCollision: function (element, e) {
         const rect = MarlenBrando.imageEl.getBoundingClientRect();
@@ -1052,7 +1227,57 @@ MarlenBrando.Objects = {
             receptacle.request === objectType
         ) ?? null;
     },
+    isReceptacleOverlapping: function (element, zone) {
+
+        const a = element.getBoundingClientRect();
+        const b = zone.getBoundingClientRect();
+
+        return (
+            a.left < b.right &&
+            a.right > b.left &&
+            a.top < b.bottom &&
+            a.bottom > b.top
+        );
+    },
+    updateReceptacleHover: function (element = null, e = null) {
+
+        const selectedZone = element && e
+            ? this.getVisualReceptacleCollision(element, e)
+            : null;
+
+        for (const zone of this.receptacleZones?.values() ?? []) {
+
+            const isSelected = zone === selectedZone;
+
+            const isOccupied =
+                this.isReceptacleOccupied(zone, element);
+
+            const canSwap = isSelected && element
+                ? !!this.getReceptacleSwap(element, zone)
+                : false;
+
+            const canDrop = !isOccupied || canSwap;
+
+            // Vert si le dépôt ou l'échange est possible
+            zone.classList.toggle(
+                "is-over",
+                isSelected && canDrop
+            );
+
+            // Rouge uniquement en mode admin
+            zone.classList.toggle(
+                "is-occupied",
+                this.adminMode && isSelected && !canDrop
+            );
+        }
+    },
     removeReceptacles: function () {
+
+        for (const zone of this.receptacleZones?.values() ?? []) {
+            zone.remove();
+        }
+
+        this.receptacleZones = new Map();
         this.receptacles = [];
     },
     removeStepObjects: function (stepId) {
@@ -1147,24 +1372,32 @@ MarlenBrando.Objects = {
 
             for (let i = 0; i < group.count; i++) {
 
-                this.createDraggableObject(
+                const id = this.createDraggableObject(
                     group.type,
                     step.id,
                     this.getRandomPosition(group.top ?? [60, 80]),
                     this.getRandomPosition(group.left ?? [40, 60]),
                     group.width ?? this.DEFAULT_OBJ_SIZE,
-                    this.randomObjectRotation()
+                    group.rotation ?? this.randomObjectRotation()
                 );
+
+                // Enregistrer les positions de snap personnalisées
+                if (id && group.snapPositions) {
+                    this.currentGame.draggableObjects[id].snapPositions =
+                        group.snapPositions;
+                }
             }
         }
     },
+
     initObjectGroup: function (type, stepId, count, options = {}) {
 
         const {
             startIndex = 0,
             left = [40, 60],
             top = [60, 80],
-            width = this.DEFAULT_OBJ_SIZE
+            width = this.DEFAULT_OBJ_SIZE,
+            rotation = null
         } = options;
 
         for (let i = 0; i < count; i++) {
@@ -1177,18 +1410,53 @@ MarlenBrando.Objects = {
                 left: this.getRandomPosition(left),
                 top: this.getRandomPosition(top),
                 width,
-                rotation: this.randomObjectRotation(),
+                rotation: rotation ?? this.randomObjectRotation(),
                 inBag: false,
                 consumed: false,
                 src: `media/objets/${ObjectMedias[type]}`
             };
         }
     },
+
+    spawnObjectOnEnter: function (step) {
+
+        const config = step.draggableObjects?.spawnOnEnter;
+
+        if (!config) return;
+
+        const alreadyExists = Object.entries(
+            this.currentGame.draggableObjects
+        ).some(([id, data]) =>
+            data.stepId === step.id &&
+            data.type === config.type &&
+            !data.consumed &&
+            !data.inBag &&
+            this.currentGame.bagContent?.id !== id
+        );
+
+        if (alreadyExists) return;
+
+        return this.createDraggableObject(
+            config.type,
+            step.id,
+            this.getRandomPosition(config.top ?? 60),
+            this.getRandomPosition(config.left ?? 40),
+            config.width ?? this.DEFAULT_OBJ_SIZE,
+            config.rotation ?? 0
+        );
+    },
+
     prepareStepObjects: function (nextStep) {
 
         const previousStepId = this.currentGame.stepId;
 
-        // Récupérer la configuration de l'étape précédente
+        // Départ de la pirogue
+        // Mémoriser les occupants avant le départ
+        // Gestion spécifique de l'énigme de la rivière
+        if (this.prepareRiverStep(nextStep, previousStepId)) {
+            return;
+        }
+
         const previousStep = Object.values(MarlenBrando.GamePaths)
             .flat()
             .find(step => step.id === previousStepId);
@@ -1196,8 +1464,23 @@ MarlenBrando.Objects = {
         const previousConfig = previousStep?.draggableObjects ?? {};
         const nextConfig = nextStep.draggableObjects ?? {};
 
+        // Vérifier si les objets doivent être conservés au retour
+        const preserveOnReturn =
+            nextConfig.preserveOnRoundTripTo?.includes(
+                previousStepId
+            ) ?? false;
+
+        // Vérifier si les objets doivent être conservés au départ
+        const preserveOnExit =
+            previousConfig.preserveOnRoundTripTo?.includes(
+                nextStep.id
+            ) ?? false;
+
+        const resetOnEnter =
+            nextConfig.resetOnEnter && !preserveOnReturn;
+
         // 1. Nettoyer l'étape de destination si nécessaire
-        if (nextConfig.resetOnEnter) {
+        if (resetOnEnter) {
             this.removeStepObjects(nextStep.id);
         }
 
@@ -1213,7 +1496,10 @@ MarlenBrando.Objects = {
                     nextStep.id
                 );
 
-            } else if (previousConfig.clearOnExit) {
+            } else if (
+                previousConfig.clearOnExit &&
+                !preserveOnExit
+            ) {
 
                 this.removeStepObjects(previousStepId);
             }
@@ -1224,10 +1510,387 @@ MarlenBrando.Objects = {
             this.currentGame.draggableObjects
         ).some(data => data.stepId === nextStep.id);
 
-        // 4. Générer les objets de la nouvelle étape
-        if (nextConfig.resetOnEnter || !hasObjects) {
+        // 4. Générer les objets si nécessaire
+        if (resetOnEnter || !hasObjects) {
             this.initStepObjects(nextStep);
         }
+
+        this.spawnObjectOnEnter(nextStep);
+    },
+    savePirogue: function (stepId) {
+
+        const pirogue = {
+            gauche: null,
+            droite: null
+        };
+
+        for (const data of Object.values(
+            this.currentGame.draggableObjects
+        )) {
+
+            if (data.stepId !== stepId) continue;
+            if (data.consumed || data.inBag) continue;
+
+            if (['gauche', 'droite'].includes(data.receptacleId)) {
+
+                pirogue[data.receptacleId] = data.type;
+            }
+        }
+
+        this.currentGame.pirogue = pirogue;
+    },
+    restorePirogue: function (step) {
+
+        const pirogue = this.currentGame.pirogue;
+
+        if (!pirogue || !step.piroguePositions) return;
+
+        const objects = this.currentGame.draggableObjects;
+
+        // Récupérer la configuration initiale des personnages
+        const initialStep = Object.values(MarlenBrando.GamePaths)
+            .flat()
+            .find(step => step.id === 'zz2-148');
+
+        const groups = initialStep?.draggableObjects?.groups ?? [];
+
+        // Supprimer les anciennes instances des passagers
+        // et actualiser les personnages présents sur la berge
+        for (const [id, data] of Object.entries(objects)) {
+
+            if (data.stepId !== step.id) continue;
+            if (data.inBag) continue;
+            if (this.currentGame.bagContent?.id === id) continue;
+
+            if (data.piroguePassenger) {
+
+                document.getElementById(id)?.remove();
+                delete objects[id];
+
+            } else if (step.piroguePositions[data.type]) {
+
+                const group = groups.find(
+                    group => group.type === data.type
+                );
+
+                data.snapPositions =
+                    step.piroguePositions[data.type];
+
+                data.width = group?.width ?? data.width;
+            }
+        }
+
+        // Recréer les occupants de la pirogue
+        for (const [place, passenger] of Object.entries(pirogue)) {
+
+            if (!passenger) continue;
+
+            const type = typeof passenger === "string"
+                ? passenger
+                : passenger.type;
+
+            const positions = step.piroguePositions[type];
+            const position = positions?.[place];
+
+            if (!position) continue;
+
+            // Récupérer la taille initiale du personnage
+            const group = groups.find(
+                group => group.type === type
+            );
+
+            const id = this.createDraggableObject(
+                type,
+                step.id,
+                position.top,
+                position.left,
+                group?.width ?? this.DEFAULT_OBJ_SIZE,
+                group?.rotation ?? 0
+            );
+
+            if (!id) continue;
+
+            const data = objects[id];
+
+            data.receptacleId = place;
+            data.snapPositions = positions;
+            data.piroguePassenger = true;
+        }
+    },
+    prepareRiverStep: function (nextStep, previousStepId) {
+
+        const riverSteps = [
+            'zz2-148',
+            'zz2-149',
+            'zz2-150',
+            'zz2-151'
+        ];
+
+        const isRiverStep = riverSteps.includes(nextStep.id);
+
+        // Initialisation uniquement depuis l'étape 147
+        if (
+            previousStepId === 'zz2-147' &&
+            nextStep.id === 'zz2-148'
+        ) {
+
+            // Nettoyer les données d'une éventuelle partie précédente
+            for (const stepId of riverSteps) {
+                this.removeStepObjects(stepId);
+            }
+
+            this.currentGame.pirogue = {
+                gauche: null,
+                droite: null
+            };
+
+            delete this.currentGame.pirogueReturnStep;
+
+            // Créer les trois personnages sur la première berge
+            this.initStepObjects(nextStep);
+
+            return true;
+        }
+
+        // Déplacement entre les étapes de la rivière
+        if (
+            riverSteps.includes(previousStepId) &&
+            previousStepId !== nextStep.id
+        ) {
+
+            // Tentative de départ sans le passeur
+            if (nextStep.id === 'zz2-156') {
+
+                this.savePirogue(previousStepId);
+
+                this.currentGame.pirogueReturnStep =
+                    previousStepId;
+
+                return true;
+            }
+
+            if (isRiverStep) {
+
+                // Mémoriser les occupants avant le changement d'étape
+                this.savePirogue(previousStepId);
+
+                // Supprimer uniquement les personnages embarqués
+                for (const [id, data] of Object.entries(
+                    this.currentGame.draggableObjects
+                )) {
+
+                    if (data.stepId !== previousStepId) continue;
+                    if (data.inBag) continue;
+                    if (this.currentGame.bagContent?.id === id) continue;
+
+                    if (
+                        ['gauche', 'droite'].includes(data.receptacleId)
+                    ) {
+
+                        document.getElementById(id)?.remove();
+
+                        delete this.currentGame.draggableObjects[id];
+                    }
+                }
+            }
+        }
+
+        // Restaurer la pirogue dans le nouveau décor
+        if (isRiverStep) {
+
+            this.restorePirogue(nextStep);
+
+            return true;
+        }
+
+        return false;
+    },
+    saveRiverState: function () {
+
+        const riverSteps = [
+            'zz2-148',
+            'zz2-149',
+            'zz2-150',
+            'zz2-151'
+        ];
+
+        const objects = Object.fromEntries(
+            Object.entries(this.currentGame.draggableObjects)
+                .filter(([id, data]) =>
+                    riverSteps.includes(data.stepId) &&
+                    !data.inBag &&
+                    this.currentGame.bagContent?.id !== id
+                )
+        );
+
+        return JSON.parse(JSON.stringify({
+            pirogue: this.currentGame.pirogue ?? {
+                gauche: null,
+                droite: null
+            },
+            pirogueReturnStep:
+                this.currentGame.pirogueReturnStep ?? null,
+            objects: objects
+        }));
+    },
+    restoreRiverState: function (state) {
+
+        const riverSteps = [
+            'zz2-148',
+            'zz2-149',
+            'zz2-150',
+            'zz2-151'
+        ];
+
+        const objects = this.currentGame.draggableObjects;
+
+        // Supprimer l'état actuel de l'énigme
+        for (const [id, data] of Object.entries(objects)) {
+
+            if (!riverSteps.includes(data.stepId)) continue;
+            if (data.inBag) continue;
+            if (this.currentGame.bagContent?.id === id) continue;
+
+            document.getElementById(id)?.remove();
+            delete objects[id];
+        }
+
+        // Restaurer une copie de l'état précédent
+        const savedState = JSON.parse(JSON.stringify(state));
+
+        this.currentGame.pirogue = savedState.pirogue;
+
+        this.currentGame.pirogueReturnStep =
+            savedState.pirogueReturnStep;
+
+        Object.assign(objects, savedState.objects);
+    },
+    manageAdminRiverHistory: function (step, isBack, isArrivingToGame) {
+
+        // Fonction réservée au mode admin
+        if (!this.adminMode) return false;
+
+        const riverSteps = [
+            'zz2-148',
+            'zz2-149',
+            'zz2-150',
+            'zz2-151',
+            'zz2-156'
+        ];
+
+        const previousStepId = this.currentGame.stepId;
+
+        const history = this.currentGame.history ?? [];
+        const historyEntry = history[history.length - 1];
+
+        // Mémoriser l'état avant de quitter l'étape
+        if (
+            !isBack &&
+            !isArrivingToGame &&
+            previousStepId !== step.id &&
+            riverSteps.includes(previousStepId) &&
+            historyEntry?.stepId === previousStepId
+        ) {
+            historyEntry.riverState = this.saveRiverState();
+        }
+
+        // Restaurer l'état précédent lors d'un retour admin
+        if (
+            isBack &&
+            riverSteps.includes(step.id) &&
+            historyEntry?.stepId === step.id &&
+            historyEntry?.riverState
+        ) {
+            this.restoreRiverState(historyEntry.riverState);
+
+            return true;
+        }
+
+        return false;
+    },
+    checkRiverSuccess: function () {
+
+        // La réussite est uniquement possible sur la deuxième berge
+        if (this.currentGame.stepId !== 'zz2-150') {
+            return false;
+        }
+
+        const objects = Object.values(
+            this.currentGame.draggableObjects
+        ).filter(data =>
+            data.stepId === 'zz2-150' &&
+            !data.consumed &&
+            !data.inBag
+        );
+
+        const isOnBerge = type => objects.some(data =>
+            data.type === type &&
+            !['gauche', 'droite'].includes(data.receptacleId)
+        );
+
+        return [
+            'zblugzor',
+            'tigre',
+            'flamingo',
+            'tarte'
+        ].every(isOnBerge);
+    },
+    getVisualReceptacleCollision: function (element, e) {
+
+        const rect = element.getBoundingClientRect();
+
+        const collisions = [];
+        const tolerance = 0.05;
+
+        for (const [receptacle, zone] of this.receptacleZones ?? []) {
+
+            // Ignorer les réceptacles d'échange
+            if (receptacle.request) continue;
+
+            const zoneRect = zone.getBoundingClientRect();
+
+            const overlapWidth = Math.max(
+                0,
+                Math.min(rect.right, zoneRect.right) -
+                Math.max(rect.left, zoneRect.left)
+            );
+
+            const overlapHeight = Math.max(
+                0,
+                Math.min(rect.bottom, zoneRect.bottom) -
+                Math.max(rect.top, zoneRect.top)
+            );
+
+            const overlap = overlapWidth * overlapHeight;
+
+            if (overlap === 0) continue;
+
+            const distance = Math.hypot(
+                e.clientX - (zoneRect.left + zoneRect.width / 2),
+                e.clientY - (zoneRect.top + zoneRect.height / 2)
+            );
+
+            collisions.push({
+                zone,
+                overlap,
+                distance
+            });
+        }
+
+        if (!collisions.length) return null;
+
+        const maxOverlap = Math.max(
+            ...collisions.map(collision => collision.overlap)
+        );
+
+        // Parmi les collisions similaires, privilégier le curseur
+        const candidates = collisions.filter(collision =>
+            collision.overlap >= maxOverlap * (1 - tolerance)
+        );
+
+        candidates.sort((a, b) => a.distance - b.distance);
+
+        return candidates[0].zone;
     },
     removeAllObjectsExceptBag: async function () {
         const bagObjectId = this.currentGame.bagContent?.id;
@@ -1281,7 +1944,150 @@ MarlenBrando.Objects = {
             await this.attachBag();
         }
 
+        // Actualiser les places après un déplacement ou une permutation
+        // Actualiser les occupants de la pirogue
+        const pirogueStep = MarlenBrando.GamePaths[
+            this.currentGame.path
+        ]?.find(step => step.id === this.currentGame.stepId);
+
+        if (pirogueStep?.piroguePositions?.[data.type]) {
+
+            // Le personnage est-il toujours dans la pirogue ?
+            data.piroguePassenger =
+                ['gauche', 'droite'].includes(data.receptacleId);
+
+            this.savePirogue(this.currentGame.stepId);
+        }
+
         MarlenBrando.saveGameInLS();
+    },
+    snapToReceptacle: function (element, zone) {
+
+        if (!zone) return false;
+
+        const data = this.currentGame.draggableObjects[element.id];
+
+        const receptacle =
+            [...this.receptacleZones.entries()]
+                .find(([config, el]) => el === zone)?.[0];
+
+        // Position personnalisée de l'objet
+        // Récupérer la configuration de l'étape actuelle
+        const currentStep = MarlenBrando.GamePaths[
+            this.currentGame.path
+        ]?.find(step => step.id === this.currentGame.stepId);
+
+        // Position personnalisée de l'objet
+        const snapPosition =
+            currentStep?.piroguePositions?.[data?.type]?.[receptacle?.id]
+            ?? data?.snapPositions?.[receptacle?.id]
+            ?? receptacle?.snapPosition;
+
+        if (snapPosition) {
+
+            element.style.left = `${snapPosition.left}%`;
+            element.style.top = `${snapPosition.top}%`;
+
+            return true;
+        }
+
+        // Centrage automatique par défaut
+        const container = element.parentElement;
+
+        const containerRect = container.getBoundingClientRect();
+        const zoneRect = zone.getBoundingClientRect();
+        const objectRect = element.getBoundingClientRect();
+
+        const targetX = zoneRect.left + zoneRect.width / 2;
+        const targetY = zoneRect.top + zoneRect.height / 2;
+
+        const objectX = objectRect.left + objectRect.width / 2;
+        const objectY = objectRect.top + objectRect.height / 2;
+
+        const deltaX = (targetX - objectX)
+            / containerRect.width * 100;
+
+        const deltaY = (targetY - objectY)
+            / containerRect.height * 100;
+
+        element.style.left =
+            `${parseFloat(element.style.left) + deltaX}%`;
+
+        element.style.top =
+            `${parseFloat(element.style.top) + deltaY}%`;
+
+        return true;
+    },
+    getReceptacleOccupant: function (zone, element = null) {
+
+        const receptacle = [...(this.receptacleZones ?? [])]
+            .find(([config, el]) => el === zone)?.[0];
+
+        if (!receptacle?.id) return null;
+
+        return Object.entries(this.currentGame.draggableObjects)
+            .find(([id, data]) =>
+                id !== element?.id &&
+                !data.consumed &&
+                !data.inBag &&
+                data.stepId === this.currentGame.stepId &&
+                data.receptacleId === receptacle.id
+            ) ?? null;
+    },
+
+    isReceptacleOccupied: function (zone, element = null) {
+
+        return this.getReceptacleOccupant(zone, element) !== null;
+    },
+    getReceptacleSwap: function (element, targetZone) {
+
+        const data = this.currentGame.draggableObjects[element.id];
+
+        // Le personnage doit déjà occuper un réceptacle
+        if (
+            !data?.receptacleId ||
+            data.inBag ||
+            data.stepId !== this.currentGame.stepId
+        ) {
+            return null;
+        }
+
+        // Récupérer son réceptacle d'origine
+        const sourceZone = [...(this.receptacleZones ?? [])]
+            .find(([config, zone]) =>
+                !config.request &&
+                config.id === data.receptacleId
+            )?.[1];
+
+        if (!sourceZone || sourceZone === targetZone) {
+            return null;
+        }
+
+        // Récupérer le personnage occupant la destination
+        const occupant = this.getReceptacleOccupant(
+            targetZone,
+            element
+        );
+
+        if (!occupant) return null;
+
+        const [occupantId, occupantData] = occupant;
+
+        const occupantElement =
+            document.getElementById(occupantId);
+
+        if (!occupantElement) return null;
+
+        // Vérifier que la place d'origine est disponible
+        if (this.isReceptacleOccupied(sourceZone, element)) {
+            return null;
+        }
+
+        return {
+            sourceZone,
+            occupantElement,
+            occupantData
+        };
     },
     randomObjectRotation: function () {
         const orientations = [-60, 0, 60];
@@ -1319,8 +2125,15 @@ const ObjectMedias = {
     'triangle-iso': 'triangle isocèle.png',
 
     'zblugzor': 'Zblugzor.png',
+    'electricien': 'électricien grosse tête.png',
+    'tigre': 'tigre2.png',
+    'flamingo': 'flamingo.png',
     'menthe': 'feuille 1.png',
     'erable': 'feuille 2.png',
+    'sable': 'sable.png',
+    'millenium-gauche': 'faucon millénium gauche.png',
+    'essuie-glace': 'essuie-glace.png',
+    'farine': 'Farine.png',
 
     'sudoku': 'sudoku.png',
     'pressoir': 'pressoir.png',

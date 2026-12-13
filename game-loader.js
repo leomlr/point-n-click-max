@@ -41,13 +41,13 @@
         const scripts = [
             "steps/1-marlene.js",
             "steps/1-brandon.js",
-            "steps/2-marlene.js",
-            "steps/2-zblugzor.js",
             "main.js",
             "DraggableObjects.js",
             "Coverage.js",
             "steps/SLPPE.js",
             "steps/HEPETT.js",
+            "steps/2-marlene.js",
+            "steps/2-zblugzor.js",
             "Sudoku.js",
             "Snake.js"
         ];

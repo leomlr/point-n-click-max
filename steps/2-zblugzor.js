@@ -1,4 +1,4 @@
-const ZBLUGZOR_2_STEPS = [
+MarlenBrando.GamePaths.zblugzor2 = [
     {
         id: "zz2-15",
         img: "histoire2/15.png",
@@ -861,6 +861,7 @@ const ZBLUGZOR_2_STEPS = [
     }, {
         id: "zz2-135",
         img: "histoire2/135.png",
+        sound: "epiphanie.mp3",
         clickZones: [{
             'toStep': "zz2-136",
             'type': 'arrow',
@@ -875,11 +876,781 @@ const ZBLUGZOR_2_STEPS = [
         id: "zz2-136",
         img: "histoire2/136.png",
         clickZones: [{
-            'toStep': null,
+            'toStep': 'zz2-141',
             'type': 'arrow',
             'pos': {
                 'left': 71,
                 'top': 89,
+                'width': 24,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-141",
+        img: "histoire2/141.png",
+        clickZones: [{
+            'toStep': 'zz2-142',
+            'type': 'arrow',
+            'pos': {
+                'left': 74,
+                'top': 89,
+                'width': 23,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-142",
+        img: "histoire2/142.png",
+        clickZones: [{
+            'toStep': 'zz2-143',
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 89,
+                'width': 23,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-143",
+        img: "histoire2/143.png",
+        clickZones: [{
+            'toStep': 'zz2-144',
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 89,
+                'width': 23,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-144",
+        img: "histoire2/144.png",
+        clickZones: [{
+            'toStep': 'zz2-146',
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 89,
+                'width': 23,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-146",
+        img: "histoire2/146.png",
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'path': 'HEPETT',
+            'type': 'oval',
+            'pos': {
+                'left': 40,
+                'top': 5.5,
+                'width': 23,
+                'height': 11
+            }
+        }, {
+            'toStep': "zz2-147",
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 89,
+                'width': 25,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-147",
+        img: "histoire2/147.png",
+        clickZones: [{
+            'toStep': 'zz2-148',
+            'type': 'square',
+            'pos': {
+                'left': 0,
+                'top': 20,
+                'width': 100,
+                'height': 80
+            }
+        }]
+    }, {
+        id: "zz2-148",
+        img: "histoire2/148.png",
+        draggableObjects: {
+            resetOnEnter: false,
+            clearOnExit: true,
+            preserveOnRoundTripTo: ['zz2-156'],
+            groups: [{
+                type: 'zblugzor',
+                count: 1,
+                left: 8,
+                top: 75,
+                width: 50,
+                rotation: 0
+            }, {
+                type: 'flamingo',
+                count: 1,
+                left: 2,
+                top: 32,
+                width: 40,
+                rotation: 0
+            }, {
+                type: 'tigre',
+                count: 1,
+                left: 61,
+                top: 43,
+                width: 30,
+                rotation: 0
+            }, {
+                type: 'tarte',
+                count: 1,
+                left: -1,
+                top: 75,
+                width: 30,
+                rotation: 0
+            }]
+        },
+        piroguePositions: {
+            zblugzor: {
+                gauche: { left: 6.5, top: 47 },
+                droite: { left: 35.5, top: 48 }
+            },
+            tigre: {
+                gauche: { left: 19, top: 58 },
+                droite: { left: 47, top: 58 }
+            },
+            flamingo: {
+                gauche: { left: 18, top: 51 },
+                droite: { left: 40, top: 51 }
+            },
+            tarte: {
+                gauche: { left: 15, top: 59 },
+                droite: { left: 49, top: 61 }
+            }
+        },
+        receptacles: [{
+            id: 'gauche',
+            pos: {
+                left: 27,
+                top: 65,
+                width: 15,
+                height: 9
+            }
+        }, {
+            id: 'droite',
+            pos: {
+                left: 50,
+                top: 65,
+                width: 15,
+                height: 9
+            }
+        }],
+        clickZones: [{
+            'toStep': null,
+            'toStepCondition': (currentGame) => {
+
+                const objects = Object.values(
+                    currentGame.draggableObjects
+                ).filter(data =>
+                    data.stepId === 'zz2-148' && !data.consumed && !data.inBag
+                );
+
+                const isInPirogue = type => objects.some(data =>
+                    data.type === type && ['gauche', 'droite'].includes(data.receptacleId)
+                );
+
+                const isOnBerge = type => objects.some(data =>
+                    data.type === type && !['gauche', 'droite'].includes(data.receptacleId)
+                );
+
+                // Impossible de partir sans le passeur
+                if (!isInPirogue('zblugzor')) {
+                    return 'zz2-156';
+                }
+
+                // Les trois personnages restent sur la berge
+                if (isOnBerge('tigre') && isOnBerge('flamingo') && isOnBerge('tarte')) {
+                    return 'zz2-152';
+                }
+
+                // Le tigre dévore le flamant rose
+                if (isOnBerge('tigre') && isOnBerge('flamingo')) {
+                    return 'zz2-154';
+                }
+
+                // Le tigre mange la tarte
+                if (isOnBerge('tigre') && isOnBerge('tarte')) {
+                    return 'zz2-153';
+                }
+
+                // Traversée autorisée
+                return 'zz2-149';
+            },
+            'type': 'arrow',
+            'pos': {
+                'left': 66,
+                'top': 86,
+                'width': 27,
+                'height': 10
+            }
+        }]
+    }, {
+        id: "zz2-156",
+        img: "histoire2/156.png",
+        clickZones: [{
+            'toStep': null,
+            'toStepCondition': (currentGame) =>
+                currentGame.pirogueReturnStep ?? 'zz2-148',
+            'type': 'oval',
+            'pos': {
+                'left': 35,
+                'top': 81,
+                'width': 29,
+                'height': 10
+            }
+        }]
+    }, {
+        id: "zz2-149",
+        img: "histoire2/149.png",
+        draggableObjects: {
+            resetOnEnter: false,
+            clearOnExit: true,
+            onLeaveReceptacle: 'zz2-157'
+        },
+        piroguePositions: {
+            zblugzor: {
+                gauche: { left: -1, top: 49 },
+                droite: { left: 56, top: 47 }
+            },
+            tigre: {
+                gauche: { left: 9, top: 60 },
+                droite: { left: 43, top: 60 }
+            },
+            flamingo: {
+                gauche: { left: -2.5, top: 49 },
+                droite: { left: 39, top: 52 }
+            },
+            tarte: {
+                gauche: { left: 8, top: 62 },
+                droite: { left: 49, top: 61 }
+            }
+        },
+        receptacles: [{
+            id: 'gauche',
+            pos: {
+                left: 13,
+                top: 65,
+                width: 15,
+                height: 9
+            }
+        }, {
+            id: 'droite',
+            pos: {
+                left: 50,
+                top: 65,
+                width: 15,
+                height: 9
+            }
+        }],
+        clickZones: [{
+            'toStep': 'zz2-150',
+            'type': 'arrow',
+            'pos': {
+                'left': 71.5,
+                'top': 88,
+                'width': 24,
+                'height': 10
+            }
+        }]
+    }, {
+        id: "zz2-157",
+        img: "histoire2/157.png",
+        clickZones: [{
+            'toStep': 'game-over',
+            'path': 'game-over',
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 89,
+                'width': 23.5,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-150",
+        img: "histoire2/150.png",
+        draggableObjects: {
+            resetOnEnter: false,
+            clearOnExit: true
+        },
+        piroguePositions: {
+            zblugzor: {
+                gauche: { left: 9, top: 47 },
+                droite: { left: 33, top: 48 }
+            },
+            tigre: {
+                gauche: { left: 20, top: 58 },
+                droite: { left: 45, top: 58 }
+            },
+            flamingo: {
+                gauche: { left: 5.5, top: 49 },
+                droite: { left: 39, top: 51 }
+            },
+            tarte: {
+                gauche: { left: 19, top: 61 },
+                droite: { left: 49, top: 61 }
+            }
+        },
+        receptacles: [{
+            id: 'gauche',
+            pos: {
+                left: 25,
+                top: 65,
+                width: 15,
+                height: 9
+            }
+        }, {
+            id: 'droite',
+            pos: {
+                left: 50,
+                top: 65,
+                width: 15,
+                height: 9
+            }
+        }],
+        clickZones: [{
+            'toStep': null,
+            'toStepCondition': (currentGame) => {
+
+                const objects = Object.values(
+                    currentGame.draggableObjects
+                ).filter(data =>
+                    data.stepId === 'zz2-150' &&
+                    !data.consumed &&
+                    !data.inBag
+                );
+
+                const isInPirogue = type => objects.some(data =>
+                    data.type === type &&
+                    ['gauche', 'droite'].includes(data.receptacleId)
+                );
+
+                const isOnBerge = type => objects.some(data =>
+                    data.type === type &&
+                    !['gauche', 'droite'].includes(data.receptacleId)
+                );
+
+                // Énigme réussie : les quatre personnages
+                // sont sur la deuxième berge
+                if (
+                    isOnBerge('zblugzor') &&
+                    isOnBerge('tigre') &&
+                    isOnBerge('flamingo') &&
+                    isOnBerge('tarte')
+                ) {
+                    return 'zz2-155';
+                }
+
+                // Impossible de repartir sans le passeur
+                if (!isInPirogue('zblugzor')) {
+                    return 'zz2-156';
+                }
+
+                // Les trois personnages restent sur la berge
+                if (isOnBerge('tigre') && isOnBerge('flamingo') && isOnBerge('tarte')) {
+                    return 'zz2-152';
+                }
+
+                // Le tigre dévore le flamant rose
+                if (isOnBerge('tigre') && isOnBerge('flamingo')) {
+                    return 'zz2-154';
+                }
+
+                // Le tigre mange la tarte
+                if (isOnBerge('tigre') && isOnBerge('tarte')) {
+                    return 'zz2-153';
+                }
+
+                // Traversée retour autorisée
+                return 'zz2-151';
+            },
+            'type': 'arrow',
+            'pos': {
+                'left': 6,
+                'top': 85,
+                'width': 31.5,
+                'height': 11,
+                'rotate': 180
+            }
+        }]
+    }, {
+        id: "zz2-151",
+        img: "histoire2/151.png",
+        draggableObjects: {
+            resetOnEnter: false,
+            clearOnExit: true,
+            onLeaveReceptacle: 'zz2-157'
+        },
+        piroguePositions: {
+            zblugzor: {
+                gauche: { left: 3, top: 47 },
+                droite: { left: 31, top: 49 }
+            },
+            tigre: {
+                gauche: { left: 16, top: 59 },
+                droite: { left: 44, top: 61 }
+            },
+            flamingo: {
+                gauche: { left: 0, top: 49 },
+                droite: { left: 39, top: 53 }
+            },
+            tarte: {
+                gauche: { left: 16, top: 61 },
+                droite: { left: 49, top: 61 }
+            }
+        },
+        receptacles: [{
+            id: 'gauche',
+            pos: {
+                left: 13,
+                top: 65,
+                width: 15,
+                height: 9
+            }
+        }, {
+            id: 'droite',
+            pos: {
+                left: 50,
+                top: 65,
+                width: 15,
+                height: 9
+            }
+        }],
+        clickZones: [{
+            'toStep': 'zz2-148',
+            'type': 'arrow',
+            'pos': {
+                'left': 8,
+                'top': 88.5,
+                'width': 24,
+                'height': 10,
+                'rotate': 180
+            }
+        }]
+    }, {
+        id: "zz2-154",
+        img: "histoire2/154.png",
+        clickZones: [{
+            'toStep': 'game-over',
+            'path': 'game-over',
+            'type': 'square',
+            'pos': {
+                'left': 0,
+                'top': 25,
+                'width': 100,
+                'height': 75
+            }
+        }]
+    }, {
+        id: "zz2-153",
+        img: "histoire2/153.png",
+        clickZones: [{
+            'toStep': 'game-over',
+            'path': 'game-over',
+            'type': 'square',
+            'pos': {
+                'left': 0,
+                'top': 25,
+                'width': 100,
+                'height': 75
+            }
+        }]
+    }, {
+        id: "zz2-152",
+        img: "histoire2/152.png",
+        clickZones: [{
+            'toStep': 'game-over',
+            'path': 'game-over',
+            'type': 'square',
+            'pos': {
+                'left': 0,
+                'top': 25,
+                'width': 100,
+                'height': 75
+            }
+        }]
+    }, {
+        id: "zz2-155",
+        img: "histoire2/155.png",
+        clickZones: [{
+            'toStep': 'zz2-137',
+            'type': 'arrow',
+            'pos': {
+                'left': 73.5,
+                'top': 89,
+                'width': 23.5,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-137",
+        img: "histoire2/137.png",
+        clickZones: [{
+            'toStep': 'zz2-138',
+            'type': 'oval',
+            'pos': {
+                'left': 9.5,
+                'top': 82,
+                'width': 38.5,
+                'height': 10
+            }
+        }, {
+            'toStep': 'zz2-158',
+            'type': 'oval',
+            'pos': {
+                'left': 60.5,
+                'top': 73,
+                'width': 34.5,
+                'height': 18
+            }
+        }]
+    }, {
+        id: "zz2-158",
+        img: "histoire2/158.png",
+        clickZones: [{
+            'toStep': "oubliettes",
+            'path': 'game-over',
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 89,
+                'width': 23.5,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-138",
+        img: "histoire2/138.png",
+        clickZones: [{
+            'toStep': "zz2-139",
+            'type': 'arrow',
+            'pos': {
+                'left': 72.5,
+                'top': 89,
+                'width': 23.5,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-139",
+        img: "histoire2/139.png",
+        clickZones: [{
+            'toStep': "zz2-159",
+            'type': 'arrow',
+            'pos': {
+                'left': 72.5,
+                'top': 89,
+                'width': 23.5,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-159",
+        img: "histoire2/159.png",
+        clickZones: [{
+            'toStep': "zz2-140",
+            'type': 'arrow',
+            'pos': {
+                'left': 72.5,
+                'top': 89,
+                'width': 23.5,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-140",
+        img: "histoire2/140.png",
+
+        sprite: {
+            id: 'millenium-gauche',
+            left: 41,
+            top: 48,
+            width: 15
+        },
+
+        draggableObjects: {
+            resetOnEnter: true,
+            clearOnExit: true,
+
+            groups: Array.from({ length: 6 }, (_, row) => {
+
+                const count = 6 - row;
+
+                return Array.from({ length: count }, (_, col) => ({
+                    type: 'sable',
+                    count: 1,
+                    left: 32 + row * 4.5 + col * 9,
+                    top: 65 - row * 6,
+                    rotation: 0
+                }));
+
+            }).flat()
+        },
+        sprite: {
+            id: 'millenium-gauche',
+            left: 46,
+            top: 50,
+            width: 47
+        },
+        clickZones: [{
+            'toStep': 'zz2-160',
+            'type': 'square',
+            'spriteId': 'millenium-gauche'
+        }]
+    }, {
+        id: "zz2-160",
+        img: "histoire2/160.png",
+        sound: "epiphanie.mp3",
+        clickZones: [{
+            'toStep': "zz2-161",
+            'type': 'arrow',
+            'pos': {
+                'left': 71,
+                'top': 88,
+                'width': 24,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-161",
+        img: "histoire2/161.png",
+        sprite: {
+            id: 'millenium-gauche',
+            left: 48,
+            top: 45.5,
+            width: 47
+        },
+        clickZones: [{
+            'toStep': "zz2-162",
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 88.5,
+                'width': 24,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-162",
+        img: "histoire2/162.png",
+        sprite: {
+            id: 'millenium-gauche',
+            left: 60,
+            top: 49.5,
+            width: 47
+        },
+        clickZones: [{
+            'toStep': "zz2-163",
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 88.5,
+                'width': 24,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-163",
+        img: "histoire2/163.png",
+        sprite: {
+            id: 'millenium-gauche',
+            left: 13,
+            top: 46,
+            width: 47
+        },
+        clickZones: [{
+            'toStep': "zz2-164",
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 88.5,
+                'width': 24,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-164",
+        img: "histoire2/164.png",
+        sprite: {
+            id: 'millenium-gauche',
+            left: 55,
+            top: 43,
+            width: 47
+        },
+        clickZones: [{
+            'toStep': "zz2-165",
+            'type': 'arrow',
+            'pos': {
+                'left': 73.5,
+                'top': 88.5,
+                'width': 23.5,
+                'height': 9
+            }
+        }, {
+            'toStep': "m2-20",
+            'path': 'marlene2',
+            'type': 'oval',
+            'pos': {
+                'left': 14.5,
+                'top': 79,
+                'width': 35,
+                'height': 11
+            }
+        }]
+    }, {
+        id: "zz2-165",
+        img: "histoire2/165.png",
+        sprite: {
+            id: 'millenium-gauche',
+            left: 3,
+            top: 46,
+            width: 47
+        },
+        clickZones: [{
+            'toStep': "zz2-166",
+            'type': 'arrow',
+            'pos': {
+                'left': 73.5,
+                'top': 88.5,
+                'width': 23.5,
+                'height': 9
+            }
+        }, {
+            'toStep': "HEPETT-corridor",
+            'path': 'HEPETT',
+            'type': 'oval',
+            'pos': {
+                'left': 10.5,
+                'top': 80,
+                'width': 24,
+                'height': 11
+            }
+        }]
+    }, {
+        id: "zz2-166",
+        img: "histoire2/166.png",
+        sprite: {
+            id: 'millenium-gauche',
+            left: 54,
+            top: 49,
+            width: 47
+        },
+        clickZones: [{
+            'toStep': "zz2-161",
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 88.5,
                 'width': 24,
                 'height': 9
             }
