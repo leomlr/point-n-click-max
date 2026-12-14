@@ -165,6 +165,17 @@ const MarlenBrando = {
             return await this.applyStep(this.currentGame.stepId, false, followingSteps);
         }
     },
+    resetGame: function () {
+        delete this.currentGame.playerWin;
+        delete this.currentGame.remainingTime;
+        this.currentGame.catapultes = 0;
+        this.currentGame.tickets = 0;
+        this.currentGame.discovery = ['start-1'];
+        this.currentGame.deads = 0;
+        this.currentGame.deads2 = 0;
+        this.currentGame.hasBag = false;
+        this.currentGame.electricianUnlocked = false;
+    },
     isThrowStep: (id) => ["page-suspens", "page-suspens-bis", "continuer-plus-haut", "m-104", "m-192", "m-187"].includes(id),
     getFollowingSteps: function (toStepId) {
         let followingSteps = null;
@@ -316,14 +327,7 @@ const MarlenBrando = {
             }
 
             if (clickZone.reset) {
-                delete this.currentGame.playerWin;
-                delete this.currentGame.remainingTime;
-                this.currentGame.catapultes = 0;
-                this.currentGame.tickets = 0;
-                this.currentGame.discovery = ['start-1'];
-                this.currentGame.deads = 0;
-                this.currentGame.deads2 = 0;
-                this.currentGame.hasBag = false;
+                this.resetGame();
             }
 
             if (clickZone.manageCatapultes && typeof clickZone.manageCatapultes == 'function') {

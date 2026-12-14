@@ -218,7 +218,7 @@ MarlenBrando.GamePaths.marlene2 = [
             'type': 'square',
             'spriteId': 'bag'
         }, {
-            'toStep': "m2-32",
+            'toStepCondition': (currentGame) => currentGame.electricianUnlocked ? "m2-32.2" : "m2-32",
             'type': 'square',
             'pos': {
                 'left': 69,
@@ -248,6 +248,20 @@ MarlenBrando.GamePaths.marlene2 = [
                 'top': 84,
                 'width': 20,
                 'height': 9,
+            }
+        }]
+    }, {
+        id: "m2-32.2",
+        img: "histoire2/32.2.png",
+        clickZones: [{
+            'toStep': "m2-30",
+            'type': 'arrow',
+            'pos': {
+                'left': 2.5,
+                'top': 89,
+                'width': 18,
+                'height': 6,
+                'rotate': 90
             }
         }]
     }, {
@@ -2162,7 +2176,7 @@ MarlenBrando.GamePaths.marlene2 = [
         id: "m2-195",
         img: "histoire2/195.png",
         clickZones: [{
-            'toStep': "m2-196",
+            'toStep': "m2-197",
             'type': 'oval',
             'pos': {
                 'left': 24.5,
@@ -2171,7 +2185,7 @@ MarlenBrando.GamePaths.marlene2 = [
                 'height': 17
             }
         }, {
-            'toStep': "m2-197",
+            'toStep': "m2-196",
             'type': 'oval',
             'pos': {
                 'left': 64.5,
