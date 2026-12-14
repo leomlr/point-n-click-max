@@ -250,7 +250,8 @@ MarlenBrando.GamePaths.zblugzor2 = [
         coverage: {
             target: 'zblugzor',
             objects: ['menthe', 'erable'],
-            threshold: 20,
+            threshold: 60,
+            thresholdAdmin: 20,
             scale: 0.5,
             toStep: "zz2-108"
         },
@@ -371,7 +372,8 @@ MarlenBrando.GamePaths.zblugzor2 = [
         coverage: {
             target: 'zblugzor',
             objects: ['menthe', 'erable'],
-            threshold: 20,
+            threshold: 60,
+            thresholdAdmin: 20,
             scale: 0.5,
             toStep: 'zz2-112'
         },
@@ -616,6 +618,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
             target: 'zblugzor',
             objects: ['menthe', 'erable'],
             threshold: 60,
+            thresholdAdmin: 20,
             scale: 0.5,
             timeLimit: 5,
             toStep: 'zz2-123',
@@ -928,12 +931,25 @@ MarlenBrando.GamePaths.zblugzor2 = [
         id: "zz2-144",
         img: "histoire2/144.png",
         clickZones: [{
-            'toStep': 'zz2-146',
+            'toStep': 'zz2-145',
             'type': 'arrow',
             'pos': {
                 'left': 73,
                 'top': 89,
                 'width': 23,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "zz2-145",
+        img: "histoire2/145.png",
+        clickZones: [{
+            'toStep': 'zz2-146',
+            'type': 'arrow',
+            'pos': {
+                'left': 69,
+                'top': 3.5,
+                'width': 24,
                 'height': 9
             }
         }]

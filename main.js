@@ -232,7 +232,28 @@ const MarlenBrando = {
         });
     },
     addClickableZone: function (clickZone, followingSteps = null) {
+
+        // Réserver certaines zones au mode admin
+        if (clickZone.adminOnly && !this.adminMode) {
+            return;
+        }
+
         const zone = this.createZone(clickZone.toStep, clickZone);
+
+        // Afficher une image dans la zone cliquable
+        if (clickZone.img) {
+            const src = `media/objets/${ObjectMedias[clickZone.img] ?? clickZone.img + ".png"}`;
+            Object.assign(zone.style, {
+                backgroundImage: this.adminMode
+                    ? `linear-gradient(rgba(0, 100, 255, 0.25), rgba(0, 100, 255, 0.25)), url("${src}")`
+                    : `url("${src}")`,
+                backgroundSize: "contain",
+                backgroundRepeat: "no-repeat",
+                backgroundPosition: "center",
+                backgroundColor: "transparent"
+            });
+        }
+
         this.gameContainer.appendChild(zone);
 
         // Zone de déplacement par clics
@@ -661,8 +682,19 @@ const MarlenBrando = {
             document.getElementById("stats-BG").innerHTML = stats;
             this.currentGame.playerWin = true;
         }
-        if (step.sprite && step.sprite.id) {
-            await this.Objects.showSprite(step.sprite.id, step.sprite.left, step.sprite.top, step.sprite.width);
+        if (
+            step.sprite?.id &&
+            (
+                !step.sprite.condition ||
+                step.sprite.condition(this.currentGame)
+            )
+        ) {
+            await this.Objects.showSprite(
+                step.sprite.id,
+                step.sprite.left,
+                step.sprite.top,
+                step.sprite.width
+            );
         }
         if (this.currentGame.path == 'SLPPE') {
             if (step.id == "statistiques") {

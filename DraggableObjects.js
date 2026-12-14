@@ -2134,6 +2134,8 @@ const ObjectMedias = {
     'millenium-gauche': 'faucon millénium gauche.png',
     'essuie-glace': 'essuie-glace.png',
     'farine': 'Farine.png',
+    'beurre': 'beurre1.png',
+    'bouton-elec-admin': 'bouton_rouge-admin-elec.png',
 
     'sudoku': 'sudoku.png',
     'pressoir': 'pressoir.png',
