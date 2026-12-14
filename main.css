@@ -179,6 +179,15 @@ body {
     aspect-ratio: 2 / 1;
 }
 
+.clickable-trapeze {
+    clip-path: polygon(
+        25% 0%,
+        75% 0%,
+        100% 100%,
+        0% 100%
+    );
+}
+
 .clickable-catatract:hover,
 .clickable-door:hover,
 .clickable-square:hover,
@@ -531,6 +540,35 @@ canvas {
     color: white;
     font-family: monospace;
     font-weight: bold;
+}
+
+.receptacle-zone {
+    position: absolute;
+    box-sizing: border-box;
+    border: 3px dashed #7fff00;
+    background-color: rgba(127, 255, 0, 0.2);
+    border-radius: 10px;
+    pointer-events: none;
+    visibility: hidden;
+    z-index: 15;
+}
+
+.receptacle-zone.is-over {
+    visibility: visible;
+}
+
+.receptacle-zone.admin-visible {
+    visibility: visible;
+    border: 2px dashed #ff9800;
+    background-color: rgba(255, 152, 0, 0.15);
+    pointer-events: auto;
+    cursor: crosshair;
+}
+
+.receptacle-zone.is-over {
+    visibility: visible;
+    border: 3px dashed #7fff00;
+    background-color: rgba(127, 255, 0, 0.2);
 }
 
 /* Coverage step */
