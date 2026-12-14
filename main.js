@@ -63,13 +63,34 @@ const MarlenBrando = {
 
         const path = this.currentGame.path;
 
-        const resumeCurrentStep =
-            path === "SLPPE" ||
-            path === "HEPETT" ||
+        const isInAdventure2 =
+            this.ADVENTURE_PATHS[2].includes(path) ||
             (
                 path === "game-over" &&
-                this.currentGame.level?.stepId &&
-                this.currentGame.level?.path
+                this.currentGame.level?.stepId === "village-1"
+            );
+
+        // Supprimer l'exception si l'histoire 2
+        // est ouverte directement depuis son URL
+        if (adventure == "2" || !isInAdventure2) {
+            delete this.currentGame.fromSLPPEMirror;
+        }
+
+        // Autoriser la reprise après un passage par le miroir
+        const resumeFromMirror =
+            adventure == "1" &&
+            this.currentGame.fromSLPPEMirror === true &&
+            isInAdventure2;
+
+        const resumeCurrentStep =
+            resumeFromMirror ||
+            (adventure == "1" && path === "SLPPE") ||
+            (adventure == "2" && path === "HEPETT") ||
+            (
+                path === "game-over" && (
+                    (adventure == "1" && this.currentGame.level?.stepId === "start-1") ||
+                    (adventure == "2" && this.currentGame.level?.stepId === "village-1")
+                )
             );
 
         if (resumeCurrentStep && this.currentGame.stepId) {
@@ -212,7 +233,28 @@ const MarlenBrando = {
         });
     },
     addClickableZone: function (clickZone, followingSteps = null) {
+
+        // Réserver certaines zones au mode admin
+        if (clickZone.adminOnly && !this.adminMode) {
+            return;
+        }
+
         const zone = this.createZone(clickZone.toStep, clickZone);
+
+        // Afficher une image dans la zone cliquable
+        if (clickZone.img) {
+            const src = `media/objets/${ObjectMedias[clickZone.img] ?? clickZone.img + ".png"}`;
+            Object.assign(zone.style, {
+                backgroundImage: this.adminMode
+                    ? `linear-gradient(rgba(0, 100, 255, 0.25), rgba(0, 100, 255, 0.25)), url("${src}")`
+                    : `url("${src}")`,
+                backgroundSize: "contain",
+                backgroundRepeat: "no-repeat",
+                backgroundPosition: "center",
+                backgroundColor: "transparent"
+            });
+        }
+
         this.gameContainer.appendChild(zone);
 
         // Zone de déplacement par clics
@@ -312,8 +354,10 @@ const MarlenBrando = {
 
             if (clickZone.toStepCondition) {
                 clickZone.toStep = clickZone.toStepCondition(this.currentGame);
+                if (clickZone.blockIfNull && clickZone.toStep === null) {
+                    return;
+                }
             }
-
             let toStepId = clickZone.toStep;
 
             if (toStepId == "demolir-machine") {
@@ -422,6 +466,18 @@ const MarlenBrando = {
                     followingSteps.length > 0
                 ) {
                     toStepId = followingSteps.shift();
+                }
+            }
+
+            // Mémoriser le changement d'histoire via le miroir
+            if (clickZone.spriteId === 'miroir') {
+
+                if (this.currentGame.path === 'SLPPE' && clickZone.path === 'HEPETT') {
+                    this.currentGame.fromSLPPEMirror = true;
+                }
+
+                if (this.currentGame.path === 'HEPETT' && clickZone.path === 'SLPPE') {
+                    delete this.currentGame.fromSLPPEMirror;
                 }
             }
 
@@ -559,7 +615,11 @@ const MarlenBrando = {
         if (step.isSaveStep) {
             this.currentGame.saveStepId = id;
         }
-        this.Objects.prepareStepObjects(step);
+        if (!this.Objects.manageAdminRiverHistory(step, isBack, this.isArrivingToGame)) {
+            this.Objects.prepareStepObjects(step);
+        }
+
+        this.currentGame.stepId = step.id;
         this.currentGame.stepId = step.id;
         if (this.isArrivingToGame && step.video && step.atEndStep) {
             this.isArrivingToGame = false;
@@ -651,8 +711,19 @@ const MarlenBrando = {
             document.getElementById("stats-BG").innerHTML = stats;
             this.currentGame.playerWin = true;
         }
-        if (step.sprite && step.sprite.id) {
-            await this.Objects.showSprite(step.sprite.id, step.sprite.left, step.sprite.top, step.sprite.width);
+        if (
+            step.sprite?.id &&
+            (
+                !step.sprite.condition ||
+                step.sprite.condition(this.currentGame)
+            )
+        ) {
+            await this.Objects.showSprite(
+                step.sprite.id,
+                step.sprite.left,
+                step.sprite.top,
+                step.sprite.width
+            );
         }
         if (this.currentGame.path == 'SLPPE') {
             if (step.id == "statistiques") {
@@ -707,6 +778,9 @@ const MarlenBrando = {
         }
 
         await this.Objects.showDraggableObjects();
+        if (step.showPirogue) {
+            await this.Objects.showPirogue();
+        }
 
         if (step.clickMove) {
             await this.initClickMove(step.clickMove);
@@ -1055,9 +1129,24 @@ const MarlenBrando = {
         };
     },
     saveGameInLS: function () {
-        if (typeof localStorage !== 'undefined') {
-            localStorage.currentGame = JSON.stringify(this.currentGame);
-        }
+
+        if (typeof localStorage === 'undefined') return;
+
+        const savedGame = {
+            ...this.currentGame,
+
+            draggableObjects: Object.fromEntries(
+                Object.entries(
+                    this.currentGame.draggableObjects ?? {}
+                ).filter(([id, data]) =>
+                    !data.piroguePassenger ||
+                    data.inBag ||
+                    this.currentGame.bagContent?.id === id
+                )
+            )
+        };
+
+        localStorage.currentGame = JSON.stringify(savedGame);
     },
     getGameFromLS: function () {
         this.currentGame = {};
@@ -1930,8 +2019,6 @@ const MarlenBrando = {
         ],
         brandon: BRANDON_STEPS,
         marlene: MARLENE_STEPS,
-        zblugzor2: ZBLUGZOR_2_STEPS,
-        marlene2: MARLENE_2_STEPS,
         village: [{
             id: "village-1",
             level: 2,

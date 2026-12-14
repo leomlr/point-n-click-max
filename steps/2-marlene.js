@@ -18,7 +18,7 @@ const STAIRS_DOOR = {
     'width': 18,
     'height': 20
 };
-const MARLENE_2_STEPS = [
+MarlenBrando.GamePaths.marlene2 = [
     {
         id: "m2-20",
         img: "histoire2/20.png",
@@ -140,6 +140,14 @@ const MARLENE_2_STEPS = [
     }, {
         id: "m2-28",
         img: "histoire2/28.png",
+        sprite: {
+            id: 'electricien',
+            left: 62,
+            top: 44,
+            width: 33,
+            condition: (currentGame) =>
+                currentGame.electricianUnlocked === true
+        },
         clickZones: [{
             'toStep': "m2-35",
             'type': 'square',
@@ -159,7 +167,7 @@ const MARLENE_2_STEPS = [
                 'height': 24
             }
         }, {
-            'toStep': "m2-33",
+            'toStepCondition': (currentGame) => currentGame.electricianUnlocked ? 'm2-167' : 'm2-33',
             'type': 'square',
             'pos': {
                 'left': 71,
@@ -272,7 +280,8 @@ const MARLENE_2_STEPS = [
         receptacles: [{
             request: "beerBottle",
             exchange: null,
-            toStep: "m2-99"
+            toStep: "m2-99",
+            setFlag: "electricianUnlocked"
         }]
     }, {
         id: "m2-99",
@@ -329,6 +338,13 @@ const MARLENE_2_STEPS = [
     }, {
         id: "m2-34",
         img: "histoire2/34.png",
+        sprite: {
+            id: 'bouton-elec-admin',
+            'left': 48,
+            'top': 76,
+            'width': 42,
+            condition: () => MarlenBrando.adminMode
+        },
         clickZones: [{
             'toStep': "m2-28",
             'type': 'arrow',
@@ -338,6 +354,16 @@ const MARLENE_2_STEPS = [
                 'width': 18,
                 'height': 8,
                 'rotate': 90
+            }
+        }, {
+            'toStep': 'm2-167',
+            'type': 'oval',
+            'adminOnly': true,
+            'pos': {
+                'left': 54,
+                'top': 79,
+                'width': 31,
+                'height': 11
             }
         }]
     },
@@ -1520,5 +1546,665 @@ const MARLENE_2_STEPS = [
             decayDelay: 150,
             toStep: "caisse-deplacee"
         }
-    },
+    }, {
+        id: "m2-167",
+        img: "histoire2/167.png",
+        clickZones: [{
+            'toStep': "m2-168",
+            'type': 'oval',
+            'pos': {
+                'left': 76.5,
+                'top': 46,
+                'width': 13,
+                'height': 6
+            }
+        }, {
+            'toStep': "m2-28",
+            'type': 'arrow',
+            'pos': {
+                'left': 76.5,
+                'top': 89,
+                'width': 18.5,
+                'height': 7.5,
+                'rotate': 90
+            }
+        }]
+    }, {
+        id: "m2-168",
+        img: "histoire2/168.png",
+        clickZones: [{
+            'toStep': "m2-169",
+            'type': 'door',
+            'pos': {
+                'left': 79,
+                'top': 25,
+                'width': 10,
+                'height': 34,
+                'rotate': 180
+            }
+        }]
+    }, {
+        id: "m2-169",
+        img: "histoire2/169.png",
+        clickZones: [{
+            'toStep': "m2-174",
+            'type': 'oval',
+            'pos': {
+                'left': 54,
+                'top': 25.5,
+                'width': 11,
+                'height': 6.5
+            }
+        }, {
+            'toStep': "m2-173",
+            'type': 'oval',
+            'pos': {
+                'left': 54,
+                'top': 35,
+                'width': 11,
+                'height': 6.5
+            }
+        }, {
+            'toStep': "m2-172",
+            'type': 'oval',
+            'pos': {
+                'left': 54,
+                'top': 44.5,
+                'width': 11,
+                'height': 6.5
+            }
+        }, {
+            'toStep': "m2-171",
+            'type': 'oval',
+            'pos': {
+                'left': 54,
+                'top': 54.5,
+                'width': 11,
+                'height': 6.5
+            }
+        }, {
+            'toStep': "m2-170",
+            'type': 'oval',
+            'pos': {
+                'left': 54,
+                'top': 64.5,
+                'width': 11,
+                'height': 6.5
+            }
+        }, {
+            'toStep': "m2-28",
+            'type': 'oval',
+            'pos': {
+                'left': 54,
+                'top': 74.5,
+                'width': 11,
+                'height': 6.5
+            }
+        }]
+    }, {
+        id: "m2-174",
+        img: "histoire2/174.png",
+        clickZones: [{
+            'toStep': "m2-168",
+            'type': 'arrow',
+            'pos': {
+                'left': 36.5,
+                'top': 87,
+                'width': 22.5,
+                'height': 8.5,
+                'rotate': 96
+            }
+        }, {
+            'toStep': null,
+            'type': 'square',
+            'pos': {
+                'left': 32,
+                'top': 31,
+                'width': 38,
+                'height': 34
+            }
+        }]
+    }, {
+        id: "m2-173",
+        img: "histoire2/173.png",
+        clickZones: [{
+            'toStep': "m2-168",
+            'type': 'arrow',
+            'pos': {
+                'left': 28.5,
+                'top': 86,
+                'width': 22.5,
+                'height': 15.5,
+                'rotate': 117
+            }
+        }]
+    }, {
+        id: "m2-172",
+        img: "histoire2/172.png",
+        clickZones: [{
+            'toStep': "m2-168",
+            'type': 'arrow',
+            'pos': {
+                'left': 36.5,
+                'top': 88,
+                'width': 22.5,
+                'height': 8,
+                'rotate': 96
+            }
+        }, {
+            'toStep': null,
+            'type': 'square',
+            'pos': {
+                'left': 52,
+                'top': 55,
+                'width': 7,
+                'height': 7
+            }
+        }]
+    }, {
+        id: "m2-171",
+        img: "histoire2/171.png",
+        clickZones: [{
+            'toStep': "m2-168",
+            'type': 'arrow',
+            'pos': {
+                'left': 26.5,
+                'top': 87.5,
+                'width': 25.5,
+                'height': 9.5,
+                'rotate': 114
+            }
+        }, {
+            'toStep': "m2-189",
+            'type': 'square',
+            'pos': {
+                'left': 65,
+                'top': 30,
+                'width': 23,
+                'height': 28
+            }
+        }]
+    }, {
+        id: "m2-170",
+        img: "histoire2/170.png",
+        draggableObjects: {
+            resetOnEnter: false,
+            clearOnExit: false,
+            groups: [{
+                type: "essuie-glace",
+                count: 3,
+                left: [45, 75],
+                top: [65, 70],
+                width: 35
+            }]
+        },
+        clickZones: [{
+            'toStep': "m2-168",
+            'type': 'arrow',
+            'pos': {
+                'left': 28,
+                'top': 86.5,
+                'width': 19.5,
+                'height': 15.5,
+                'rotate': 117
+            }
+        }, {
+            'toStep': "m2-175",
+            'type': 'arrow',
+            'pos': {
+                'left': 21.5,
+                'top': 66.5,
+                'width': 10,
+                'height': 3.5,
+                'rotate': 180
+            }
+        }]
+    }, {
+        id: "m2-175",
+        img: "histoire2/175.png",
+        clickZones: [{
+            'toStep': "m2-170",
+            'type': 'arrow',
+            'pos': {
+                'left': 45,
+                'top': 87.5,
+                'width': 26.5,
+                'height': 8.5,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-176",
+            'type': 'door',
+            'pos': {
+                'left': 8.5,
+                'top': 34.5,
+                'width': 13,
+                'height': 57.5
+            }
+        }, {
+            'toStep': "m2-187",
+            'type': 'door',
+            'pos': {
+                'left': 34.5,
+                'top': 47.5,
+                'width': 62,
+                'height': 21.5,
+                'rotate': -90
+            }
+        }]
+    }, {
+        id: "m2-187",
+        img: "histoire2/187.png",
+        clickZones: [{
+            'toStep': "m2-175",
+            'type': 'arrow',
+            'pos': {
+                'left': 58,
+                'top': 85.5,
+                'width': 26,
+                'height': 9.5,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-188",
+            'type': 'oval',
+            'pos': {
+                'left': 76,
+                'top': 56.5,
+                'width': 21,
+                'height': 11.5
+            }
+        }]
+    }, {
+        id: "m2-188",
+        img: "histoire2/188.png",
+        sound: "epiphanie.mp3",
+        hideBag: true,
+        clickZones: [{
+            'toStep': "m2-187",
+            'type': 'arrow',
+            'pos': {
+                'left': 71,
+                'top': 88.5,
+                'width': 24,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "m2-176",
+        img: "histoire2/176.png",
+        clickZones: [{
+            'toStep': "m2-177",
+            'type': 'oval',
+            'pos': {
+                'left': 26,
+                'top': 82.5,
+                'width': 33,
+                'height': 13.5
+            }
+        }, {
+            'toStep': "m2-182",
+            'type': 'oval',
+            'pos': {
+                'left': 68.5,
+                'top': 83,
+                'width': 28,
+                'height': 11.5
+            }
+        }]
+    }, {
+        id: "m2-177",
+        img: "histoire2/177.png",
+        clickZones: [{
+            'toStep': "m2-178",
+            'type': 'oval',
+            'pos': {
+                'left': 26,
+                'top': 82.5,
+                'width': 33,
+                'height': 13.5
+            }
+        }, {
+            'toStep': "m2-182",
+            'type': 'oval',
+            'pos': {
+                'left': 67,
+                'top': 83,
+                'width': 30,
+                'height': 14.5
+            }
+        }]
+    }, {
+        id: "m2-182",
+        img: "histoire2/182.png",
+        clickZones: [{
+            'toStep': "m2-183",
+            'type': 'arrow',
+            'pos': {
+                'left': 71,
+                'top': 87.5,
+                'width': 23,
+                'height': 9.5
+            }
+        }]
+    }, {
+        id: "m2-183",
+        img: "histoire2/183.png",
+        clickZones: [{
+            'toStep': "game-over",
+            'path': 'game-over',
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 88.5,
+                'width': 23.5,
+                'height': 10
+            }
+        }]
+    }, {
+        id: "m2-178",
+        img: "histoire2/178.png",
+        clickZones: [{
+            'toStep': "m2-184",
+            'type': 'oval',
+            'pos': {
+                'left': 26,
+                'top': 82.5,
+                'width': 33,
+                'height': 13.5
+            }
+        }, {
+            'toStep': "m2-179",
+            'type': 'oval',
+            'pos': {
+                'left': 67,
+                'top': 83,
+                'width': 32,
+                'height': 12.5
+            }
+        }]
+    }, {
+        id: "m2-179",
+        img: "histoire2/179.png",
+        draggableObjects: {
+            spawnOnEnter: {
+                type: 'farine',
+                left: 45,
+                top: 60,
+                width: 32,
+                rotation: 0
+            }
+        },
+        clickZones: [{
+            'toStep': "m2-180",
+            'type': 'oval',
+            'pos': {
+                'left': 32,
+                'top': 82.5,
+                'width': 33,
+                'height': 11.5
+            }
+        }]
+    }, {
+        id: "m2-180",
+        img: "histoire2/180.png",
+        clickZones: [{
+            'toStep': "m2-181",
+            'type': 'oval',
+            'pos': {
+                'left': 32,
+                'top': 82.5,
+                'width': 33,
+                'height': 11.5
+            }
+        }]
+    }, {
+        id: "m2-181",
+        img: "histoire2/181.png",
+        clickZones: [{
+            'toStep': "m2-175",
+            'type': 'arrow',
+            'pos': {
+                'left': 30,
+                'top': 87.5,
+                'width': 25,
+                'height': 8.5,
+                'rotate': 90
+            }
+        }]
+    }, {
+        id: "m2-184",
+        img: "histoire2/184.png",
+        clickZones: [{
+            'toStep': "m2-185",
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 88.5,
+                'width': 23.5,
+                'height': 9.5
+            }
+        }]
+    }, {
+        id: "m2-185",
+        img: "histoire2/185.png",
+        clickZones: [{
+            'toStep': "m2-186",
+            'type': 'oval',
+            'pos': {
+                'left': 32,
+                'top': 82.5,
+                'width': 33,
+                'height': 11.5
+            }
+        }]
+    }, {
+        id: "m2-186",
+        img: "histoire2/186.png",
+        clickZones: [{
+            'toStep': "m2-175",
+            'type': 'arrow',
+            'pos': {
+                'left': 30,
+                'top': 87.5,
+                'width': 25,
+                'height': 8.5,
+                'rotate': 90
+            }
+        }]
+    }, {
+        id: "m2-189",
+        img: "histoire2/189.png",
+        clickZones: [{
+            'toStep': "m2-171",
+            'type': 'arrow',
+            'pos': {
+                'left': 30,
+                'top': 87,
+                'width': 25,
+                'height': 8.5,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-190",
+            'type': 'square',
+            'pos': {
+                'left': 75.5,
+                'top': 42,
+                'width': 14,
+                'height': 16
+            }
+        }]
+    }, {
+        id: "m2-190",
+        img: "histoire2/190.png",
+        clickZones: [{
+            'toStep': "m2-189",
+            'type': 'arrow',
+            'pos': {
+                'left': 40,
+                'top': 86.5,
+                'width': 25,
+                'height': 8.5,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-191",
+            'type': 'square',
+            'pos': {
+                'left': 6,
+                'top': 53.5,
+                'width': 29,
+                'height': 28
+            }
+        }, {
+            'toStep': "m2-192",
+            'type': 'square',
+            'pos': {
+                'left': 59,
+                'top': 45,
+                'width': 17,
+                'height': 21
+            }
+        }]
+    }, {
+        id: "m2-191",
+        img: "histoire2/191.png",
+        clickZones: [{
+            'toStep': "game-over",
+            'path': 'game-over',
+            'type': 'oval',
+            'pos': {
+                'left': 39.5,
+                'top': 83,
+                'width': 23,
+                'height': 8
+            }
+        }, {
+            'toStep': "m2-190",
+            'type': 'oval',
+            'pos': {
+                'left': 73.5,
+                'top': 82,
+                'width': 20,
+                'height': 10
+            }
+        }]
+    }, {
+        id: "m2-192",
+        img: "histoire2/192.png",
+        clickZones: [{
+            'toStep': "m2-195",
+            'type': 'arrow',
+            'pos': {
+                'left': 40,
+                'top': 86.5,
+                'width': 25,
+                'height': 8.5,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-194",
+            'type': 'square',
+            'pos': {
+                'left': 6,
+                'top': 53.5,
+                'width': 29,
+                'height': 28
+            }
+        }, {
+            'toStep': "m2-193",
+            'type': 'square',
+            'pos': {
+                'left': 59,
+                'top': 45,
+                'width': 17,
+                'height': 21
+            }
+        }]
+    }, {
+        id: "m2-193",
+        img: "histoire2/193.png",
+        clickZones: [{
+            'toStep': "m2-192",
+            'type': 'square',
+            'pos': {
+                'left': 0,
+                'top': 60,
+                'width': 100,
+                'height': 40
+            }
+        }]
+    }, {
+        id: "m2-194",
+        img: "histoire2/194.png",
+        draggableObjects: {
+            spawnOnEnter: {
+                type: 'beurre',
+                left: 30,
+                top: 28,
+                width: 40,
+                rotation: 0
+            }
+        },
+        clickZones: [{
+            'toStep': "m2-192",
+            'type': 'arrow',
+            'pos': {
+                'left': 31.5,
+                'top': 82.5,
+                'width': 32,
+                'height': 12,
+                'rotate': 90
+            }
+        }]
+    }, {
+        id: "m2-195",
+        img: "histoire2/195.png",
+        clickZones: [{
+            'toStep': "m2-196",
+            'type': 'oval',
+            'pos': {
+                'left': 24.5,
+                'top': 80.5,
+                'width': 35,
+                'height': 17
+            }
+        }, {
+            'toStep': "m2-197",
+            'type': 'oval',
+            'pos': {
+                'left': 64.5,
+                'top': 81,
+                'width': 31,
+                'height': 15
+            }
+        }]
+    }, {
+        id: "m2-196",
+        img: "histoire2/196.png",
+        clickZones: [{
+            'toStep': "m2-171",
+            'type': 'arrow',
+            'pos': {
+                'left': 71,
+                'top': 88.5,
+                'width': 23.5,
+                'height': 9.5
+            }
+        }]
+    }, {
+        id: "m2-197",
+        img: "histoire2/197.png",
+        clickZones: [{
+            'toStep': "m2-198",
+            'type': 'arrow',
+            'pos': {
+                'left': 71,
+                'top': 88.5,
+                'width': 23.5,
+                'height': 9.5
+            }
+        }]
+    }
 ]

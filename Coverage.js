@@ -24,9 +24,10 @@ MarlenBrando.Coverage = {
         if (!config) return;
 
         this.config = {
-            threshold: this.DEFAULT_THRESHOLD,
-            objects: [],
-            ...config
+            ...config,
+            threshold: MarlenBrando.adminMode
+                ? (config.thresholdAdmin ?? config.threshold)
+                : config.threshold
         };
 
         if (this.config.timeLimit) {
@@ -474,7 +475,7 @@ MarlenBrando.Coverage = {
         const chrono = document.querySelector(".chrono-wrapper");
         const countdown = document.getElementById("countdown");
 
-        chrono?.classList.add("visible");
+        document.querySelector('.chrono-wrapper').classList.toggle('visible', MarlenBrando.adminMode);
 
         const updateTimer = () => {
 
