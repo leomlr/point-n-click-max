@@ -957,6 +957,10 @@ MarlenBrando.GamePaths.marlene2 = [
         receptacles: [{
             request: "gwindules",
             exchange: "poesie",
+            exchangeWidth: 70,
+            exchangeLeft: 17.5,
+            exchangeTop: 40,
+            exchangeRotation: 0,
             toStep: "m2-90"
         }]
     }, {

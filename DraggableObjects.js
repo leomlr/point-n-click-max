@@ -837,7 +837,11 @@ MarlenBrando.Objects = {
 
                     this.createDraggableObject(
                         receptacle.exchange,
-                        receptacle.toStep
+                        receptacle.toStep,
+                        receptacle.exchangeTop ?? 60,
+                        receptacle.exchangeLeft ?? 40,
+                        receptacle.exchangeWidth ?? this.DEFAULT_OBJ_SIZE,
+                        receptacle.exchangeRotation ?? 0
                     );
                 }
 
