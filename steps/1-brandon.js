@@ -758,7 +758,19 @@ const BRANDON_STEPS = [
         id: "b-56",
         img: "histoire1/56.png",
         ambiance: "Hopital.mp3",
-        onInput: true,
+        onInput: {
+            placeholder: "Écris le mot magique ici ...",
+            fontSize: 22,
+            color: "#000000",
+            backgroundColor: "#FFFFFF",
+            textAlign: "center",
+            pos: {
+                left: 22,
+                top: 73,
+                width: 50,
+                height: 4
+            }
+        },
         clickZones: [{
             'toStep': "aucune-idee",
             'type': 'oval',
@@ -789,7 +801,19 @@ const BRANDON_STEPS = [
         id: "b-57",
         img: "histoire1/57.png",
         ambiance: "Hopital.mp3",
-        onInput: true,
+        onInput: {
+            placeholder: "Écris le mot magique ici ...",
+            fontSize: 22,
+            color: "#000000",
+            backgroundColor: "#FFFFFF",
+            textAlign: "center",
+            pos: {
+                left: 22,
+                top: 73,
+                width: 50,
+                height: 4
+            }
+        },
         clickZones: [{
             'toStep': "aucune-idee",
             'type': 'oval',

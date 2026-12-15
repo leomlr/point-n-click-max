@@ -112,7 +112,7 @@ MarlenBrando.GamePaths.marlene2 = [
                 'height': 37
             }
         }, {
-            'toStep': 'tyrolienne',
+            'toStep': null,
             'type': 'oval',
             'pos': {
                 'left': 56,
@@ -1537,30 +1537,6 @@ MarlenBrando.GamePaths.marlene2 = [
             }
         }]
     }, {
-        id: "tyrolienne",
-        img: "histoire2/tyrolienne.png",
-        clickZones: [{
-            'toStep': null,
-            'clickMove': true,
-            'type': 'oval',
-            'pos': {
-                'left': 66,
-                'top': 78,
-                'width': 23,
-                'height': 10
-            }
-        }],
-        clickMove: {
-            id: "zblugzor",
-            width: 50,
-            from: [15, 70],
-            to: [80, 35],
-            clicks: 100,
-            decaySpeed: 8,
-            decayDelay: 150,
-            toStep: "caisse-deplacee"
-        }
-    }, {
         id: "m2-167",
         img: "histoire2/167.png",
         clickZones: [{
@@ -1595,6 +1571,23 @@ MarlenBrando.GamePaths.marlene2 = [
                 'width': 10,
                 'height': 34,
                 'rotate': 180
+            }
+        }, {
+            'toStep': null,
+            'type': 'triangle',
+            'adminOnly': true,
+            'addObject': {
+                id: 'gwindules',
+                unique: true,
+                top: 37,
+                left: 31,
+                width: 40
+            },
+            'pos': {
+                'left': 15,
+                'top': 67,
+                'width': 29,
+                'height': 22
             }
         }]
     }, {
@@ -1656,43 +1649,6 @@ MarlenBrando.GamePaths.marlene2 = [
             }
         }]
     }, {
-        id: "m2-174",
-        img: "histoire2/174.png",
-        clickZones: [{
-            'toStep': "m2-168",
-            'type': 'arrow',
-            'pos': {
-                'left': 36.5,
-                'top': 87,
-                'width': 22.5,
-                'height': 8.5,
-                'rotate': 96
-            }
-        }, {
-            'toStep': null,
-            'type': 'square',
-            'pos': {
-                'left': 32,
-                'top': 31,
-                'width': 38,
-                'height': 34
-            }
-        }]
-    }, {
-        id: "m2-173",
-        img: "histoire2/173.png",
-        clickZones: [{
-            'toStep': "m2-168",
-            'type': 'arrow',
-            'pos': {
-                'left': 28.5,
-                'top': 86,
-                'width': 22.5,
-                'height': 15.5,
-                'rotate': 117
-            }
-        }]
-    }, {
         id: "m2-172",
         img: "histoire2/172.png",
         clickZones: [{
@@ -1706,7 +1662,7 @@ MarlenBrando.GamePaths.marlene2 = [
                 'rotate': 96
             }
         }, {
-            'toStep': null,
+            'toStep': "m2-202",
             'type': 'square',
             'pos': {
                 'left': 52,
@@ -2072,13 +2028,26 @@ MarlenBrando.GamePaths.marlene2 = [
                 'height': 28
             }
         }, {
-            'toStep': "m2-192",
+            'toStep': "m2-190.2",
             'type': 'square',
             'pos': {
                 'left': 59,
                 'top': 45,
                 'width': 17,
                 'height': 21
+            }
+        }]
+    }, {
+        id: "m2-190.2",
+        img: "histoire2/190.2.png",
+        clickZones: [{
+            'toStep': "m2-192",
+            'type': 'square',
+            'pos': {
+                'left': 0,
+                'top': 60,
+                'width': 100,
+                'height': 40
             }
         }]
     }, {
@@ -2157,7 +2126,7 @@ MarlenBrando.GamePaths.marlene2 = [
                 type: 'beurre',
                 left: 30,
                 top: 28,
-                width: 40,
+                width: 32,
                 rotation: 0
             }
         },
@@ -2210,14 +2179,807 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-197",
         img: "histoire2/197.png",
+        hideBag: true,
+        onInput: {
+            placeholder: "",
+            fontSize: 55,
+            fontFamily: "Digicode, monospace",
+            fontWeight: "bold",
+            color: "#000000",
+            backgroundColor: "transparent",
+            textAlign: "center",
+            readOnly: true,
+            maxLength: 4,
+            pos: {
+                left: 30,
+                top: 38,
+                width: 39,
+                height: 8
+            }
+        },
         clickZones: [{
-            'toStep': "m2-198",
+            key: '1',
+            toStep: null,
+            type: 'square',
+            pos: { left: 24.5, top: 55.5, width: 13, height: 6 }
+        }, {
+            key: '2',
+            toStep: null,
+            type: 'square',
+            pos: { left: 43.5, top: 55.5, width: 13, height: 6 }
+        }, {
+            key: '3',
+            toStep: null,
+            type: 'square',
+            pos: { left: 62.5, top: 55.5, width: 13, height: 6 }
+        }, {
+            key: '4',
+            toStep: null,
+            type: 'square',
+            pos: { left: 24.5, top: 65.5, width: 13, height: 6 }
+        }, {
+            key: '5',
+            toStep: null,
+            type: 'square',
+            pos: { left: 43.5, top: 65.5, width: 13, height: 6 }
+        }, {
+            key: '6',
+            toStep: null,
+            type: 'square',
+            pos: { left: 62.5, top: 65.5, width: 13, height: 6 }
+        }, {
+            key: '7',
+            toStep: null,
+            type: 'square',
+            pos: { left: 24.5, top: 75.5, width: 13, height: 6 }
+        }, {
+            key: '8',
+            toStep: null,
+            type: 'square',
+            pos: { left: 43.5, top: 75.5, width: 13, height: 6 }
+        }, {
+            key: '9',
+            toStep: null,
+            type: 'square',
+            pos: { left: 62.5, top: 75.5, width: 13, height: 6 }
+        }, {
+            key: '*',
+            toStep: null,
+            type: 'square',
+            pos: { left: 24.5, top: 85.5, width: 13, height: 6 }
+        }, {
+            key: '0',
+            toStep: null,
+            type: 'square',
+            pos: { left: 43.5, top: 85.5, width: 13, height: 6 }
+        }, {
+            key: '#',
+            toStep: null,
+            type: 'square',
+            pos: { left: 62.5, top: 85.5, width: 13, height: 6 }
+        }, {
+            'toStep': "m2-chargement",
             'type': 'arrow',
             'pos': {
                 'left': 71,
                 'top': 88.5,
                 'width': 23.5,
                 'height': 9.5
+            }
+        }]
+    }, {
+        id: "m2-chargement",
+        img: "common/chargement.png",
+        ambiance: "Attente.mp3",
+        video: "chargement.mp4",
+        playbackRate: 0.3,
+        atEndStep: "m2-199",
+        hideBag: true,
+        clickZones: []
+    }, {
+        id: "m2-199",
+        img: "histoire2/199.png",
+        hideBag: true,
+        clickZones: [{
+            'toStep': "game-over",
+            'path': 'game-over',
+            'type': 'arrow',
+            'pos': {
+                'left': 71.5,
+                'top': 88,
+                'width': 23.5,
+                'height': 9.5
+            }
+        }]
+    }, {
+        id: "m2-202",
+        img: "histoire2/202.png",
+        clickZones: [{
+            'toStep': "m2-172",
+            'type': 'arrow',
+            'pos': {
+                'left': 40.5,
+                'top': 85.5,
+                'width': 23,
+                'height': 10,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-203",
+            'type': 'square',
+            'pos': {
+                'left': 39.5,
+                'top': 24,
+                'width': 27,
+                'height': 20
+            }
+        }]
+    }, {
+        id: "m2-203",
+        img: "histoire2/203.png",
+        clickZones: [{
+            'toStep': "m2-202",
+            'type': 'arrow',
+            'pos': {
+                'left': 39,
+                'top': 86.5,
+                'width': 23,
+                'height': 9.5,
+                'rotate': 90
+            }
+        }, {
+            'toStep': "m2-204",
+            'type': 'square',
+            'pos': {
+                'left': 10.5,
+                'top': 34,
+                'width': 16,
+                'height': 20
+            }
+        }]
+    }, {
+        id: "m2-204",
+        img: "histoire2/204.png",
+        draggableObjects: {
+            groups: [{
+                type: 'oeuf',
+                count: 3,
+                left: [55, 88],
+                top: [57, 64],
+                width: 20
+            }, {
+                type: 'oeuf',
+                count: 4,
+                left: [28, 88],
+                top: [65, 75],
+                width: 20
+            }, {
+                type: 'oeuf',
+                count: 3,
+                left: [5, 88],
+                top: [76, 83],
+                width: 20
+            }, {
+                type: 'oeuf',
+                count: 1,
+                left: [5, 30],
+                top: [85, 92],
+                width: 20
+            }, {
+                type: 'oeuf',
+                count: 1,
+                left: [65, 88],
+                top: [85, 92],
+                width: 20
+            }, {
+                type: 'oeuf-rigolo',
+                count: 1,
+                left: [28, 88],
+                top: [65, 82],
+                width: 20
+            }]
+        },
+        onBagDrop: {
+            types: ['oeuf-rigolo'],
+            toStep: 'm2-205'
+        },
+        clickZones: [{
+            'toStep': "m2-203",
+            'type': 'arrow',
+            'pos': {
+                'left': 39,
+                'top': 86.5,
+                'width': 23,
+                'height': 9.5,
+                'rotate': 90
+            }
+        }]
+    }, {
+        id: "m2-205",
+        img: "histoire2/205.png",
+        clickZones: [{
+            'toStep': "m2-206",
+            'type': 'square',
+            'pos': {
+                'left': 0,
+                'top': 13,
+                'width': 100,
+                'height': 87
+            }
+        }]
+    }, {
+        id: "m2-206",
+        img: "histoire2/206.png",
+        clickZones: [{
+            'toStep': "m2-207",
+            'type': 'square',
+            'pos': {
+                'left': 0,
+                'top': 13,
+                'width': 100,
+                'height': 87
+            }
+        }]
+    }, {
+        id: "m2-207",
+        img: "histoire2/207.png",
+        clickZones: [{
+            'toStep': "m2-208",
+            'type': 'oval',
+            'pos': {
+                'left': 70,
+                'top': 84.5,
+                'width': 25,
+                'height': 10
+            }
+        }]
+    }, {
+        id: "m2-208",
+        img: "histoire2/208.png",
+        clickZones: [{
+            'toStep': "m2-172",
+            'type': 'arrow',
+            'pos': {
+                'left': 72.5,
+                'top': 87.5,
+                'width': 23,
+                'height': 9.5
+            }
+        }]
+    }, {
+        id: "m2-173",
+        img: "histoire2/173.png",
+        draggableObjects: {
+            spawnOnEnter: {
+                type: 'lait',
+                left: 73,
+                top: 65,
+                width: 32,
+                rotation: 0
+            }
+        },
+        receptacles: [{
+            id: 'ingredient1',
+            pos: {
+                left: 27,
+                top: 49,
+                width: 15,
+                height: 9
+            }
+        }, {
+            id: 'ingredient2',
+            pos: {
+                left: 49,
+                top: 49,
+                width: 15,
+                height: 9
+            }
+        }, {
+            id: 'ingredient3',
+            pos: {
+                left: 71,
+                top: 49,
+                width: 15,
+                height: 9
+            }
+        }, {
+            id: 'ingredient4',
+            pos: {
+                left: 40,
+                top: 60,
+                width: 15,
+                height: 9
+            }
+        }, {
+            id: 'ingredient5',
+            pos: {
+                left: 60,
+                top: 60,
+                width: 15,
+                height: 9
+            }
+        }],
+        onReceptaclesComplete: {
+            receptacles: [
+                'ingredient1',
+                'ingredient2',
+                'ingredient3',
+                'ingredient4',
+                'ingredient5'
+            ],
+            types: [
+                'lait',
+                'oeuf-rigolo',
+                'farine',
+                'gwindules',
+                'beurre'
+            ],
+            toStep: 'm2-chargement-pate'
+        },
+        clickZones: [{
+            'toStep': "m2-168",
+            'type': 'arrow',
+            'pos': {
+                'left': 28.5,
+                'top': 86,
+                'width': 22.5,
+                'height': 15.5,
+                'rotate': 117
+            }
+        }, {
+            'toStep': "m2-209",
+            'type': 'square',
+            'pos': {
+                'left': 77.5,
+                'top': 60.5,
+                'width': 13,
+                'height': 8
+            }
+        }, {
+            'toStep': "m2-200",
+            'type': 'door',
+            'pos': {
+                'left': 12.5,
+                'top': 67.5,
+                'width': 15,
+                'height': 18,
+                'rotate': -90
+            }
+        }]
+    }, {
+        id: "m2-209",
+        img: "histoire2/209.png",
+        clickZones: [{
+            'toStep': "m2-173",
+            'type': 'square',
+            'pos': {
+                'left': 0,
+                'top': 15,
+                'width': 100,
+                'height': 85
+            }
+        }]
+    }, {
+        id: "m2-200",
+        img: "histoire2/200.png",
+        clickZones: [{
+            'toStep': "m2-173",
+            'type': 'arrow',
+            'pos': {
+                'left': 34,
+                'top': 83.5,
+                'width': 27,
+                'height': 11,
+                'rotate': 90
+            }
+        }]
+    }, {
+        id: "m2-chargement-pate",
+        img: "common/chargement.png",
+        ambiance: "Attente.mp3",
+        video: "chargement.mp4",
+        playbackRate: 0.3,
+        atEndStep: "m2-210",
+        hideBag: true,
+        clickZones: []
+    }, {
+        id: "m2-210",
+        img: "histoire2/210.png",
+        sound: "epiphanie.mp3",
+        hideBag: true,
+        clickZones: [{
+            'toStep': "m2-211",
+            'type': 'arrow',
+            'pos': {
+                'left': 71,
+                'top': 88.5,
+                'width': 24,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "m2-211",
+        img: "histoire2/211.png",
+        clickZones: [{
+            'toStep': "m2-212",
+            'type': 'arrow',
+            'pos': {
+                'left': 71,
+                'top': 88.5,
+                'width': 24,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "m2-212",
+        img: "histoire2/212.png",
+        clickZones: [{
+            'toStep': "m2-215",
+            'type': 'oval',
+            'pos': {
+                'left': 9,
+                'top': 18,
+                'width': 19,
+                'height': 10
+            }
+        }, {
+            'toStep': "m2-214",
+            'type': 'oval',
+            'pos': {
+                'left': 9,
+                'top': 45,
+                'width': 19,
+                'height': 11
+            }
+        }, {
+            'toStep': "m2-213",
+            'type': 'oval',
+            'pos': {
+                'left': 8,
+                'top': 70,
+                'width': 19,
+                'height': 11
+            }
+        }]
+    }, {
+        id: "m2-213",
+        img: "histoire2/213.png",
+        clickZones: [{
+            'toStep': "m2-212",
+            'type': 'arrow',
+            'pos': {
+                'left': 71,
+                'top': 89,
+                'width': 24.5,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "m2-214",
+        img: "histoire2/214.png",
+        clickZones: [{
+            'toStep': "m2-212",
+            'type': 'arrow',
+            'pos': {
+                'left': 71,
+                'top': 88.5,
+                'width': 24,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "m2-215",
+        img: "histoire2/215.png",
+        clickZones: [{
+            'toStep': "m2-216",
+            'type': 'arrow',
+            'pos': {
+                'left': 71,
+                'top': 88,
+                'width': 23.5,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "m2-216",
+        img: "histoire2/216.png",
+        clickZones: [{
+            'toStep': "m2-217",
+            'type': 'arrow',
+            'pos': {
+                'left': 74,
+                'top': 89.5,
+                'width': 23,
+                'height': 8
+            }
+        }]
+    }, {
+        id: "m2-217",
+        img: "histoire2/217.png",
+        draggableObjects: {
+            spawnOnEnter: {
+                type: 'gaufre',
+                left: 31,
+                top: 44,
+                width: 40,
+                rotation: 0
+            }
+        },
+        onBagDrop: {
+            types: ['gaufre'],
+            toStep: 'm2-173'
+        },
+    }, {
+        id: "m2-174",
+        img: "histoire2/174.png",
+        sprite: {
+            id: 'gaufre',
+            left: 22,
+            top: 11.2,
+            width: 9,
+            condition: () => MarlenBrando.currentGame.trappeUnlocked
+        },
+        clickZones: [{
+            'toStep': "m2-168",
+            'type': 'arrow',
+            'pos': {
+                'left': 36.5,
+                'top': 87,
+                'width': 22.5,
+                'height': 8.5,
+                'rotate': 96
+            }
+        }, {
+            'toStepCondition': (currentGame) => currentGame.trappeUnlocked ? "m2-218" : "m2-201",
+            'type': 'square',
+            'pos': {
+                'left': 18,
+                'top': 3,
+                'width': 68,
+                'height': 15
+            }
+        }]
+    }, {
+        id: "m2-201",
+        img: "histoire2/201.png",
+        sprite: {
+            id: 'bouton-pondre-gaufre',
+            left: 60,
+            top: 44,
+            width: 39,
+            condition: () => MarlenBrando.adminMode
+        },
+        receptacles: [{
+            id: 'serrure',
+            request: 'gaufre',
+            exchange: null,
+            toStep: 'm2-218',
+            setFlag: "trappeUnlocked",
+            pos: {
+                left: 15,
+                top: 24,
+                width: 15,
+                height: 9
+            }
+        }],
+        clickZones: [{
+            'toStep': "m2-168",
+            'type': 'arrow',
+            'pos': {
+                'left': 21.5,
+                'top': 86,
+                'width': 23.5,
+                'height': 9.5,
+                'rotate': 90
+            }
+        }, {
+            'toStep': null,
+            'type': 'oval',
+            'adminOnly': true,
+            'addObject': {
+                id: 'gaufre',
+                unique: true,
+                left: 40,
+                top: 65,
+                width: 40
+            },
+            'pos': {
+                'left': 65,
+                'top': 47,
+                'width': 29,
+                'height': 11
+            }
+        }]
+    }, {
+        id: "m2-218",
+        img: "histoire2/218.png",
+        sprite: {
+            id: 'millenium-droit',
+            left: 52,
+            top: 36,
+            width: 47,
+            condition: (currentGame) => !currentGame.milleniumRightCollected
+        },
+        clickZones: [{
+            'toStep': "m2-220",
+            'type': 'oval',
+            'pos': {
+                'left': 39,
+                'top': 80.5,
+                'width': 33,
+                'height': 13
+            }
+        }, {
+            'toStep': 'm2-219',
+            'type': 'square',
+            'spriteId': 'millenium-droit'
+        }, {
+            'toStep': "m2-174",
+            'type': 'catatract',
+            'pos': {
+                'left': 27,
+                'top': 54,
+                'width': 52,
+                'height': 23.5,
+                'rotate': 360
+            }
+        }]
+    }, {
+        id: "m2-219",
+        img: "histoire2/219.png",
+        sound: "epiphanie.mp3",
+        clickZones: [{
+            'toStep': "m2-218",
+            'type': 'arrow',
+            'giveBagObject': {
+                type: 'millenium-droit',
+                width: 47,
+                dropPrevious: {
+                    stepId: 'm2-174',
+                    left: 52,
+                    top: 65
+                },
+                setFlag: 'milleniumRightCollected'
+            },
+            'pos': {
+                'left': 71,
+                'top': 88,
+                'width': 24,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "m2-220",
+        img: "histoire2/220.png",
+        spriteMove: {
+            id: 'marlene-tyrolienne',
+            width: 30,
+            from: [-5, 15],
+            to: [90, 65],
+            duration: 3000,
+            toStep: 'm2-221'
+        },
+        clickZones: []
+    }, {
+        id: "tyrolienne",
+        img: "histoire2/tyrolienne.png",
+        clickZones: [{
+            'toStep': null,
+            'clickMove': true,
+            'type': 'oval',
+            'pos': {
+                'left': 66,
+                'top': 78,
+                'width': 23,
+                'height': 10
+            }
+        }],
+        clickMove: {
+            id: "zblugzor",
+            width: 50,
+            from: [15, 70],
+            to: [80, 35],
+            clicks: 100,
+            decaySpeed: 8,
+            decayDelay: 150,
+            toStep: "m2-"
+        }
+    }, {
+        id: "m2-221",
+        img: "histoire2/221.png",
+        clickZones: [{
+            'toStepCondition': (currentGame) => currentGame.milleniumLeftCollected ? null : "m2-222",
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 89,
+                'width': 22.5,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "m2-222",
+        img: "histoire2/222.png",
+        clickZones: [{
+            'toStep': "m2-223",
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 89,
+                'width': 22.5,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "m2-223",
+        img: "histoire2/223.png",
+        clickZones: [{
+            'toStep': "m2-224",
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 89,
+                'width': 22.5,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "m2-224",
+        img: "histoire2/224.png",
+        clickZones: [{
+            'toStep': "m2-225",
+            'type': 'arrow',
+            'pos': {
+                'left': 73.5,
+                'top': 88.5,
+                'width': 23.5,
+                'height': 9
+            }
+        }, {
+            'toStep': "zz2-18",
+            'path': 'zblugzor2',
+            'type': 'oval',
+            'pos': {
+                'left': 14.5,
+                'top': 79,
+                'width': 35,
+                'height': 11
+            }
+        }]
+    }, {
+        id: "m2-225",
+        img: "histoire2/225.png",
+        clickZones: [{
+            'toStep': "m2-226",
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 89,
+                'width': 22.5,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "m2-226",
+        img: "histoire2/226.png",
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'path': 'HEPETT',
+            'type': 'oval',
+            'pos': {
+                'left': 14.5,
+                'top': 73,
+                'width': 34,
+                'height': 15
+            }
+        }, {
+            'toStep': "m2-222",
+            'type': 'arrow',
+            'pos': {
+                'left': 73,
+                'top': 89,
+                'width': 22.5,
+                'height': 9
             }
         }]
     }

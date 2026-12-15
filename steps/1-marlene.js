@@ -1773,7 +1773,7 @@ const MARLENE_STEPS = [
         }]
     }, {
         id: "m-chargement",
-        img: "histoire1/178.png",
+        img: "common/chargement.png",
         ambiance: "Attente.mp3",
         video: "chargement.mp4",
         playbackRate: 0.3,

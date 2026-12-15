@@ -210,13 +210,28 @@ MarlenBrando.Objects = {
 
         const config = clickZone.addObject;
 
+        // Empêcher les doublons dans la scène
+        if (config.unique) {
+
+            const alreadyExists = Object.values(
+                this.currentGame.draggableObjects
+            ).some(data =>
+                data.type === config.id &&
+                data.stepId === this.currentGame.stepId &&
+                !data.consumed &&
+                !data.inBag
+            );
+
+            if (alreadyExists) return;
+        }
+
         const id = this.createDraggableObject(
             config.id,
             this.currentGame.stepId,
             this.getRandomPosition(config.top),
             this.getRandomPosition(config.left),
             config.width,
-            this.randomObjectRotation()
+            config.rotation ?? this.randomObjectRotation()
         );
 
         if (!id) return;
@@ -790,6 +805,16 @@ MarlenBrando.Objects = {
 
                     MarlenBrando.saveGameInLS();
 
+                    // Changement d'étape après un dépôt dans le sac
+                    const step = MarlenBrando.GamePaths[this.currentGame.path]
+                        ?.find(step => step.id === this.currentGame.stepId);
+
+                    const config = step?.onBagDrop;
+
+                    if (config?.types.includes(data.type)) {
+                        await MarlenBrando.applyStep(config.toStep);
+                    }
+
                     return;
                 }
             }
@@ -963,6 +988,14 @@ MarlenBrando.Objects = {
             // Vérifier la réussite de la traversée
             if (this.checkRiverSuccess()) {
                 await MarlenBrando.applyStep('zz2-155');
+                return;
+            }
+
+            // Vérifier si tous les réceptacles sont complétés
+            if (this.checkReceptaclesComplete(currentStep)) {
+                await MarlenBrando.applyStep(
+                    currentStep.onReceptaclesComplete.toStep
+                );
                 return;
             }
 
@@ -1203,6 +1236,7 @@ MarlenBrando.Objects = {
         }
     },
     getReceptacleCollision: function (element, e) {
+
         const rect = MarlenBrando.imageEl.getBoundingClientRect();
 
         const insideImage = (
@@ -1217,15 +1251,44 @@ MarlenBrando.Objects = {
         const objectId = element.id;
         const data = this.currentGame.draggableObjects[objectId];
 
-        // Refuser les objets inexistants ou déjà consommés
         if (!data || data.consumed) return null;
 
         const objectType = data.type ?? objectId.replace(/-\d+$/, "");
 
-        return (this.receptacles ?? []).find(receptacle =>
-            receptacle.request === objectId ||
-            receptacle.request === objectType
-        ) ?? null;
+        return (this.receptacles ?? []).find(receptacle => {
+
+            // Vérifier le type d'objet attendu
+            if (
+                receptacle.request !== objectId &&
+                receptacle.request !== objectType
+            ) {
+                return false;
+            }
+
+            // Sans position, conserver le comportement historique
+            if (!receptacle.pos) return true;
+
+            // Récupérer la zone du réceptacle
+            const zone = this.receptacleZones.get(receptacle);
+
+            if (!zone) return false;
+
+            const bounds = zone.getBoundingClientRect();
+
+            // Vérifier que le relâchement est dans le réceptacle
+            const pointerInside = (
+                e.clientX >= bounds.left &&
+                e.clientX <= bounds.right &&
+                e.clientY >= bounds.top &&
+                e.clientY <= bounds.bottom
+            );
+
+            const objectOverlapping =
+                this.isReceptacleOverlapping(element, zone);
+
+            return pointerInside || objectOverlapping;
+
+        }) ?? null;
     },
     isReceptacleOverlapping: function (element, zone) {
 
@@ -1245,8 +1308,27 @@ MarlenBrando.Objects = {
             ? this.getVisualReceptacleCollision(element, e)
             : null;
 
-        for (const zone of this.receptacleZones?.values() ?? []) {
+        // Détecter un réceptacle d'échange valide
+        const exchangeReceptacle = element && e
+            ? this.getReceptacleCollision(element, e)
+            : null;
 
+        for (const [config, zone] of this.receptacleZones ?? []) {
+
+            // Gestion des réceptacles d'échange
+            if (config.request) {
+
+                zone.classList.toggle(
+                    "is-over",
+                    config === exchangeReceptacle
+                );
+
+                zone.classList.remove("is-occupied");
+
+                continue;
+            }
+
+            // Gestion classique des réceptacles
             const isSelected = zone === selectedZone;
 
             const isOccupied =
@@ -1258,13 +1340,11 @@ MarlenBrando.Objects = {
 
             const canDrop = !isOccupied || canSwap;
 
-            // Vert si le dépôt ou l'échange est possible
             zone.classList.toggle(
                 "is-over",
                 isSelected && canDrop
             );
 
-            // Rouge uniquement en mode admin
             zone.classList.toggle(
                 "is-occupied",
                 this.adminMode && isSelected && !canDrop
@@ -1306,6 +1386,108 @@ MarlenBrando.Objects = {
             if (data.stepId === fromStep) {
                 data.stepId = toStep;
             }
+        }
+    },
+    giveBagObject: async function (config) {
+
+        // Empêcher de récupérer plusieurs fois la récompense
+        if (config.setFlag && this.currentGame[config.setFlag]) {
+            return true;
+        }
+
+        if (!this.currentGame.hasBag) return false;
+
+        const objects = this.currentGame.draggableObjects;
+        const previousId = this.currentGame.bagContent?.id;
+
+        // Créer le nouvel objet
+        const id = this.createDraggableObject(
+            config.type,
+            this.currentGame.stepId,
+            60,
+            40,
+            config.width ?? this.DEFAULT_OBJ_SIZE,
+            0
+        );
+
+        if (!id) return false;
+
+        // Déposer l'ancien contenu du sac dans une autre scène
+        if (previousId && objects[previousId]) {
+
+            const previous = objects[previousId];
+
+            previous.inBag = false;
+            previous.stepId = config.dropPrevious.stepId;
+            previous.left = config.dropPrevious.left;
+            previous.top = config.dropPrevious.top;
+            previous.rotation = 0;
+
+            delete previous.receptacleId;
+
+            document.getElementById(previousId)?.remove();
+        }
+
+        // Placer le nouvel objet dans le sac
+        objects[id].inBag = true;
+
+        this.currentGame.bagContent = { id };
+
+        // Mémoriser la récupération de l'objet
+        if (config.setFlag) {
+            this.currentGame[config.setFlag] = true;
+        }
+
+        await this.attachBag();
+
+        MarlenBrando.saveGameInLS();
+
+        return true;
+    },
+    animateSpriteMove: async function (config) {
+
+        const stepId = this.currentGame.stepId;
+
+        const sprite = await this.showSprite(
+            config.id,
+            config.from[0],
+            config.from[1],
+            config.width
+        );
+
+        sprite.style.pointerEvents = "none";
+
+        const animation = sprite.animate([
+            {
+                left: `${config.from[0]}%`,
+                top: `${config.from[1]}%`
+            },
+            {
+                left: `${config.to[0]}%`,
+                top: `${config.to[1]}%`
+            }
+        ], {
+            duration: config.duration ?? 3000,
+            easing: config.easing ?? "linear",
+            fill: "forwards"
+        });
+
+        try {
+            await animation.finished;
+        } catch {
+            return;
+        }
+
+        // Vérifier que le joueur est toujours sur cette étape
+        if (
+            this.currentGame.stepId !== stepId ||
+            !sprite.isConnected
+        ) {
+            return;
+        }
+
+        if (config.toStep) {
+            await MarlenBrando.applyStep(config.toStep);
         }
     },
     createDraggableObject: function (
@@ -2089,6 +2271,46 @@ MarlenBrando.Objects = {
             occupantData
         };
     },
+    checkReceptaclesComplete: function (step) {
+
+        const config = step?.onReceptaclesComplete;
+
+        if (!config) return false;
+
+        const objects = Object.values(
+            this.currentGame.draggableObjects
+        ).filter(data =>
+            data.stepId === step.id &&
+            !data.consumed &&
+            !data.inBag
+        );
+
+        const occupants = config.receptacles.map(id =>
+            objects.find(data => data.receptacleId === id)
+        );
+
+        // Vérifier que tous les réceptacles sont occupés
+        if (occupants.some(data => !data)) {
+            return false;
+        }
+
+        // Vérifier les types d'objets si nécessaire
+        if (config.types) {
+
+            const actualTypes = occupants
+                .map(data => data.type)
+                .sort();
+
+            const expectedTypes = [...config.types].sort();
+
+            return actualTypes.length === expectedTypes.length &&
+                actualTypes.every((type, i) =>
+                    type === expectedTypes[i]
+                );
+        }
+
+        return true;
+    },
     randomObjectRotation: function () {
         const orientations = [-60, 0, 60];
         return orientations[
@@ -2132,10 +2354,18 @@ const ObjectMedias = {
     'erable': 'feuille 2.png',
     'sable': 'sable.png',
     'millenium-gauche': 'faucon millénium gauche.png',
+    'millenium-droit': 'faucon millénium droite.png',
     'essuie-glace': 'essuie-glace.png',
     'farine': 'Farine.png',
     'beurre': 'beurre1.png',
+    'lait': 'lait.png',
     'bouton-elec-admin': 'bouton_rouge-admin-elec.png',
+    'oeuf': 'oeuf.png',
+    'oeuf-rigolo': 'oeuf rigolo.png',
+    'gaufre': 'gaufre.png',
+    'bouton-pondre-gaufre': 'bouton_rouge-serrure.png',
+    'marlene-tyrolienne': 'Marlène tyrolienne.png',
+    'bouton-hacker-riviere': 'bouton_rouge-riviere.png',
 
     'sudoku': 'sudoku.png',
     'pressoir': 'pressoir.png',

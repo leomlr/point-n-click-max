@@ -992,6 +992,13 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-148",
         img: "histoire2/148.png",
+        sprite: {
+            id: 'bouton-hacker-riviere',
+            left: 60,
+            top: 17,
+            width: 39,
+            condition: () => MarlenBrando.adminMode
+        },
         draggableObjects: {
             resetOnEnter: false,
             clearOnExit: true,
@@ -1108,6 +1115,16 @@ MarlenBrando.GamePaths.zblugzor2 = [
                 'top': 86,
                 'width': 27,
                 'height': 10
+            }
+        }, {
+            'toStep': 'zz2-155',
+            'type': 'oval',
+            'adminOnly': true,
+            'pos': {
+                'left': 65,
+                'top': 20,
+                'width': 29,
+                'height': 11
             }
         }]
     }, {
@@ -1521,7 +1538,8 @@ MarlenBrando.GamePaths.zblugzor2 = [
         clickZones: [{
             'toStep': 'zz2-160',
             'type': 'square',
-            'spriteId': 'millenium-gauche'
+            'spriteId': 'millenium-gauche',
+            setFlag: 'milleniumLeftCollected'
         }]
     }, {
         id: "zz2-160",
