@@ -1,37 +1,109 @@
 MarlenBrando.GamePaths.HEPETT = [
     {
         id: "HEPETT-corridor",
-        img: "histoire2/HEPETT corridor.png",
+        img: "histoire2/HEPETT-corridor-etage-0.png",
+        sprite: [{
+            id: 'HEPETT1-porte-oeuvres',
+            'left': 2.5,
+            'top': 47.6,
+            'width': 18,
+            condition: currentGame => currentGame.HEPETTAccess1
+        }, {
+            id: 'HEPETT1-porte-salle-des-machines',
+            'left': 45.5,
+            'top': 44.4,
+            'width': 23.5,
+            condition: currentGame => currentGame.HEPETTAccess1
+        }, {
+            id: 'HEPETT1-serveur-ascenseur',
+            'left': 71.5,
+            'top': 49.5,
+            'width': 28.5,
+            condition: currentGame => currentGame.HEPETTAccess1
+        }, {
+            id: 'HEPETT2-porte-credits',
+            'left': 4.5,
+            'top': 15,
+            'width': 17.5,
+            condition: currentGame => currentGame.HEPETTAccess2
+        }, {
+            id: 'HEPETT2-porte-HEPETT-premium',
+            'left': 30.5,
+            'top': 4.5,
+            'width': 41.5,
+            condition: currentGame => currentGame.HEPETTAccess2
+        }, {
+            id: 'HEPETT2-ascenseur',
+            'left': 76,
+            'top': 17.5,
+            'width': 23.5,
+            condition: currentGame => currentGame.HEPETTAccess2
+        }, {id:'HEPETT-écriteau',
+            'left': -8.5,
+            'top': 1.5,
+            'width': 100,
+            condition: currentGame => currentGame.HEPETTAccess2
+        }],
         ambiance: "SLPPE.mp3",
         level: 2,
         clickZones: [{
-            'toStep': "oeuvres",
-            'type': 'square',
+            'toStep': 'game-over',
+            'path': 'game-over',
+            'type': 'arrow',
             'pos': {
-                'left': 32.5,
-                'top': 77,
-                'width': 15,
-                'height': 19
-
+                'left': 2,
+                'top': 90,
+                'width': 23,
+                'height': 8.5,
+                'rotate': 180
             }
         }, {
             'toStep': "statistiques",
             'type': 'square',
             'pos': {
-                'left': 55.5,
-                'top': 76.5,
+                'left': 26.5,
+                'top': 77,
                 'width': 15,
                 'height': 19
             }
         }, {
-            'toStep': "credits",
+            'toStep': "salle-de-jeux",
             'type': 'square',
             'pos': {
-                'left': 5.5,
-                'top': 46.5,
-                'width': 13,
-                'height': 19
+                'left': 47,
+                'top': 76,
+                'width': 22,
+                'height': 20
             }
+        }, {
+            'toStep': "HEPETT-tigre-ascenseur-0",
+            'type': 'square',
+            'pos': {
+                'left': 77,
+                'top': 80.5,
+                'width': 21,
+                'height': 16
+            }
+        }, {
+            'toStep': "oeuvres",
+            'type': 'square',
+            'spriteId': 'HEPETT1-porte-oeuvres'
+        }, {
+            'toStep': "HEPETT-serveur-ascenseur-1",
+            'type': 'square',
+            'spriteId': "HEPETT1-serveur-ascenseur"
+        }, {
+            'toStep': "HEPETT-porte-salle-des-machines",
+            'type': 'square',
+            'spriteId': "HEPETT1-porte-salle-des-machines"
+        }, {
+            'toStep': "credits",
+            'type': 'square',
+            'spriteId': 'HEPETT2-porte-credits'
+        }, {
+            'toStep': "HEPETT-porte-HEPETT-premium",
+            'type': 'square',
+            'spriteId': 'HEPETT2-porte-HEPETT-premium'
         }, {
             'toStep': "sudoku",
             'type': 'square',
@@ -46,35 +118,6 @@ MarlenBrando.GamePaths.HEPETT = [
             'path': 'SLPPE',
             'type': 'oval',
             'spriteId': 'miroir'
-        }, {
-            'toStep': 'game-over',
-            'path': 'game-over',
-            'type': 'arrow',
-            'pos': {
-                'left': 2,
-                'top': 90,
-                'width': 23,
-                'height': 8.5,
-                'rotate': 180
-            }
-        }, {
-            'toStep': "salle-de-jeux",
-            'type': 'square',
-            'pos': {
-                'left': 39,
-                'top': 20,
-                'width': 16,
-                'height': 13
-            }
-        }, {
-            'toStep': "HEPETT-serveur-ascenseur-1",
-            'type': 'square',
-            'pos': {
-                'left': 80,
-                'top': 53,
-                'width': 16,
-                'height': 13
-            }
         }]
     }, {
         id: "sudoku",
@@ -304,6 +347,327 @@ MarlenBrando.GamePaths.HEPETT = [
             }
         }]
     }, {
+        id: "HEPETT-tigre-ascenseur-0",
+        img: "histoire2/HEPETT-tigre-ascenseur-0.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-tigre-ascenseur-0-question",
+            'type': 'oval',
+            'pos': {
+                'left': 69,
+                'top': 32,
+                'width': 25,
+                'height': 8
+            }
+        }]
+    }, {
+        id: "HEPETT-tigre-ascenseur-0-question",
+        img: "histoire2/HEPETT-tigre-ascenseur-0-question.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-tigre-ascenseur-0-enigme",
+            'type': 'oval',
+            'pos': {
+                'left': 68.5,
+                'top': 18,
+                'width': 23,
+                'height': 10
+            }
+        }, {
+            'toStep': "HEPETT-corridor",
+            'type': 'oval',
+            'pos': {
+                'left': 68,
+                'top': 39,
+                'width': 25,
+                'height': 9
+            }
+        }]
+    }, {
+        id: "HEPETT-tigre-ascenseur-0-enigme",
+        img: "histoire2/HEPETT-tigre-ascenseur-0-enigme.png",
+        ambiance: "SLPPE.mp3",
+        ascenseur0OnInput: true,
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'type': 'oval',
+            'pos': {
+                'left': 67,
+                'top': 75.5,
+                'width': 23.5,
+                'height': 10.5
+            }
+        }, {
+            'testascenseur0name': {
+                'correct': {
+                    'toStep': "HEPETT-tigre-ascenseur-0-victoire"
+                },
+                'incorrect': {
+                    'toStep': "HEPETT-tigre-ascenseur-0-echec"
+                }
+            },
+            'type': 'arrow',
+            'pos': {
+                'left': 65,
+                'top': 50,
+                'width': 30.5,
+                'height': 12
+            }
+        }]
+    }, {
+        id: "HEPETT-tigre-ascenseur-0-echec",
+        img: "histoire2/HEPETT-tigre-ascenseur-0-echec.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 61.5,
+                'top': 83.5,
+                'width': 31,
+                'height': 10,
+                'rotate': 180
+            }
+        }]
+    }, {
+        id: "HEPETT-tigre-ascenseur-0-victoire",
+        img: "histoire2/HEPETT-tigre-ascenseur-0-victoire.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 66.5,
+                'top': 73,
+                'width': 31,
+                'height': 10
+            }
+        }]
+    }, {
+        id: "HEPETT-porte-salle-des-machines",
+        img: "histoire2/HEPETT-lave-linge.png",
+        draggableObjects: {
+            resetOnEnter: true,
+            clearOnExit: true,
+            groups: [{
+                type: "pressoir",
+                count: 1,
+                left: [0,75],
+                top: [60,85],
+                width: 30,
+                rotation: false
+            }, {
+                type: "grille-pain",
+                count: 1,
+                left: [0,75],
+                top: [60,85],
+                width: 30,
+                rotation: false
+            }, {
+                type: "cafetiere",
+                count: 1,
+                left: [0,75],
+                top: [60,85],
+                width: 30,
+                rotation: false
+            }, {
+                type: "raclette",
+                count: 1,
+                left: [0,75],
+                top: [60,85],
+                width: 30,
+                rotation: false
+            }, {
+                type: "yaourtiere",
+                count: 1,
+                left: [0,75],
+                top: [60,85],
+                width: 30,
+                rotation: false
+            }, {
+                type: "autocuiseur",
+                count: 1,
+                left: [0,75],
+                top: [60,85],
+                width: 30,
+                rotation: false
+            }, {
+                type: "four",
+                count: 1,
+                left: [0,75],
+                top: [60,85],
+                width: 30,
+                rotation: false
+            }, {
+                type: "lave-linge",
+                count: 1,
+                left: [0,75],
+                top: [60,85],
+                width: 30,
+                rotation: false
+            }, {
+                type: "frigo",
+                count: 1,
+                left: [0,75],
+                top: [60,85],
+                width: 30,
+                rotation: false
+            }]
+        },
+        receptacles: [{
+            id: 'lave-linge',
+            pos: {
+                left: 51,
+                top: 27,
+                width: 32,
+                height: 17
+            }
+        }],
+        clickZones: [{
+            'toStep': null,
+            'blockIfNull': true,
+            'toStepCondition': (currentGame) =>
+                currentGame.laveLingeVide
+                    ? null
+                    : 'HEPETT-lave-linge-choisir-programme',
+            'type': 'oval',
+            'pos': {
+                'left': 3,
+                'top': 18,
+                'width': 21,
+                'height': 7
+            }
+        }, {
+            'toStep': "HEPETT-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 0.5,
+                'top': 33,
+                'width': 24,
+                'height': 7,
+                'rotate': 180
+            }
+        }]
+    }, {
+        id: "HEPETT-lave-linge-choisir-programme",
+        img: "histoire2/HEPETT-lave-linge-choisir-programme.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-lave-linge-en-marche",
+            'timer': 60,
+            'type': 'oval',
+            'pos': {
+                'left': 31.5,
+                'top': 35.5,
+                'width': 37,
+                'height': 13
+            }
+        }, {
+            'toStep': "HEPETT-lave-linge-en-marche",
+            'timer': 3599,
+            'type': 'oval',
+            'pos': {
+                'left': 33.5,
+                'top': 66.5,
+                'width': 35,
+                'height': 16
+            }
+        }]
+    }, {
+        id: "HEPETT-lave-linge-en-marche",
+        img: "histoire2/HEPETT-lave-linge-en-marche.png",
+        sprite: [{
+            id: "bouton-fin-lavage",
+            left: 78,
+            top: 5,
+            width: 15,
+            condition: (game) =>
+                game.laveLingeStartTime &&
+                Date.now() - game.laveLingeStartTime >= 30000
+        }],
+        rotatingSprites: [
+        {
+            id: "lavelingeContent",
+            left: 38,
+            top: 38,
+            width: 20,
+            speed: 180
+        }
+        ],
+
+        clickZones: [{
+            'accelerateRotation': 90,
+            'type': "oval",
+            'pos': {
+                left: 5.5,
+                top: 83.5,
+                width: 22,
+                height: 10
+            }
+        }, {
+            slowRotation: 90,
+            type: "oval",
+            pos: {
+                left: 37.5,
+                top: 85,
+                width: 24,
+                height: 8
+            }
+        }, {
+            toStep: "HEPETT-lave-linge-trop-rapide",
+            type: "square",
+            spriteId: "bouton-fin-lavage"
+        }]
+    }, {
+        id: "HEPETT-lave-linge-trop-rapide",
+        img: "histoire2/HEPETT-lave-linge-trop-rapide.png",
+        sprite: [{
+            id: "lavelingeContent",
+            left: 38,
+            top: 69,
+            width: 25
+        }],
+        clickZones: [{
+            'toStep': "oubliettes",
+            'path': 'game-over',
+            'type': 'arrow',
+            'pos': {
+                'left': 69.5,
+                'top': 29,
+                'width': 32,
+                'height': 10
+            }
+        }]
+    }, {
+        id: "HEPETT-lave-linge-fin-programme",
+        img: "histoire2/HEPETT-lave-linge-fin-programme.png",
+        sprite: [{
+            id: "lavelingeContent",
+            left: 38,
+            top: 69,
+            width: 25
+        }],
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 3.5,
+                'top': 88,
+                'width': 30,
+                'height': 10,
+                'rotate': 180
+            }
+        }, {
+            'toStep': "HEPETT-porte-salle-des-machines",
+            'type': 'oval',
+            'pos': {
+                'left': 74.5,
+                'top': 7,
+                'width': 22,
+                'height': 10
+            }
+        }]
+    }, {
         id: "HEPETT-serveur-ascenseur-1",
         img: "histoire2/HEPETT-serveur-ascenseur-1.png",
         ambiance: "SLPPE.mp3",
@@ -345,7 +709,7 @@ MarlenBrando.GamePaths.HEPETT = [
         id: "HEPETT-serveur-ascenseur-1-oui",
         img: "histoire2/HEPETT-serveur-ascenseur-1-oui.png",
         ambiance: "SLPPE.mp3",
-        ascenseurOnInput: true,
+        ascenseur1OnInput: true,
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'oval',
@@ -356,7 +720,7 @@ MarlenBrando.GamePaths.HEPETT = [
                 'height': 10.5
             }
         }, {
-            'testascenseurname': {
+            'testascenseur1name': {
                 'correct': {
                     'toStep': "HEPETT-serveur-ascenseur-1-victoire"
                 },
@@ -376,7 +740,7 @@ MarlenBrando.GamePaths.HEPETT = [
         id: "HEPETT-serveur-ascenseur-1-retente",
         img: "histoire2/HEPETT-serveur-ascenseur-1-retente.png",
         ambiance: "SLPPE.mp3",
-        ascenseurOnInput: true,
+        ascenseur1OnInput: true,
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'oval',
@@ -387,7 +751,7 @@ MarlenBrando.GamePaths.HEPETT = [
                 'height': 10.5
             }
         }, {
-            'testascenseurname': {
+            'testascenseur1name': {
                 'correct': {
                     'toStep': "HEPETT-serveur-ascenseur-1-victoire"
                 },

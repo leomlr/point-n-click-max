@@ -217,7 +217,7 @@ body {
 
 #countdown {
     color: #7e0000;
-    font-size: 5rem;
+    font-size: 4.5rem;
     font-family: "DejaVu Sans", system-ui, sans-serif;
     font-weight: bold;
 }
@@ -266,11 +266,56 @@ body {
 
 /* passowrd input */
 
-.ascenseurinput-group.visible {
+.ascenseur0input-group.visible {
     display: block;
 }
 
-.ascenseurinput-group {
+.ascenseur0input-group {
+    display: none;
+    position: absolute;
+    top: 38%;
+    left: 78%;
+    height: 4%;
+    width: 29%;
+    transform: translateX(-50%);
+    text-align: center;
+    background: white;
+    z-index: 10;
+}
+
+.ascenseur0input-group input:focus {
+    border-color: #4f9cff;
+    box-shadow: 0 0 0 4px rgba(79, 156, 255, 0.3);
+    background: #121212;
+    border-radius: 10px;
+}
+
+/* input stylé */
+
+#ascenseur-0-name-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    font-family: "DejaVu Sans", system-ui, sans-serif;
+    font-weight: bold;
+    color: #000000;
+    text-align: center;
+}
+
+#ascenseur-0-name-input::placeholder {
+    color: #5c5c5c;
+}
+
+
+/* passowrd input */
+
+.ascenseur1input-group.visible {
+    display: block;
+}
+
+.ascenseur1input-group {
     display: none;
     position: absolute;
     top: 64%;
@@ -283,7 +328,7 @@ body {
     z-index: 10;
 }
 
-.ascenseurinput-group input:focus {
+.ascenseur1input-group input:focus {
     border-color: #4f9cff;
     box-shadow: 0 0 0 4px rgba(79, 156, 255, 0.3);
     background: #121212;
@@ -677,4 +722,12 @@ canvas {
     top: 35%;
     left: 16%;
     width: 65%;
+}
+
+.chrono-wrapper.chrono-lave-linge {
+    position: absolute;
+    top: 17%;
+    left: 23%;
+    right: auto;
+    z-index: 1000;
 }
