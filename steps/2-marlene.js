@@ -2882,7 +2882,7 @@ MarlenBrando.GamePaths.marlene2 = [
             clicks: 100,
             decaySpeed: 8,
             decayDelay: 150,
-            toStep: "m2-"
+            toStep: null
         }
     }, {
         id: "m2-221",

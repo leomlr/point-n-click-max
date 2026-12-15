@@ -170,7 +170,7 @@ const MarlenBrando = {
         delete this.currentGame.playerWin;
         delete this.currentGame.remainingTime;
         delete this.currentGame.milleniumRightCollected;
-        delete this.currentGame.milleniumLefttCollected;
+        delete this.currentGame.milleniumLeftCollected;
         this.currentGame.catapultes = 0;
         this.currentGame.tickets = 0;
         this.currentGame.discovery = ['start-1'];
@@ -504,6 +504,10 @@ const MarlenBrando = {
 
             if (clickZone.isBack) {
                 followingSteps = this.getFollowingSteps(toStepId);
+            }
+
+            if (clickZone.setFlag) {
+                this.currentGame[clickZone.setFlag] = true;
             }
 
             await this.applyStep(
@@ -2271,7 +2275,7 @@ const MarlenBrando = {
                     'height': 18
                 }
             }, {
-                'toStep': "rien",
+                'toStep': null,
                 'type': 'square',
                 'pos': {
                     'left': 33.5,
