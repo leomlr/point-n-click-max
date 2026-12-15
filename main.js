@@ -44,7 +44,7 @@ const MarlenBrando = {
     _fadeInRaf: {},
     _fadeOutRaf: {},
     rotationAnimations: {},
-    rotationSpeeds: {}, 
+    rotationSpeeds: {},
     currentRotatingSprites: [],
     sleep_ms: (ms) => new Promise(resolve => setTimeout(resolve, ms)),
     init: async function () {
@@ -70,7 +70,7 @@ const MarlenBrando = {
         const isInAdventure2 =
             this.ADVENTURE_PATHS[2].includes(path) ||
             (
-                path === "game-over" &&
+                ["game-over", "troptard"].includes(path) &&
                 this.currentGame.level?.stepId === "village-1"
             );
 
@@ -88,6 +88,7 @@ const MarlenBrando = {
 
         const resumeCurrentStep =
             resumeFromMirror ||
+            path === "troptard" ||
             (adventure == "1" && path === "SLPPE") ||
             (adventure == "2" && path === "HEPETT") ||
             (
@@ -173,6 +174,8 @@ const MarlenBrando = {
     resetGame: function () {
         delete this.currentGame.playerWin;
         delete this.currentGame.remainingTime;
+        delete this.currentGame.milleniumRightCollected;
+        delete this.currentGame.milleniumLeftCollected;
         delete this.currentGame.HEPETTAccess1;
         delete this.currentGame.HEPETTAccess2;
         this.currentGame.catapultes = 0;
@@ -182,6 +185,7 @@ const MarlenBrando = {
         this.currentGame.deads2 = 0;
         this.currentGame.hasBag = false;
         this.currentGame.electricianUnlocked = false;
+        this.currentGame.trappeUnlocked = false;
     },
     isThrowStep: (id) => ["page-suspens", "page-suspens-bis", "continuer-plus-haut", "m-104", "m-192", "m-187"].includes(id),
     getFollowingSteps: function (toStepId) {
@@ -324,9 +328,23 @@ const MarlenBrando = {
         }
 
         zone.onclick = async () => {
-            // if (this.currentGame.stepId == "village-6" && !this.adminMode) {
-            //     return;
-            // }
+            // Gestion du clavier numérique
+            // Gestion du clavier numérique
+            if (clickZone.key != null) {
+
+                const input = document.getElementById("mdp-input");
+
+                if (/^[0-9*#]$/.test(clickZone.key)) {
+
+                    if (input.maxLength < 0 ||
+                        input.value.length < input.maxLength) {
+
+                        input.value += clickZone.key;
+                    }
+                }
+
+                return;
+            }
 
             // Gestion de la vitesse de rotation
             // Accélérer la rotation
@@ -407,6 +425,15 @@ const MarlenBrando = {
                     await this.Coverage.checkCoverage();
                 }
                 return;
+            }
+
+            if (clickZone.giveBagObject) {
+
+                const success = await this.Objects.giveBagObject(
+                    clickZone.giveBagObject
+                );
+
+                if (!success) return;
             }
 
             if (clickZone.isBack) {
@@ -623,6 +650,10 @@ const MarlenBrando = {
                 this.saveGameInLS();
             }
 
+            if (clickZone.setFlag) {
+                this.currentGame[clickZone.setFlag] = true;
+            }
+
             await this.applyStep(
                 toStepId,
                 clickZone.isBack,
@@ -783,7 +814,7 @@ const MarlenBrando = {
         }
         // add input
         if (step.onInput) {
-            document.querySelector('.input-group').classList.add('visible');
+            this.showStepInput(step.onInput);
         }
 
         if (step.ascenseur0OnInput) {
@@ -852,14 +883,14 @@ const MarlenBrando = {
         if (step.id === "HEPETT-lave-linge-en-marche") {
             this.startLaveLingeCountDown();
         }
-                
+
         // Affichage des sprites
         if (step.sprite) {
 
             // Accepter aussi bien un objet unique qu'un tableau
             const sprites = Array.isArray(step.sprite)
                 ? step.sprite
-                : [step.sprite];
+                : step.sprite ? [step.sprite] : [];
 
             for (const sprite of sprites) {
 
@@ -949,10 +980,10 @@ const MarlenBrando = {
                 await this.Objects.showSprite('miroir', 3, 74, 22);
             }
             if (step.id == "HEPETT-serveur-ascenseur-1-victoire") {
-            this.currentGame.HEPETTAccess2 = true
+                this.currentGame.HEPETTAccess2 = true
             }
             if (step.id == "HEPETT-tigre-ascenseur-0-victoire") {
-            this.currentGame.HEPETTAccess1 = true
+                this.currentGame.HEPETTAccess1 = true
             }
         }
         if (step.id == "m2-30" && !this.currentGame.hasBag) {
@@ -998,6 +1029,10 @@ const MarlenBrando = {
 
             this.Coverage.calculateCoverage();
             this.Coverage.showDebug();
+        }
+
+        if (step.spriteMove) {
+            await this.Objects.animateSpriteMove(step.spriteMove);
         }
     },
     createZone: function (id, clickZone) {
@@ -1074,30 +1109,38 @@ const MarlenBrando = {
         requestAnimationFrame(update);
     },
     resizeTextLabel: function () {
+
         const img = this.imageEl;
         if (!img) return;
 
         const baseHeight = 900;
-
 
         const h = img.clientHeight;
         if (!h) return;
 
         const scale = h / baseHeight;
 
-        document.querySelectorAll('.text-label:not(.text-number)').forEach(el => {
-            const baseFontPx = 22;
-            const size = baseFontPx * scale;
-            el.style.fontSize = size + 'px';
-        });
+        document.querySelectorAll('.text-label:not(.text-number)')
+            .forEach(el => {
+                const baseFontPx = 22;
+                el.style.fontSize = `${baseFontPx * scale}px`;
+            });
 
-        document.querySelectorAll('.text-label.text-number').forEach(el => {
-            const baseFontPx = 78;
-            const size = baseFontPx * scale;
-            el.style.fontSize = size + 'px';
-        });
+        document.querySelectorAll('.text-label.text-number')
+            .forEach(el => {
+                const baseFontPx = 78;
+                el.style.fontSize = `${baseFontPx * scale}px`;
+            });
+
+        // Redimensionnement de la police du champ de texte
+        const input = document.getElementById('mdp-input');
+
+        if (input?.dataset.fontSize) {
+            input.style.fontSize =
+                `${Number(input.dataset.fontSize) * scale}px`;
+        }
     },
-    
+
     removeElementsFromPreviousStep: function () {
         if (this.adminMode) {
             this.Objects.removeSprites('miroir');
@@ -1185,9 +1228,62 @@ const MarlenBrando = {
 
         if (boutonFinLavage) {
             boutonFinLavage.remove();
-}
+        }
     },
+    showStepInput: function (config) {
 
+        // Compatibilité avec onInput: true
+        if (config === true) {
+            config = {};
+        }
+
+        const group = document.querySelector('.input-group');
+        const input = document.getElementById('mdp-input');
+        const pos = config.pos ?? {};
+
+        input.value = "";
+
+        input.readOnly = config.readOnly ?? false;
+
+        if (config.maxLength != null) {
+            input.maxLength = config.maxLength;
+        } else {
+            input.removeAttribute("maxlength");
+        }
+
+        input.placeholder =
+            config.placeholder ?? "Écris le mot magique ici ...";
+
+        Object.assign(group.style, {
+            left: pos.left != null ? `${pos.left}%` : "",
+            top: pos.top != null ? `${pos.top}%` : "",
+            width: pos.width != null ? `${pos.width}%` : "",
+            height: pos.height != null ? `${pos.height}%` : "",
+            transform: pos.left != null ? "none" : "",
+            backgroundColor: config.backgroundColor ?? "",
+            zIndex: "140"
+        });
+
+        Object.assign(input.style, {
+            color: config.color ?? "",
+            textAlign: config.textAlign ?? "",
+            height: pos.height != null ? "100%" : "",
+            boxSizing: "border-box",
+            fontSize: "",
+            fontFamily: config.fontFamily ?? "",
+            fontWeight: config.fontWeight ?? ""
+        });
+
+        if (config.fontSize != null) {
+            input.dataset.fontSize = config.fontSize;
+        } else {
+            delete input.dataset.fontSize;
+        }
+
+        group.classList.add('visible');
+
+        this.resizeTextLabel();
+    },
     initClickMove: async function (config) {
 
         const totalClicks = config.clicks ?? 100;
@@ -1451,9 +1547,9 @@ const MarlenBrando = {
         updateCountdown();
         this.intervalId = setInterval(updateCountdown, 1000);
     },
-        
-    
-    
+
+
+
     startLaveLingeCountDown: async function () {
         let remainingTime_s;
 
@@ -1698,7 +1794,10 @@ const MarlenBrando = {
         const src = `media/audio/${file}`;
         const audio = this.audioEl(currentId);
 
-        if (!audio || audio.src.endsWith(src)) {
+        if (!audio) return;
+
+        // Ne pas relancer une ambiance déjà en cours de lecture
+        if (prefix === "bg-sound" && audio.src.endsWith(file) && !audio.paused && !audio.ended) {
             return;
         }
 
@@ -2098,9 +2197,9 @@ const MarlenBrando = {
                 'type': 'arrow',
                 'pos': {
                     'left': 73,
-                    'top': 89,
-                    'width': 24,
-                    'height': 10
+                    'top': 89.5,
+                    'width': 22.5,
+                    'height': 9
                 }
             }]
         }, {
@@ -2159,7 +2258,7 @@ const MarlenBrando = {
         'game-over': [
             {
                 id: "game-over",
-                img: "histoire1/Game over.png",
+                img: "common/Game over.png",
                 sound: "Game_over.mp3",
                 video: "chargement.mp4",
                 playbackRate: 0.1,
@@ -2169,7 +2268,7 @@ const MarlenBrando = {
                 clickZones: []
             }, {
                 id: "oubliettes",
-                img: "histoire1/Oubliettes.png",
+                img: "common/Oubliettes.png",
                 sound: "Oubliettes.mp3",
                 clickZones: [{
                     'toStep': "game-over",
@@ -2624,7 +2723,7 @@ const MarlenBrando = {
                     'height': 18
                 }
             }, {
-                'toStep': "rien",
+                'toStep': null,
                 'type': 'square',
                 'pos': {
                     'left': 33.5,
