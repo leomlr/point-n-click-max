@@ -10,10 +10,10 @@ MarlenBrando.Snake = {
 
   grid: 90,
   columns: 12,
-  rows: 19,
+  rows: 18,
 
   headerHeight: 130,
-  scoreHeight: 80,
+  scoreHeight: 170,
 
   // IMAGES
   wafflesnake: null,
@@ -337,44 +337,45 @@ MarlenBrando.Snake = {
 
     const context = this.context;
 
-    context.fillStyle = '#181818';
-
-    context.fillRect(
-      0,
-      this.headerHeight + this.gameHeight,
-      this.canvas.width,
-      this.scoreHeight
-    );
+    const scoreTop = this.headerHeight + this.gameHeight;
 
     context.strokeStyle = 'white';
     context.lineWidth = 2;
 
     context.beginPath();
 
-    context.moveTo(
-      0,
-      this.headerHeight + this.gameHeight
-    );
+    context.moveTo(0, scoreTop);
 
     context.lineTo(
       this.canvas.width,
-      this.headerHeight + this.gameHeight
+      scoreTop
     );
 
     context.stroke();
 
-    context.fillStyle = 'white';
-    context.font = 'bold 70px Latin Modern Mono Caps';
-    context.textAlign = 'left';
-    context.textBaseline = 'middle';
+  context.fillStyle = 'white';
+  context.textAlign = 'right';
+  context.textBaseline = 'middle';
 
-    context.fillText(
-      'SCORE : ' + this.score + '     MEILLEUR : ' + MarlenBrando.currentGame.snakeMaxScore,
-      20,
-      this.headerHeight + this.gameHeight + this.scoreHeight / 2
-    );
+  // SCORE ACTUEL : GRANDE TAILLE
+  context.font = 'bold 80px Latin Modern Mono Caps';
 
-    context.textBaseline = 'alphabetic';
+  context.fillText(
+    'SCORE : ' + this.score,
+    this.canvas.width - 20,
+    scoreTop + 50
+  );
+
+  // MEILLEUR SCORE : PETITE TAILLE
+  context.font = 'bold 50px Latin Modern Mono Caps';
+
+  context.fillText(
+    'MEILLEUR SCORE: ' + MarlenBrando.currentGame.snakeMaxScore,
+    this.canvas.width - 20,
+    scoreTop + 125
+  );
+
+  context.textBaseline = 'alphabetic';
   },
 
 

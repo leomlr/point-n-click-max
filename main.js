@@ -39,8 +39,13 @@ const MarlenBrando = {
     },
     MAX_CATA: 64,
     MDP: 'U0xJUFZPVVBMQUk=',
+    ascenseur0name: 'Émanslipation',
+    ascenseur1name: 'Isildur Caillera',
     _fadeInRaf: {},
     _fadeOutRaf: {},
+    rotationAnimations: {},
+    rotationSpeeds: {},
+    currentRotatingSprites: [],
     sleep_ms: (ms) => new Promise(resolve => setTimeout(resolve, ms)),
     init: async function () {
 
@@ -167,18 +172,73 @@ const MarlenBrando = {
         }
     },
     resetGame: function () {
-        delete this.currentGame.playerWin;
-        delete this.currentGame.remainingTime;
-        delete this.currentGame.milleniumRightCollected;
-        delete this.currentGame.milleniumLeftCollected;
-        this.currentGame.catapultes = 0;
-        this.currentGame.tickets = 0;
-        this.currentGame.discovery = ['start-1'];
-        this.currentGame.deads = 0;
-        this.currentGame.deads2 = 0;
-        this.currentGame.hasBag = false;
-        this.currentGame.electricianUnlocked = false;
-        this.currentGame.trappeUnlocked = false;
+
+        // Déterminer l'histoire depuis laquelle le reset est effectué
+        const adventure = this.currentGame.path === "HEPETT"
+            ? "2"
+            : "1";
+
+        const startStep = adventure === "2"
+            ? "village-1"
+            : "start-1";
+
+        const startPath = adventure === "2"
+            ? "village"
+            : "starter";
+
+        // Conserver uniquement l'historique précédent
+        const history = [...(this.currentGame.history ?? [])];
+
+        // Ajouter le retour au village de Noël
+        history.push({
+            path: startPath,
+            stepId: startStep
+        });
+
+        // Créer une sauvegarde entièrement neuve
+        const newGame = {
+            history: history,
+            stepId: startStep,
+            path: startPath,
+            player: null,
+
+            level: {
+                stepId: startStep,
+                path: startPath
+            },
+
+            discovery: [startStep],
+            catapultes: 0,
+            tickets: 0,
+            deads: 0,
+            deads2: 0,
+            snakeMaxScore: 0,
+
+            hasBag: false,
+            bagContent: null,
+            draggableObjects: {},
+
+            electricianUnlocked: false,
+            trappeUnlocked: false,
+            HEPETTAccess1: false,
+            HEPETTAccess2: false
+        };
+
+        // Remplacer intégralement l'ancienne sauvegarde
+        localStorage.setItem(
+            "currentGame",
+            JSON.stringify(newGame)
+        );
+
+        // Actualiser l'histoire dans l'URL
+        const url = new URL(window.location.href);
+
+        url.searchParams.set("adventure", adventure);
+
+        window.history.replaceState(window.history.state, "", url.href);
+
+        // Recharger entièrement le moteur du jeu
+        window.location.reload();
     },
     isThrowStep: (id) => ["page-suspens", "page-suspens-bis", "continuer-plus-haut", "m-104", "m-192", "m-187"].includes(id),
     getFollowingSteps: function (toStepId) {
@@ -339,6 +399,58 @@ const MarlenBrando = {
                 return;
             }
 
+            // Gestion de la vitesse de rotation
+            // Accélérer la rotation
+            // Accélérer tous les sprites en rotation
+            // Accélérer les sprites tournants
+            // Accélérer les sprites tournants
+            if (clickZone.accelerateRotation) {
+
+                this.currentRotatingSprites.forEach(id => {
+
+                    const speed = this.rotationSpeeds[id];
+
+                    //console.log("Vitesse avant accélération :", id, speed);
+
+                    if (speed !== undefined) {
+
+                        this.changeRotationSpeed(id, 1.25);
+
+                        // Calculer la vitesse après accélération
+                        const newSpeed = speed * 1.25;
+
+                        //console.log("Nouvelle vitesse :", newSpeed);
+
+                        if (newSpeed > 1500) {
+                            this.currentGame.lavelingeTooFast = true;
+                        }
+                    }
+                });
+
+                if (this.currentGame.lavelingeTooFast) {
+                    return this.applyStep("HEPETT-lave-linge-trop-rapide");
+                }
+
+                return;
+            }
+
+            // Ralentir les sprites tournants
+            if (clickZone.slowRotation) {
+
+                this.currentRotatingSprites.forEach(id => {
+
+                    const speed = this.rotationSpeeds[id];
+
+                    //console.log("Ralentissement :", id, speed);
+
+                    if (speed !== undefined) {
+                        this.changeRotationSpeed(id, 0.8);
+                    }
+                });
+
+                return;
+            }
+
             if (clickZone.resetSudoku) {
                 this.Sudoku.resetGrid();
                 return;
@@ -383,7 +495,29 @@ const MarlenBrando = {
             }
 
             if (clickZone.toStepCondition) {
+
+                // Actualiser le contenu du lave-linge au moment du clic
+                if (this.currentGame.stepId === "HEPETT-porte-salle-des-machines") {
+
+                    const occupant = Object.entries(
+                        this.currentGame.draggableObjects ?? {}
+                    ).find(([objectId, data]) =>
+                        data.stepId === this.currentGame.stepId &&
+                        data.receptacleId === "lave-linge" &&
+                        !data.consumed &&
+                        !data.inBag
+                    );
+
+                    this.currentGame.lavelingeContent = occupant?.[1]?.type ?? null;
+
+                    this.currentGame.laveLingeVide = !this.currentGame.lavelingeContent;
+
+                    //console.log("Contenu :", this.currentGame.lavelingeContent);
+                    //console.log("Lave-linge vide :", this.currentGame.laveLingeVide);
+                }
+
                 clickZone.toStep = clickZone.toStepCondition(this.currentGame);
+
                 if (clickZone.blockIfNull && clickZone.toStep === null) {
                     return;
                 }
@@ -417,6 +551,32 @@ const MarlenBrando = {
                 } else {
                     return false;
                 }
+            }
+
+            if (clickZone.testInput) {
+
+                const input = document.getElementById("mdp-input");
+                const config = clickZone.testInput;
+
+                if (!input?.value.trim()) return;
+
+                const normalize = value => String(value)
+                    .trim()
+                    .toLowerCase()
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .replace(/\s+/g, " ");
+
+                const correct =
+                    normalize(input.value) === normalize(config.answer);
+
+                return await this.applyStep(
+                    correct
+                        ? config.correct.toStep
+                        : config.incorrect.toStep,
+                    clickZone.isBack,
+                    followingSteps
+                );
             }
 
             // add time to machine construction
@@ -506,6 +666,21 @@ const MarlenBrando = {
                 followingSteps = this.getFollowingSteps(toStepId);
             }
 
+            // Configurer le temps du programme du lave-linge
+            if (
+                this.currentGame.stepId === "HEPETT-lave-linge-choisir-programme" &&
+                clickZone.timer
+            ) {
+                this.currentGame.laveLingeDuration = clickZone.timer;
+
+                this.currentGame.laveLingeEndTime =
+                    Date.now() + clickZone.timer * 1000;
+
+                this.currentGame.laveLingeRemainingTime = clickZone.timer;
+
+                this.saveGameInLS();
+            }
+
             if (clickZone.setFlag) {
                 this.currentGame[clickZone.setFlag] = true;
             }
@@ -578,6 +753,14 @@ const MarlenBrando = {
         if (id == "fabrique-de-catapultes") {
             document.querySelector('#catapultes-container').style.display = 'block';
         }
+        if (id === "HEPETT-porte-salle-des-machines") {
+            this.currentGame.lavelingeContent = null;
+            this.currentGame.laveLingeVide = !this.currentGame.lavelingeContent;
+        }
+        if (id === "HEPETT-lave-linge-en-marche") {
+            this.currentGame.lavelingeTooFast = false;
+        }
+
         this.removeElementsFromPreviousStep();
         // get step by id
         let step;
@@ -664,6 +847,7 @@ const MarlenBrando = {
         if (step.onInput) {
             this.showStepInput(step.onInput);
         }
+
         // Manage game history
         if (!isBack) {
             const currentStep = {
@@ -717,54 +901,97 @@ const MarlenBrando = {
             document.getElementById("stats-BG").innerHTML = stats;
             this.currentGame.playerWin = true;
         }
-        const sprites = Array.isArray(step.sprite)
-            ? step.sprite
-            : step.sprite ? [step.sprite] : [];
 
-        for (const sprite of sprites) {
+        // Démarrer le timer du lave-linge
+        if (step.id === "HEPETT-lave-linge-en-marche") {
+            this.startLaveLingeCountDown();
+        }
 
-            if (!sprite.id) continue;
+        // Affichage des sprites
+        if (step.sprite) {
 
-            if (
-                sprite.condition &&
-                !sprite.condition(this.currentGame)
-            ) {
-                continue;
+            // Accepter aussi bien un objet unique qu'un tableau
+            const sprites = Array.isArray(step.sprite)
+                ? step.sprite
+                : step.sprite ? [step.sprite] : [];
+
+            for (const sprite of sprites) {
+
+                // Vérifier la condition individuelle
+                if (
+                    !sprite.condition ||
+                    sprite.condition(this.currentGame)
+                ) {
+                    const imageId = sprite.id === "lavelingeContent"
+                        ? this.currentGame.lavelingeContent
+                        : sprite.id;
+
+                    if (!imageId) {
+                        console.error("Aucun objet dans le lave-linge !");
+                        continue;
+                    }
+
+                    await this.Objects.showSprite(
+                        imageId,
+                        sprite.left,
+                        sprite.top,
+                        sprite.width
+                    );
+                }
             }
+        }
+        if (step.rotatingSprites) {
 
-            await this.Objects.showSprite(
-                sprite.id,
-                sprite.left,
-                sprite.top,
-                sprite.width
-            );
+            this.currentRotatingSprites = [];
+
+            for (const config of step.rotatingSprites) {
+
+                const imageId = config.id === "lavelingeContent"
+                    ? this.currentGame.lavelingeContent
+                    : config.id;
+
+                if (!imageId) {
+                    console.error("Aucun objet dans le lave-linge !");
+                    continue;
+                }
+
+                const sprite = await this.Objects.showSprite(
+                    imageId,
+                    config.left,
+                    config.top,
+                    config.width ?? 15
+                );
+
+                if (!sprite) {
+                    console.error("Impossible d'afficher le sprite :", imageId);
+                    continue;
+                }
+
+                this.currentRotatingSprites.push(imageId);
+
+                this.startSpriteRotation(
+                    sprite,
+                    config.speed ?? 180
+                );
+            }
+        }
+        if (step.id === "statistiques" && ["SLPPE", "HEPETT"].includes(this.currentGame.path)) {
+            this.showStatistics();
         }
         if (this.currentGame.path == 'SLPPE') {
-            if (step.id == "statistiques") {
-                document.getElementById("SLPPE-stats-game-over").style.display = 'block';
-                document.getElementById("SLPPE-stats-percent").style.display = 'block';
-                document.getElementById("SLPPE-stats-game-over").innerHTML = this.currentGame.deads;
-                document.getElementById("SLPPE-stats-percent").innerHTML = this.discoveryPercent + " %";
-            }
             if (["non-sincere-2", "SLPPE-premium-ticket"].includes(step.id)) {
                 this.currentGame.tickets += 1;
             }
             if (step.id == "piscine-1") {
                 this.currentGame.tickets -= 1;
             }
-            if (this.adminMode && step.id == "SLPPE-corridor") {
-                await this.Objects.showSprite('miroir', 74, 40, 22);
-            }
         }
         if (this.currentGame.path == 'HEPETT') {
-            if (step.id == "statistiques") {
-                document.getElementById("HEPETT-stats-game-over").style.display = 'block';
-                document.getElementById("HEPETT-stats-percent").style.display = 'block';
-                document.getElementById("HEPETT-stats-game-over").innerHTML = this.currentGame.deads2;
-                document.getElementById("HEPETT-stats-percent").innerHTML = this.discoveryPercent2 + " %";
+            if (step.id == "HEPETT-serveur-ascenseur-1-victoire") {
+                this.currentGame.HEPETTAccess2 = true
             }
-            if (this.adminMode && step.id == "HEPETT-corridor") {
-                await this.Objects.showSprite('miroir', 3, 74, 22);
+            if (step.id == "HEPETT-tigre-ascenseur-0-victoire") {
+                this.currentGame.HEPETTAccess1 = true
             }
         }
         if (step.id == "m2-30" && !this.currentGame.hasBag) {
@@ -889,6 +1116,34 @@ const MarlenBrando = {
 
         requestAnimationFrame(update);
     },
+    showStatistics: function () {
+
+        const path = this.currentGame.path;
+
+        const isAdventure2 = path === "HEPETT";
+
+        const deads = isAdventure2
+            ? this.currentGame.deads2
+            : this.currentGame.deads;
+
+        const percent = isAdventure2
+            ? this.discoveryPercent2
+            : this.discoveryPercent;
+
+        const deadsEl = document.getElementById(
+            `${path}-stats-game-over`
+        );
+
+        const percentEl = document.getElementById(
+            `${path}-stats-percent`
+        );
+
+        deadsEl.style.display = "block";
+        percentEl.style.display = "block";
+
+        deadsEl.textContent = deads;
+        percentEl.textContent = `${percent} %`;
+    },
     resizeTextLabel: function () {
 
         const img = this.imageEl;
@@ -916,16 +1171,24 @@ const MarlenBrando = {
         // Redimensionnement de la police du champ de texte
         const input = document.getElementById('mdp-input');
 
-        if (input?.dataset.fontSize) {
-            input.style.fontSize =
-                `${Number(input.dataset.fontSize) * scale}px`;
+        if (input) {
+
+            const fontSize = input.dataset.fontSize
+                ? `${Number(input.dataset.fontSize) * scale}px`
+                : "";
+
+            input.style.fontSize = fontSize;
+
+            document.querySelector('.input-group')
+                .style.fontSize = fontSize;
         }
     },
-    removeElementsFromPreviousStep: function () {
-        if (this.adminMode) {
-            this.Objects.removeSprites('miroir');
-        }
 
+    removeElementsFromPreviousStep: function () {
+        Object.keys(this.rotationAnimations).forEach(id => {
+            this.stopSpriteRotation(id);
+        });
+        this.currentRotatingSprites = [];
         this.Objects.removeSprites('draggable');
         this.Objects.removeSprites('bag');
         this.Objects.removeReceptacles();
@@ -958,8 +1221,18 @@ const MarlenBrando = {
         document.querySelector('.chrono-wrapper')
             .classList.remove('visible');
 
-        document.querySelector('.input-group')
-            .classList.remove('visible');
+        document.querySelector('.chrono-wrapper')
+            .classList.remove('chrono-lave-linge');
+
+        const inputGroup = document.querySelector('.input-group');
+
+        inputGroup.classList.remove(
+            'visible',
+            'wrap-placeholder',
+            'square'
+        );
+
+        delete inputGroup.dataset.placeholder;
 
         document.getElementById("mdp-input").value = "";
 
@@ -979,10 +1252,25 @@ const MarlenBrando = {
 
         document.getElementById("HEPETT-stats-game-over").style.display = "none";
         document.getElementById("HEPETT-stats-percent").style.display = "none";
+
+        // Arrêter le timer du lave-linge
+        clearInterval(this.laveLingeInterval);
+        delete this.currentGame.laveLingeEndTime;
+        delete this.currentGame.laveLingeStartTime;
+        delete this.currentGame.laveLingeRemainingTime;
+
+        // Masquer le chrono commun
+        document.querySelector('.chrono-wrapper')
+            .classList.remove('visible');
+
+        const boutonFinLavage = document.getElementById("bouton-fin-lavage");
+
+        if (boutonFinLavage) {
+            boutonFinLavage.remove();
+        }
     },
     showStepInput: function (config) {
 
-        // Compatibilité avec onInput: true
         if (config === true) {
             config = {};
         }
@@ -992,7 +1280,6 @@ const MarlenBrando = {
         const pos = config.pos ?? {};
 
         input.value = "";
-
         input.readOnly = config.readOnly ?? false;
 
         if (config.maxLength != null) {
@@ -1004,11 +1291,26 @@ const MarlenBrando = {
         input.placeholder =
             config.placeholder ?? "Écris le mot magique ici ...";
 
+        group.dataset.placeholder = input.placeholder;
+
+        group.classList.toggle(
+            "wrap-placeholder",
+            config.wrapPlaceholder === true
+        );
+
+        group.classList.toggle(
+            "square",
+            config.square === true
+        );
+
         Object.assign(group.style, {
             left: pos.left != null ? `${pos.left}%` : "",
             top: pos.top != null ? `${pos.top}%` : "",
             width: pos.width != null ? `${pos.width}%` : "",
-            height: pos.height != null ? `${pos.height}%` : "",
+            height: config.square
+                ? "auto"
+                : pos.height != null ? `${pos.height}%` : "",
+            aspectRatio: config.square ? "1 / 1" : "",
             transform: pos.left != null ? "none" : "",
             backgroundColor: config.backgroundColor ?? "",
             zIndex: "140"
@@ -1017,7 +1319,13 @@ const MarlenBrando = {
         Object.assign(input.style, {
             color: config.color ?? "",
             textAlign: config.textAlign ?? "",
-            height: pos.height != null ? "100%" : "",
+            height: config.square || pos['aspect-ratio'] != null
+                ? "auto"
+                : pos.height != null ? `${pos.height}%` : "",
+
+            aspectRatio: config.square
+                ? "1 / 1"
+                : pos['aspect-ratio'] ?? "",
             boxSizing: "border-box",
             fontSize: "",
             fontFamily: config.fontFamily ?? "",
@@ -1253,6 +1561,12 @@ const MarlenBrando = {
         if (!this.currentGame.snakeMaxScore) {
             this.currentGame.snakeMaxScore = 0;
         }
+        if (!this.currentGame.HEPETTAccess1) {
+            this.currentGame.HEPETTAccess1 = false
+        }
+        if (!this.currentGame.HEPETTAccess2) {
+            this.currentGame.HEPETTAccess2 = false
+        }
     },
     startCountDown: async function () {
         let remainingTime_s;
@@ -1291,6 +1605,137 @@ const MarlenBrando = {
         updateCountdown();
         this.intervalId = setInterval(updateCountdown, 1000);
     },
+
+
+
+    startLaveLingeCountDown: async function () {
+        let remainingTime_s;
+
+        // Arrêter un éventuel ancien timer du lave-linge
+        if (this.laveLingeInterval) {
+            delete this.currentGame.laveLingeEndTime;
+            delete this.currentGame.laveLingeStartTime;
+            delete this.currentGame.laveLingeRemainingTime;
+            clearInterval(this.laveLingeInterval);
+            this.laveLingeInterval = null;
+        }
+
+        // Récupérer le compteur existant
+        const countdownEl = document.getElementById("countdown");
+
+        if (!countdownEl) {
+            console.error("Compteur du lave-linge introuvable : #countdown");
+            return;
+        }
+
+        // Afficher le chrono du lave-linge en haut à gauche
+        document.querySelector('.chrono-wrapper')
+            .classList.add('visible', 'chrono-lave-linge');
+
+        // console.log("laveLingeEndTime :", this.currentGame.laveLingeEndTime);
+        // console.log("Date actuelle :", Date.now());
+        // console.log("Durée configurée :", this.currentGame.laveLingeDuration);
+
+        // Reprendre le timer existant si nécessaire
+        if (this.currentGame.laveLingeEndTime) {
+
+            remainingTime_s = Math.max(
+                0,
+                Math.ceil(
+                    (this.currentGame.laveLingeEndTime - Date.now()) / 1000
+                )
+            );
+
+        } else {
+
+            remainingTime_s = this.currentGame.laveLingeDuration || 60;
+
+            this.currentGame.laveLingeEndTime =
+                Date.now() + remainingTime_s * 1000;
+
+            this.currentGame.laveLingeStartTime = Date.now();
+
+            this.saveGameInLS();
+        }
+
+        const updateCountdown = async () => {
+
+            remainingTime_s = Math.max(
+                0,
+                Math.ceil(
+                    (this.currentGame.laveLingeEndTime - Date.now()) / 1000
+                )
+            );
+
+            this.currentGame.laveLingeRemainingTime = remainingTime_s;
+            // Apparition du bouton vert après 30 secondes réellement écoulées
+            if (
+                this.currentGame.laveLingeStartTime &&
+                (Date.now() - this.currentGame.laveLingeStartTime) >= 30000 &&
+                this.currentGame.stepId === "HEPETT-lave-linge-en-marche" &&
+                !document.getElementById("bouton-fin-lavage")
+            ) {
+                await this.Objects.showSprite(
+                    "bouton-fin-lavage",
+                    68,
+                    1.5,
+                    25
+                );
+            }
+            // Format HH:MM:SS ou MM:SS
+            const hours = Math.floor(remainingTime_s / 3600);
+            const minutes = Math.floor((remainingTime_s % 3600) / 60);
+            const seconds = remainingTime_s % 60;
+
+            if (hours > 0) {
+
+                countdownEl.textContent =
+                    String(hours).padStart(2, "0") + ":" +
+                    String(minutes).padStart(2, "0") + ":" +
+                    String(seconds).padStart(2, "0");
+
+            } else {
+
+                countdownEl.textContent =
+                    String(minutes).padStart(2, "0") + ":" +
+                    String(seconds).padStart(2, "0");
+            }
+
+            // Fin du programme
+            if (remainingTime_s <= 0) {
+
+                clearInterval(this.laveLingeInterval);
+                this.laveLingeInterval = null;
+
+                delete this.currentGame.laveLingeEndTime;
+                delete this.currentGame.laveLingeRemainingTime;
+                delete this.currentGame.laveLingeStartTime;
+
+                this.saveGameInLS();
+
+                await this.applyStep(
+                    "HEPETT-lave-linge-fin-programme"
+                );
+
+                return;
+            }
+
+            this.saveGameInLS();
+        };
+
+        // Première actualisation
+        await updateCountdown();
+
+        // Démarrer un seul intervalle
+        if (remainingTime_s > 0) {
+
+            this.laveLingeInterval = setInterval(
+                () => { void updateCountdown(); },
+                1000
+            );
+        }
+    },
+
     playVideo: async function (step) {
         if (!step.loopVideo) {
             this.onEndsVideo[step.id] = async () => {
@@ -1481,6 +1926,67 @@ const MarlenBrando = {
     },
     audioEl: function (id) {
         return document.getElementById(id);
+    },
+    startSpriteRotation: function (sprite, speed = 180) {
+
+        const id = sprite.id;
+
+        this.stopSpriteRotation(id);
+
+        this.rotationSpeeds[id] = speed;
+
+        //console.log("Démarrage rotation :", id, this.rotationSpeeds[id]);
+
+        let rotation = 0;
+        let lastTime = performance.now();
+
+        const animate = (now) => {
+
+            if (!sprite.isConnected) {
+                this.stopSpriteRotation(id);
+                return;
+            }
+
+            const delta = (now - lastTime) / 1000;
+
+            lastTime = now;
+
+            rotation += this.rotationSpeeds[id] * delta;
+
+            sprite.style.transform = `rotate(${rotation}deg)`;
+
+            this.rotationAnimations[id] = requestAnimationFrame(animate);
+        };
+
+        this.rotationAnimations[id] = requestAnimationFrame(animate);
+    },
+
+    stopSpriteRotation: function (id) {
+
+        cancelAnimationFrame(this.rotationAnimations[id]);
+
+        delete this.rotationAnimations[id];
+        delete this.rotationSpeeds[id];
+    },
+
+    changeRotationSpeed: function (id, increment) {
+
+        // console.log("ID :", id);
+        // console.log("Vitesses actuelles :", this.rotationSpeeds);
+
+        const currentSpeed = this.rotationSpeeds[id];
+
+        if (currentSpeed === undefined) {
+            console.warn("Rotation introuvable :", id);
+            return;
+        }
+
+        this.rotationSpeeds[id] = Math.max(
+            0,
+            currentSpeed * increment
+        );
+
+        //console.log("Nouvelle vitesse :", this.rotationSpeeds[id]);
     },
     GamePaths: {
         bouzin: {

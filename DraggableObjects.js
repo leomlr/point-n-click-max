@@ -2100,13 +2100,7 @@ MarlenBrando.Objects = {
             // Supprimer l'objet du DOM
             document.getElementById(id)?.remove();
 
-            if (type === "paille") {
-                data.consumed = true;
-                data.inBag = false;
-                delete objects[id];
-            } else {
-                delete objects[id];
-            }
+            delete objects[id];
         }
 
         // Masquer le réceptacle
@@ -2376,5 +2370,15 @@ const ObjectMedias = {
     'cafetiere': 'cafetiere.png',
     'lave-linge': 'lave-linge.png',
     'frigo': 'frigo.png',
-    'yaourtiere': 'yaourtiere.png'
+    'yaourtiere': 'yaourtiere.png',
+
+    'HEPETT1-porte-oeuvres': 'HEPETT1-porte-oeuvres.png',
+    'HEPETT1-porte-salle-des-machines': 'HEPETT1-porte-salle-des-machines.png',
+    'HEPETT1-serveur-ascenseur': 'HEPETT1-serveur-ascenseur.png',
+    'HEPETT2-porte-credits': 'HEPETT2-porte-credits.png',
+    'HEPETT2-porte-HEPETT-premium': 'HEPETT2-porte-HEPETT-premium.png',
+    'HEPETT2-ascenseur': 'HEPETT2-ascenseur.png',
+    'HEPETT-écriteau': 'HEPETT écriteau.png',
+
+    'bouton-fin-lavage': 'HEPETT-bouton-fin-lavage.png'
 };

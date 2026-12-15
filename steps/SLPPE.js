@@ -42,6 +42,13 @@ MarlenBrando.GamePaths.SLPPE = [
         img: "histoire1/SLPPE corridor.png",
         ambiance: "SLPPE.mp3",
         level: 1,
+        sprite: [{
+            id: 'miroir',
+            left: 74,
+            top: 40,
+            width: 22,
+            condition: () => MarlenBrando.adminMode
+        }],
         clickZones: [{
             'toStep': null,
             'toStepCondition': (currentGame) => currentGame.playerWin ? "SLPPE-victoire" : "SLPPE",

@@ -193,11 +193,9 @@ body {
 }
 
 .clickable-triangle {
-    clip-path: polygon(
-        50% 0%,
-        100% 100%,
-        0% 100%
-    );
+    clip-path: polygon(50% 0%,
+            100% 100%,
+            0% 100%);
 }
 
 .clickable-catatract:hover,
@@ -230,12 +228,14 @@ body {
 
 #countdown {
     color: #7e0000;
-    font-size: 5rem;
+    font-size: 4.5rem;
     font-family: "DejaVu Sans", system-ui, sans-serif;
     font-weight: bold;
 }
 
 /* passowrd input */
+
+/* Champ de saisie générique */
 
 .input-group {
     display: none;
@@ -249,6 +249,8 @@ body {
     background: white;
     z-index: 140;
     box-sizing: border-box;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    font-family: "DejaVu Sans", system-ui, sans-serif;
 }
 
 .input-group.visible {
@@ -263,8 +265,8 @@ body {
     background: transparent;
     border: none;
     outline: none;
-    font-size: clamp(0.9rem, 2vw, 1.2rem);
-    font-family: "DejaVu Sans", system-ui, sans-serif;
+    font-size: inherit;
+    font-family: inherit;
     color: #000000;
     text-align: center;
 }
@@ -276,6 +278,36 @@ body {
 #mdp-input:focus {
     box-shadow: inset 0 0 0 2px rgba(79, 156, 255, 0.6);
 }
+
+/* Champ carré ou placeholder multiligne */
+
+.input-group.square #mdp-input,
+.input-group.wrap-placeholder #mdp-input {
+    position: absolute;
+    inset: 0;
+}
+
+.input-group.wrap-placeholder #mdp-input::placeholder {
+    color: transparent;
+}
+
+.input-group.wrap-placeholder:has(#mdp-input:placeholder-shown)::after {
+    content: attr(data-placeholder);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 8%;
+    box-sizing: border-box;
+    text-align: center;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+    color: #5c5c5c;
+    pointer-events: none;
+}
+
+/* Police du digicode */
 
 @font-face {
     font-family: "Digicode";
@@ -629,6 +661,11 @@ canvas {
     z-index: 3;
 }
 
+@font-face {
+    font-family: Latin Modern Mono Caps;
+    src: url("./fonts/lmmonocaps10-regular.otf");
+}
+
 #snake-score {
     color: #ffffff;
     font-size: 12;
@@ -647,4 +684,12 @@ canvas {
     top: 35%;
     left: 16%;
     width: 65%;
+}
+
+.chrono-wrapper.chrono-lave-linge {
+    position: absolute;
+    top: 17%;
+    left: 23%;
+    right: auto;
+    z-index: 1000;
 }
