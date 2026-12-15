@@ -2100,13 +2100,7 @@ MarlenBrando.Objects = {
             // Supprimer l'objet du DOM
             document.getElementById(id)?.remove();
 
-            if (type === "paille") {
-                data.consumed = true;
-                data.inBag = false;
-                delete objects[id];
-            } else {
-                delete objects[id];
-            }
+            delete objects[id];
         }
 
         // Masquer le réceptacle

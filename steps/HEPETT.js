@@ -9,16 +9,22 @@ MarlenBrando.GamePaths.HEPETT = [
             'width': 18,
             condition: currentGame => currentGame.HEPETTAccess1
         }, {
+            id: 'miroir',
+            left: 51,
+            top: 48,
+            width: 22,
+            condition: () => MarlenBrando.adminMode
+        }, {
             id: 'HEPETT1-porte-salle-des-machines',
-            'left': 45.5,
+            'left': 24.5,
             'top': 44.4,
             'width': 23.5,
             condition: currentGame => currentGame.HEPETTAccess1
         }, {
             id: 'HEPETT1-serveur-ascenseur',
-            'left': 71.5,
+            'left': 76.5,
             'top': 49.5,
-            'width': 28.5,
+            'width': 22.5,
             condition: currentGame => currentGame.HEPETTAccess1
         }, {
             id: 'HEPETT2-porte-credits',
@@ -38,7 +44,8 @@ MarlenBrando.GamePaths.HEPETT = [
             'top': 17.5,
             'width': 23.5,
             condition: currentGame => currentGame.HEPETTAccess2
-        }, {id:'HEPETT-écriteau',
+        }, {
+            id: 'HEPETT-écriteau',
             'left': -8.5,
             'top': 1.5,
             'width': 100,
@@ -51,9 +58,9 @@ MarlenBrando.GamePaths.HEPETT = [
             'path': 'game-over',
             'type': 'arrow',
             'pos': {
-                'left': 2,
-                'top': 90,
-                'width': 23,
+                'left': 3,
+                'top': 87,
+                'width': 20,
                 'height': 8.5,
                 'rotate': 180
             }
@@ -387,7 +394,20 @@ MarlenBrando.GamePaths.HEPETT = [
         id: "HEPETT-tigre-ascenseur-0-enigme",
         img: "histoire2/HEPETT-tigre-ascenseur-0-enigme.png",
         ambiance: "SLPPE.mp3",
-        ascenseur0OnInput: true,
+        onInput: {
+            placeholder: "Écris le nom du tableau ici ...",
+            wrapPlaceholder: true,
+            fontSize: 18,
+            color: "#000000",
+            backgroundColor: "#FFFFFF",
+            textAlign: "center",
+            pos: {
+                left: 64,
+                top: 37,
+                width: 29,
+                'aspect-ratio': 1.8
+            }
+        },
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'oval',
@@ -398,19 +418,20 @@ MarlenBrando.GamePaths.HEPETT = [
                 'height': 10.5
             }
         }, {
-            'testascenseur0name': {
-                'correct': {
-                    'toStep': "HEPETT-tigre-ascenseur-0-victoire"
+            'testInput': {
+                answer: "Émanslipation",
+                correct: {
+                    toStep: "HEPETT-tigre-ascenseur-0-victoire"
                 },
-                'incorrect': {
-                    'toStep': "HEPETT-tigre-ascenseur-0-echec"
+                incorrect: {
+                    toStep: "HEPETT-tigre-ascenseur-0-echec"
                 }
             },
             'type': 'arrow',
             'pos': {
                 'left': 65,
-                'top': 50,
-                'width': 30.5,
+                'top': 50.5,
+                'width': 29.5,
                 'height': 12
             }
         }]
@@ -422,10 +443,10 @@ MarlenBrando.GamePaths.HEPETT = [
             'toStep': "HEPETT-corridor",
             'type': 'arrow',
             'pos': {
-                'left': 61.5,
+                'left': 63.5,
                 'top': 83.5,
-                'width': 31,
-                'height': 10,
+                'width': 29.5,
+                'height': 10.5,
                 'rotate': 180
             }
         }]
@@ -438,9 +459,9 @@ MarlenBrando.GamePaths.HEPETT = [
             'type': 'arrow',
             'pos': {
                 'left': 66.5,
-                'top': 73,
-                'width': 31,
-                'height': 10
+                'top': 72.5,
+                'width': 29.5,
+                'height': 10.5
             }
         }]
     }, {
@@ -452,64 +473,64 @@ MarlenBrando.GamePaths.HEPETT = [
             groups: [{
                 type: "pressoir",
                 count: 1,
-                left: [0,75],
-                top: [60,85],
+                left: [0, 75],
+                top: [60, 85],
                 width: 30,
                 rotation: false
             }, {
                 type: "grille-pain",
                 count: 1,
-                left: [0,75],
-                top: [60,85],
+                left: [0, 75],
+                top: [60, 85],
                 width: 30,
                 rotation: false
             }, {
                 type: "cafetiere",
                 count: 1,
-                left: [0,75],
-                top: [60,85],
+                left: [0, 75],
+                top: [60, 85],
                 width: 30,
                 rotation: false
             }, {
                 type: "raclette",
                 count: 1,
-                left: [0,75],
-                top: [60,85],
+                left: [0, 75],
+                top: [60, 85],
                 width: 30,
                 rotation: false
             }, {
                 type: "yaourtiere",
                 count: 1,
-                left: [0,75],
-                top: [60,85],
+                left: [0, 75],
+                top: [60, 85],
                 width: 30,
                 rotation: false
             }, {
                 type: "autocuiseur",
                 count: 1,
-                left: [0,75],
-                top: [60,85],
+                left: [0, 75],
+                top: [60, 85],
                 width: 30,
                 rotation: false
             }, {
                 type: "four",
                 count: 1,
-                left: [0,75],
-                top: [60,85],
+                left: [0, 75],
+                top: [60, 85],
                 width: 30,
                 rotation: false
             }, {
                 type: "lave-linge",
                 count: 1,
-                left: [0,75],
-                top: [60,85],
+                left: [0, 75],
+                top: [60, 85],
                 width: 30,
                 rotation: false
             }, {
                 type: "frigo",
                 count: 1,
-                left: [0,75],
-                top: [60,85],
+                left: [0, 75],
+                top: [60, 85],
                 width: 30,
                 rotation: false
             }]
@@ -586,13 +607,13 @@ MarlenBrando.GamePaths.HEPETT = [
                 Date.now() - game.laveLingeStartTime >= 30000
         }],
         rotatingSprites: [
-        {
-            id: "lavelingeContent",
-            left: 38,
-            top: 38,
-            width: 20,
-            speed: 180
-        }
+            {
+                id: "lavelingeContent",
+                left: 38,
+                top: 38,
+                width: 20,
+                speed: 180
+            }
         ],
 
         clickZones: [{
@@ -634,7 +655,7 @@ MarlenBrando.GamePaths.HEPETT = [
             'pos': {
                 'left': 69.5,
                 'top': 29,
-                'width': 32,
+                'width': 29,
                 'height': 10
             }
         }]
@@ -709,7 +730,20 @@ MarlenBrando.GamePaths.HEPETT = [
         id: "HEPETT-serveur-ascenseur-1-oui",
         img: "histoire2/HEPETT-serveur-ascenseur-1-oui.png",
         ambiance: "SLPPE.mp3",
-        ascenseur1OnInput: true,
+        onInput: {
+            placeholder: "Écris le nom ici ...",
+            fontSize: 18,
+            fontWeight: "bold",
+            color: "#000000",
+            backgroundColor: "#FFFFFF",
+            textAlign: "center",
+            pos: {
+                left: 60,
+                top: 63,
+                width: 29,
+                'aspect-ratio': 1.8
+            }
+        },
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'oval',
@@ -720,27 +754,41 @@ MarlenBrando.GamePaths.HEPETT = [
                 'height': 10.5
             }
         }, {
-            'testascenseur1name': {
-                'correct': {
-                    'toStep': "HEPETT-serveur-ascenseur-1-victoire"
+            'testInput': {
+                answer: "Isildur Caillera",
+                correct: {
+                    toStep: "HEPETT-serveur-ascenseur-1-victoire"
                 },
-                'incorrect': {
-                    'toStep': "HEPETT-serveur-ascenseur-1-retente"
+                incorrect: {
+                    toStep: "HEPETT-serveur-ascenseur-1-retente"
                 }
             },
             'type': 'arrow',
             'pos': {
                 'left': 61,
-                'top': 78,
-                'width': 34.5,
-                'height': 12
+                'top': 77.5,
+                'width': 33,
+                'height': 13
             }
         }]
     }, {
         id: "HEPETT-serveur-ascenseur-1-retente",
         img: "histoire2/HEPETT-serveur-ascenseur-1-retente.png",
         ambiance: "SLPPE.mp3",
-        ascenseur1OnInput: true,
+        onInput: {
+            placeholder: "Écris le nom ici ...",
+            fontSize: 18,
+            fontWeight: "bold",
+            color: "#000000",
+            backgroundColor: "#FFFFFF",
+            textAlign: "center",
+            pos: {
+                left: 60,
+                top: 63,
+                width: 29,
+                'aspect-ratio': 1.8
+            }
+        },
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'oval',
@@ -751,20 +799,21 @@ MarlenBrando.GamePaths.HEPETT = [
                 'height': 10.5
             }
         }, {
-            'testascenseur1name': {
-                'correct': {
-                    'toStep': "HEPETT-serveur-ascenseur-1-victoire"
+            'testInput': {
+                answer: "Isildur Caillera",
+                correct: {
+                    toStep: "HEPETT-serveur-ascenseur-1-victoire"
                 },
-                'incorrect': {
-                    'toStep': "HEPETT-serveur-ascenseur-1-retente"
+                incorrect: {
+                    toStep: "HEPETT-serveur-ascenseur-1-retente"
                 }
             },
             'type': 'arrow',
             'pos': {
                 'left': 61,
-                'top': 78,
-                'width': 34.5,
-                'height': 12
+                'top': 77.5,
+                'width': 33,
+                'height': 13
             }
         }]
     }, {
@@ -775,10 +824,10 @@ MarlenBrando.GamePaths.HEPETT = [
             'toStep': "HEPETT-corridor",
             'type': 'arrow',
             'pos': {
-                'left': 56.5,
-                'top': 81.5,
-                'width': 36,
-                'height': 14,
+                'left': 57,
+                'top': 82,
+                'width': 32.5,
+                'height': 12.5,
                 'rotate': 0
             }
         }]

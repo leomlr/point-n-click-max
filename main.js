@@ -172,20 +172,73 @@ const MarlenBrando = {
         }
     },
     resetGame: function () {
-        delete this.currentGame.playerWin;
-        delete this.currentGame.remainingTime;
-        delete this.currentGame.milleniumRightCollected;
-        delete this.currentGame.milleniumLeftCollected;
-        delete this.currentGame.HEPETTAccess1;
-        delete this.currentGame.HEPETTAccess2;
-        this.currentGame.catapultes = 0;
-        this.currentGame.tickets = 0;
-        this.currentGame.discovery = ['start-1'];
-        this.currentGame.deads = 0;
-        this.currentGame.deads2 = 0;
-        this.currentGame.hasBag = false;
-        this.currentGame.electricianUnlocked = false;
-        this.currentGame.trappeUnlocked = false;
+
+        // Déterminer l'histoire depuis laquelle le reset est effectué
+        const adventure = this.currentGame.path === "HEPETT"
+            ? "2"
+            : "1";
+
+        const startStep = adventure === "2"
+            ? "village-1"
+            : "start-1";
+
+        const startPath = adventure === "2"
+            ? "village"
+            : "starter";
+
+        // Conserver uniquement l'historique précédent
+        const history = [...(this.currentGame.history ?? [])];
+
+        // Ajouter le retour au village de Noël
+        history.push({
+            path: startPath,
+            stepId: startStep
+        });
+
+        // Créer une sauvegarde entièrement neuve
+        const newGame = {
+            history: history,
+            stepId: startStep,
+            path: startPath,
+            player: null,
+
+            level: {
+                stepId: startStep,
+                path: startPath
+            },
+
+            discovery: [startStep],
+            catapultes: 0,
+            tickets: 0,
+            deads: 0,
+            deads2: 0,
+            snakeMaxScore: 0,
+
+            hasBag: false,
+            bagContent: null,
+            draggableObjects: {},
+
+            electricianUnlocked: false,
+            trappeUnlocked: false,
+            HEPETTAccess1: false,
+            HEPETTAccess2: false
+        };
+
+        // Remplacer intégralement l'ancienne sauvegarde
+        localStorage.setItem(
+            "currentGame",
+            JSON.stringify(newGame)
+        );
+
+        // Actualiser l'histoire dans l'URL
+        const url = new URL(window.location.href);
+
+        url.searchParams.set("adventure", adventure);
+
+        window.history.replaceState(window.history.state, "", url.href);
+
+        // Recharger entièrement le moteur du jeu
+        window.location.reload();
     },
     isThrowStep: (id) => ["page-suspens", "page-suspens-bis", "continuer-plus-haut", "m-104", "m-192", "m-187"].includes(id),
     getFollowingSteps: function (toStepId) {
@@ -357,7 +410,7 @@ const MarlenBrando = {
 
                     const speed = this.rotationSpeeds[id];
 
-                    console.log("Vitesse avant accélération :", id, speed);
+                    //console.log("Vitesse avant accélération :", id, speed);
 
                     if (speed !== undefined) {
 
@@ -366,7 +419,7 @@ const MarlenBrando = {
                         // Calculer la vitesse après accélération
                         const newSpeed = speed * 1.25;
 
-                        console.log("Nouvelle vitesse :", newSpeed);
+                        //console.log("Nouvelle vitesse :", newSpeed);
 
                         if (newSpeed > 1500) {
                             this.currentGame.lavelingeTooFast = true;
@@ -388,7 +441,7 @@ const MarlenBrando = {
 
                     const speed = this.rotationSpeeds[id];
 
-                    console.log("Ralentissement :", id, speed);
+                    //console.log("Ralentissement :", id, speed);
 
                     if (speed !== undefined) {
                         this.changeRotationSpeed(id, 0.8);
@@ -459,8 +512,8 @@ const MarlenBrando = {
 
                     this.currentGame.laveLingeVide = !this.currentGame.lavelingeContent;
 
-                    console.log("Contenu :", this.currentGame.lavelingeContent);
-                    console.log("Lave-linge vide :", this.currentGame.laveLingeVide);
+                    //console.log("Contenu :", this.currentGame.lavelingeContent);
+                    //console.log("Lave-linge vide :", this.currentGame.laveLingeVide);
                 }
 
                 clickZone.toStep = clickZone.toStepCondition(this.currentGame);
@@ -500,52 +553,30 @@ const MarlenBrando = {
                 }
             }
 
-            if (clickZone.testascenseur0name) {
-                const input = document.getElementById("ascenseur-0-name-input");
+            if (clickZone.testInput) {
 
-                if (input.value) {
-                    const inputValue = input.value;
+                const input = document.getElementById("mdp-input");
+                const config = clickZone.testInput;
 
-                    if (inputValue.toLowerCase() == this.ascenseur0name.toLowerCase()) {
-                        return await this.applyStep(
-                            clickZone.testascenseur0name.correct.toStep,
-                            clickZone.isBack,
-                            followingSteps
-                        );
-                    } else {
-                        return await this.applyStep(
-                            clickZone.testascenseur0name.incorrect.toStep,
-                            clickZone.isBack,
-                            followingSteps
-                        );
-                    }
-                } else {
-                    return false;
-                }
-            }
+                if (!input?.value.trim()) return;
 
-            if (clickZone.testascenseur1name) {
-                const input = document.getElementById("ascenseur-1-name-input");
+                const normalize = value => String(value)
+                    .trim()
+                    .toLowerCase()
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .replace(/\s+/g, " ");
 
-                if (input.value) {
-                    const inputValue = input.value;
+                const correct =
+                    normalize(input.value) === normalize(config.answer);
 
-                    if (inputValue.toLowerCase() == this.ascenseur1name.toLowerCase()) {
-                        return await this.applyStep(
-                            clickZone.testascenseur1name.correct.toStep,
-                            clickZone.isBack,
-                            followingSteps
-                        );
-                    } else {
-                        return await this.applyStep(
-                            clickZone.testascenseur1name.incorrect.toStep,
-                            clickZone.isBack,
-                            followingSteps
-                        );
-                    }
-                } else {
-                    return false;
-                }
+                return await this.applyStep(
+                    correct
+                        ? config.correct.toStep
+                        : config.incorrect.toStep,
+                    clickZone.isBack,
+                    followingSteps
+                );
             }
 
             // add time to machine construction
@@ -817,14 +848,6 @@ const MarlenBrando = {
             this.showStepInput(step.onInput);
         }
 
-        if (step.ascenseur0OnInput) {
-            document.querySelector('.ascenseur0input-group').classList.add('visible');
-        }
-
-        if (step.ascenseur1OnInput) {
-            document.querySelector('.ascenseur1input-group').classList.add('visible');
-        }
-
         // Manage game history
         if (!isBack) {
             const currentStep = {
@@ -952,33 +975,18 @@ const MarlenBrando = {
                 );
             }
         }
+        if (step.id === "statistiques" && ["SLPPE", "HEPETT"].includes(this.currentGame.path)) {
+            this.showStatistics();
+        }
         if (this.currentGame.path == 'SLPPE') {
-            if (step.id == "statistiques") {
-                document.getElementById("SLPPE-stats-game-over").style.display = 'block';
-                document.getElementById("SLPPE-stats-percent").style.display = 'block';
-                document.getElementById("SLPPE-stats-game-over").innerHTML = this.currentGame.deads;
-                document.getElementById("SLPPE-stats-percent").innerHTML = this.discoveryPercent + " %";
-            }
             if (["non-sincere-2", "SLPPE-premium-ticket"].includes(step.id)) {
                 this.currentGame.tickets += 1;
             }
             if (step.id == "piscine-1") {
                 this.currentGame.tickets -= 1;
             }
-            if (this.adminMode && step.id == "SLPPE-corridor") {
-                await this.Objects.showSprite('miroir', 74, 40, 22);
-            }
         }
         if (this.currentGame.path == 'HEPETT') {
-            if (step.id == "statistiques") {
-                document.getElementById("HEPETT-stats-game-over").style.display = 'block';
-                document.getElementById("HEPETT-stats-percent").style.display = 'block';
-                document.getElementById("HEPETT-stats-game-over").innerHTML = this.currentGame.deads2;
-                document.getElementById("HEPETT-stats-percent").innerHTML = this.discoveryPercent2 + " %";
-            }
-            if (this.adminMode && step.id == "HEPETT-corridor") {
-                await this.Objects.showSprite('miroir', 3, 74, 22);
-            }
             if (step.id == "HEPETT-serveur-ascenseur-1-victoire") {
                 this.currentGame.HEPETTAccess2 = true
             }
@@ -1108,6 +1116,34 @@ const MarlenBrando = {
 
         requestAnimationFrame(update);
     },
+    showStatistics: function () {
+
+        const path = this.currentGame.path;
+
+        const isAdventure2 = path === "HEPETT";
+
+        const deads = isAdventure2
+            ? this.currentGame.deads2
+            : this.currentGame.deads;
+
+        const percent = isAdventure2
+            ? this.discoveryPercent2
+            : this.discoveryPercent;
+
+        const deadsEl = document.getElementById(
+            `${path}-stats-game-over`
+        );
+
+        const percentEl = document.getElementById(
+            `${path}-stats-percent`
+        );
+
+        deadsEl.style.display = "block";
+        percentEl.style.display = "block";
+
+        deadsEl.textContent = deads;
+        percentEl.textContent = `${percent} %`;
+    },
     resizeTextLabel: function () {
 
         const img = this.imageEl;
@@ -1135,16 +1171,20 @@ const MarlenBrando = {
         // Redimensionnement de la police du champ de texte
         const input = document.getElementById('mdp-input');
 
-        if (input?.dataset.fontSize) {
-            input.style.fontSize =
-                `${Number(input.dataset.fontSize) * scale}px`;
+        if (input) {
+
+            const fontSize = input.dataset.fontSize
+                ? `${Number(input.dataset.fontSize) * scale}px`
+                : "";
+
+            input.style.fontSize = fontSize;
+
+            document.querySelector('.input-group')
+                .style.fontSize = fontSize;
         }
     },
 
     removeElementsFromPreviousStep: function () {
-        if (this.adminMode) {
-            this.Objects.removeSprites('miroir');
-        }
         Object.keys(this.rotationAnimations).forEach(id => {
             this.stopSpriteRotation(id);
         });
@@ -1184,18 +1224,17 @@ const MarlenBrando = {
         document.querySelector('.chrono-wrapper')
             .classList.remove('chrono-lave-linge');
 
-        document.querySelector('.input-group')
-            .classList.remove('visible');
+        const inputGroup = document.querySelector('.input-group');
 
-        document.querySelector('.ascenseur0input-group')
-            .classList.remove('visible');
+        inputGroup.classList.remove(
+            'visible',
+            'wrap-placeholder',
+            'square'
+        );
 
-        document.querySelector('.ascenseur1input-group')
-            .classList.remove('visible');
+        delete inputGroup.dataset.placeholder;
 
         document.getElementById("mdp-input").value = "";
-        document.getElementById("ascenseur-0-name-input").value = "";
-        document.getElementById("ascenseur-1-name-input").value = "";
 
         clearInterval(this.intervalId);
 
@@ -1232,7 +1271,6 @@ const MarlenBrando = {
     },
     showStepInput: function (config) {
 
-        // Compatibilité avec onInput: true
         if (config === true) {
             config = {};
         }
@@ -1242,7 +1280,6 @@ const MarlenBrando = {
         const pos = config.pos ?? {};
 
         input.value = "";
-
         input.readOnly = config.readOnly ?? false;
 
         if (config.maxLength != null) {
@@ -1254,11 +1291,26 @@ const MarlenBrando = {
         input.placeholder =
             config.placeholder ?? "Écris le mot magique ici ...";
 
+        group.dataset.placeholder = input.placeholder;
+
+        group.classList.toggle(
+            "wrap-placeholder",
+            config.wrapPlaceholder === true
+        );
+
+        group.classList.toggle(
+            "square",
+            config.square === true
+        );
+
         Object.assign(group.style, {
             left: pos.left != null ? `${pos.left}%` : "",
             top: pos.top != null ? `${pos.top}%` : "",
             width: pos.width != null ? `${pos.width}%` : "",
-            height: pos.height != null ? `${pos.height}%` : "",
+            height: config.square
+                ? "auto"
+                : pos.height != null ? `${pos.height}%` : "",
+            aspectRatio: config.square ? "1 / 1" : "",
             transform: pos.left != null ? "none" : "",
             backgroundColor: config.backgroundColor ?? "",
             zIndex: "140"
@@ -1267,7 +1319,13 @@ const MarlenBrando = {
         Object.assign(input.style, {
             color: config.color ?? "",
             textAlign: config.textAlign ?? "",
-            height: pos.height != null ? "100%" : "",
+            height: config.square || pos['aspect-ratio'] != null
+                ? "auto"
+                : pos.height != null ? `${pos.height}%` : "",
+
+            aspectRatio: config.square
+                ? "1 / 1"
+                : pos['aspect-ratio'] ?? "",
             boxSizing: "border-box",
             fontSize: "",
             fontFamily: config.fontFamily ?? "",
@@ -1574,9 +1632,9 @@ const MarlenBrando = {
         document.querySelector('.chrono-wrapper')
             .classList.add('visible', 'chrono-lave-linge');
 
-        console.log("laveLingeEndTime :", this.currentGame.laveLingeEndTime);
-        console.log("Date actuelle :", Date.now());
-        console.log("Durée configurée :", this.currentGame.laveLingeDuration);
+        // console.log("laveLingeEndTime :", this.currentGame.laveLingeEndTime);
+        // console.log("Date actuelle :", Date.now());
+        // console.log("Durée configurée :", this.currentGame.laveLingeDuration);
 
         // Reprendre le timer existant si nécessaire
         if (this.currentGame.laveLingeEndTime) {
@@ -1877,7 +1935,7 @@ const MarlenBrando = {
 
         this.rotationSpeeds[id] = speed;
 
-        console.log("Démarrage rotation :", id, this.rotationSpeeds[id]);
+        //console.log("Démarrage rotation :", id, this.rotationSpeeds[id]);
 
         let rotation = 0;
         let lastTime = performance.now();
@@ -1913,8 +1971,8 @@ const MarlenBrando = {
 
     changeRotationSpeed: function (id, increment) {
 
-        console.log("ID :", id);
-        console.log("Vitesses actuelles :", this.rotationSpeeds);
+        // console.log("ID :", id);
+        // console.log("Vitesses actuelles :", this.rotationSpeeds);
 
         const currentSpeed = this.rotationSpeeds[id];
 
@@ -1928,7 +1986,7 @@ const MarlenBrando = {
             currentSpeed * increment
         );
 
-        console.log("Nouvelle vitesse :", this.rotationSpeeds[id]);
+        //console.log("Nouvelle vitesse :", this.rotationSpeeds[id]);
     },
     GamePaths: {
         bouzin: {
