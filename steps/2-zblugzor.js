@@ -682,6 +682,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-126",
         img: "histoire2/126.png",
+        sound: 'fail.mp3',
         clickZones: [{
             'toStep': "game-over",
             'path': 'game-over',
@@ -878,6 +879,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-136",
         img: "histoire2/136.png",
+        ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': 'zz2-141',
             'type': 'arrow',
@@ -891,6 +893,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-141",
         img: "histoire2/141.png",
+        ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': 'zz2-142',
             'type': 'arrow',
@@ -904,6 +907,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-142",
         img: "histoire2/142.png",
+        ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': 'zz2-143',
             'type': 'arrow',
@@ -917,6 +921,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-143",
         img: "histoire2/143.png",
+        ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': 'zz2-144',
             'type': 'arrow',
@@ -930,6 +935,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-144",
         img: "histoire2/144.png",
+        ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': 'zz2-145',
             'type': 'arrow',
@@ -943,6 +949,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-145",
         img: "histoire2/145.png",
+        ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': 'zz2-146',
             'type': 'arrow',
@@ -956,6 +963,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-146",
         img: "histoire2/146.png",
+        ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'path': 'HEPETT',
@@ -979,6 +987,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-147",
         img: "histoire2/147.png",
+        ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': 'zz2-148',
             'type': 'square',
@@ -992,6 +1001,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-148",
         img: "histoire2/148.png",
+        ambiance: "Sous_l'eau.mp3",
         sprite: {
             id: 'bouton-hacker-riviere',
             left: 60,
@@ -1145,6 +1155,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-149",
         img: "histoire2/149.png",
+        ambiance: "Sous_l'eau.mp3",
         draggableObjects: {
             resetOnEnter: false,
             clearOnExit: true,
@@ -1212,6 +1223,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-150",
         img: "histoire2/150.png",
+        ambiance: "Sous_l'eau.mp3",
         draggableObjects: {
             resetOnEnter: false,
             clearOnExit: true
@@ -1319,6 +1331,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-151",
         img: "histoire2/151.png",
+        ambiance: "Sous_l'eau.mp3",
         draggableObjects: {
             resetOnEnter: false,
             clearOnExit: true,
@@ -1415,6 +1428,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-155",
         img: "histoire2/155.png",
+        sound: "Bravo.mp3",
         clickZones: [{
             'toStep': 'zz2-137',
             'type': 'arrow',
@@ -1512,8 +1526,8 @@ MarlenBrando.GamePaths.zblugzor2 = [
         },
 
         draggableObjects: {
-            resetOnEnter: true,
-            clearOnExit: true,
+            resetOnEnter: false,
+            clearOnExit: false,
 
             groups: Array.from({ length: 6 }, (_, row) => {
 
@@ -1533,7 +1547,8 @@ MarlenBrando.GamePaths.zblugzor2 = [
             id: 'millenium-gauche',
             left: 46,
             top: 50,
-            width: 47
+            width: 47,
+            condition: (currentGame) => !currentGame.milleniumLeftCollected
         },
         clickZones: [{
             'toStep': 'zz2-160',
@@ -1566,6 +1581,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
         },
         clickZones: [{
             'toStep': "zz2-162",
+            'toStepCondition': (currentGame) => currentGame.milleniumRightCollected ? "m2-227" : "zz2-162",
             'type': 'arrow',
             'pos': {
                 'left': 73,
