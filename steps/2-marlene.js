@@ -352,6 +352,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-34",
         img: "histoire2/34.png",
+        sound: "alarm.mp3",
         sprite: {
             id: 'bouton-elec-admin',
             'left': 48,
@@ -2566,6 +2567,13 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-200",
         img: "histoire2/200.png",
+        sprite: {
+            id: 'bouton-invoquer-ingredients',
+            left: 26,
+            top: 7,
+            width: 47,
+            condition: () => MarlenBrando.adminMode
+        },
         clickZones: [{
             'toStep': "m2-173",
             'type': 'arrow',
@@ -2575,6 +2583,19 @@ MarlenBrando.GamePaths.marlene2 = [
                 'width': 27,
                 'height': 11,
                 'rotate': 90
+            }
+        }, {
+            'toStep': null,
+            'type': 'oval',
+            'adminOnly': true,
+            'fillReceptacles': {
+                stepId: 'm2-173'
+            },
+            'pos': {
+                'left': 31,
+                'top': 10.5,
+                'width': 36,
+                'height': 13
             }
         }]
     }, {
@@ -2701,6 +2722,7 @@ MarlenBrando.GamePaths.marlene2 = [
         id: "m2-217",
         img: "histoire2/217.png",
         draggableObjects: {
+            consumeReceptaclesFrom: "m2-173",
             spawnOnEnter: {
                 type: 'gaufre',
                 left: 31,
@@ -2712,7 +2734,7 @@ MarlenBrando.GamePaths.marlene2 = [
         onBagDrop: {
             types: ['gaufre'],
             toStep: 'm2-173'
-        },
+        }
     }, {
         id: "m2-174",
         img: "histoire2/174.png",

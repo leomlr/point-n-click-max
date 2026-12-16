@@ -878,6 +878,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-136",
         img: "histoire2/136.png",
+        ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': 'zz2-141',
             'type': 'arrow',
@@ -891,6 +892,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-141",
         img: "histoire2/141.png",
+        ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': 'zz2-142',
             'type': 'arrow',
@@ -904,6 +906,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-142",
         img: "histoire2/142.png",
+        ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': 'zz2-143',
             'type': 'arrow',
@@ -917,6 +920,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-143",
         img: "histoire2/143.png",
+        ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': 'zz2-144',
             'type': 'arrow',
@@ -930,6 +934,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-144",
         img: "histoire2/144.png",
+        ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': 'zz2-145',
             'type': 'arrow',
@@ -943,6 +948,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-145",
         img: "histoire2/145.png",
+        ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': 'zz2-146',
             'type': 'arrow',
@@ -956,6 +962,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-146",
         img: "histoire2/146.png",
+        ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'path': 'HEPETT',
@@ -979,6 +986,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-147",
         img: "histoire2/147.png",
+        ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': 'zz2-148',
             'type': 'square',
@@ -992,6 +1000,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-148",
         img: "histoire2/148.png",
+        ambiance: "Sous_l'eau.mp3",
         sprite: {
             id: 'bouton-hacker-riviere',
             left: 60,
@@ -1145,6 +1154,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-149",
         img: "histoire2/149.png",
+        ambiance: "Sous_l'eau.mp3",
         draggableObjects: {
             resetOnEnter: false,
             clearOnExit: true,
@@ -1212,6 +1222,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-150",
         img: "histoire2/150.png",
+        ambiance: "Sous_l'eau.mp3",
         draggableObjects: {
             resetOnEnter: false,
             clearOnExit: true

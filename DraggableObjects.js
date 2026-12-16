@@ -168,6 +168,10 @@ MarlenBrando.Objects = {
 
             container.appendChild(canvas);
 
+            if (this.applyPendingPlacement(canvas, data)) {
+                MarlenBrando.saveGameInLS();
+            }
+
             sprites.push(canvas);
         }
 
@@ -1634,6 +1638,13 @@ MarlenBrando.Objects = {
 
     prepareStepObjects: function (nextStep) {
 
+        const consumeFrom =
+            nextStep.draggableObjects?.consumeReceptaclesFrom;
+
+        if (consumeFrom) {
+            this.consumeCompletedReceptacles(consumeFrom);
+        }
+
         const previousStepId = this.currentGame.stepId;
 
         // Départ de la pirogue
@@ -2078,6 +2089,34 @@ MarlenBrando.Objects = {
 
         return candidates[0].zone;
     },
+    consumeCompletedReceptacles: function (stepId) {
+
+        const step = MarlenBrando.GamePaths[this.currentGame.path]
+            ?.find(step => step.id === stepId);
+
+        if (!step?.onReceptaclesComplete) return;
+
+        // Vérifier que l'énigme est bien complétée
+        if (!this.checkReceptaclesComplete(step)) return;
+
+        const receptacles = step.onReceptaclesComplete.receptacles;
+
+        for (const [id, data] of Object.entries(
+            this.currentGame.draggableObjects
+        )) {
+
+            if (data.stepId !== stepId) continue;
+            if (data.consumed || data.inBag) continue;
+            if (this.currentGame.bagContent?.id === id) continue;
+            if (!receptacles.includes(data.receptacleId)) continue;
+
+            data.consumed = true;
+
+            delete data.receptacleId;
+
+            document.getElementById(id)?.remove();
+        }
+    },
     removeAllObjectsExceptBag: async function () {
         const bagObjectId = this.currentGame.bagContent?.id;
         const objects = this.currentGame.draggableObjects;
@@ -2309,6 +2348,163 @@ MarlenBrando.Objects = {
 
         return true;
     },
+    fillReceptacles: function (config) {
+
+        const step = MarlenBrando.GamePaths[this.currentGame.path]
+            ?.find(step => step.id === config.stepId);
+
+        const recipe = step?.onReceptaclesComplete;
+
+        if (!recipe?.types || !recipe?.receptacles) return false;
+
+        const objects = this.currentGame.draggableObjects;
+
+        const requiredTypes = [...recipe.types];
+        const freeReceptacles = [...recipe.receptacles];
+
+        const sceneObjects = Object.entries(objects)
+            .filter(([id, data]) =>
+                data.stepId === step.id &&
+                !data.consumed &&
+                !data.inBag &&
+                this.currentGame.bagContent?.id !== id
+            );
+
+        let rejectedCount = 0;
+
+        // 1. Conserver les bons ingrédients déjà placés
+        for (const [id, data] of sceneObjects) {
+
+            if (!recipe.receptacles.includes(data.receptacleId)) {
+                continue;
+            }
+
+            const typeIndex = requiredTypes.indexOf(data.type);
+
+            const receptacleIndex =
+                freeReceptacles.indexOf(data.receptacleId);
+
+            if (typeIndex !== -1 && receptacleIndex !== -1) {
+
+                requiredTypes.splice(typeIndex, 1);
+                freeReceptacles.splice(receptacleIndex, 1);
+
+            } else {
+
+                // Éjecter les intrus et les doublons
+                delete data.receptacleId;
+
+                data.rotation = 0;
+
+                data.pendingPlacement = {
+                    type: "right",
+                    index: rejectedCount++
+                };
+            }
+        }
+
+        // 2. Ajouter les ingrédients manquants
+        for (const type of requiredTypes) {
+
+            const receptacleId = freeReceptacles.shift();
+
+            if (!receptacleId) break;
+
+            // Réutiliser un ingrédient libre dans la scène
+            const existing = Object.entries(objects)
+                .find(([id, data]) =>
+                    data.stepId === step.id &&
+                    data.type === type &&
+                    !data.consumed &&
+                    !data.inBag &&
+                    !data.receptacleId &&
+                    this.currentGame.bagContent?.id !== id
+                );
+
+            const id = existing
+                ? existing[0]
+                : this.createDraggableObject(type, step.id);
+
+            if (!id) continue;
+
+            const data = objects[id];
+
+            data.receptacleId = receptacleId;
+            data.rotation = 0;
+
+            data.pendingPlacement = {
+                type: "receptacle"
+            };
+        }
+
+        MarlenBrando.saveGameInLS();
+
+        return this.checkReceptaclesComplete(step);
+    },
+    applyPendingPlacement: function (element, data) {
+
+        const placement = data.pendingPlacement;
+
+        if (!placement) return false;
+
+        if (placement.type === "receptacle") {
+
+            const zone = [...(this.receptacleZones ?? [])]
+                .find(([config]) =>
+                    config.id === data.receptacleId
+                )?.[1];
+
+            if (!zone) return false;
+
+            this.snapToReceptacle(element, zone);
+
+        } else if (placement.type === "right") {
+
+            const containerRect =
+                element.parentElement.getBoundingClientRect();
+
+            const objectRect =
+                element.getBoundingClientRect();
+
+            if (!containerRect.width || !containerRect.height) {
+                return false;
+            }
+
+            const width =
+                objectRect.width / containerRect.width * 100;
+
+            const height =
+                objectRect.height / containerRect.height * 100;
+
+            // Dernier huitième droit, sans sortir de la scène
+            const left = Math.max(
+                0,
+                Math.min(87.5, 100 - width)
+            );
+
+            // Répartir les objets au-dessus et en dessous du saladier
+            const positions = [75, 5, 25, 80, 0];
+
+            const top = Math.max(
+                0,
+                Math.min(
+                    100 - height,
+                    positions[placement.index % positions.length]
+                )
+            );
+
+            element.style.left = `${left}%`;
+            element.style.top = `${top}%`;
+        }
+
+        // Enregistrer la position définitive
+        data.left = parseFloat(element.style.left);
+        data.top = parseFloat(element.style.top);
+
+        delete data.pendingPlacement;
+
+        return true;
+    },
     randomObjectRotation: function () {
         const orientations = [-60, 0, 60];
         return orientations[
@@ -2345,25 +2541,30 @@ const ObjectMedias = {
     'triangle-iso': 'triangle isocèle.png',
 
     'zblugzor': 'Zblugzor.png',
+    'marlene-tyrolienne': 'Marlène tyrolienne.png',
     'electricien': 'électricien grosse tête.png',
     'tigre': 'tigre2.png',
     'flamingo': 'flamingo.png',
+
     'menthe': 'feuille 1.png',
     'erable': 'feuille 2.png',
-    'sable': 'sable.png',
+
     'millenium-gauche': 'faucon millénium gauche.png',
     'millenium-droit': 'faucon millénium droite.png',
+
     'essuie-glace': 'essuie-glace.png',
+    'sable': 'sable.png',
     'farine': 'Farine.png',
     'beurre': 'beurre1.png',
     'lait': 'lait.png',
-    'bouton-elec-admin': 'bouton_rouge-admin-elec.png',
     'oeuf': 'oeuf.png',
     'oeuf-rigolo': 'oeuf rigolo.png',
     'gaufre': 'gaufre.png',
+
+    'bouton-elec-admin': 'bouton_rouge-admin-elec.png',
     'bouton-pondre-gaufre': 'bouton_rouge-serrure.png',
-    'marlene-tyrolienne': 'Marlène tyrolienne.png',
     'bouton-hacker-riviere': 'bouton_rouge-riviere.png',
+    'bouton-invoquer-ingredients': 'bouton_rouge-invoquer-infredients.png',
 
     'sudoku': 'sudoku.png',
     'pressoir': 'pressoir.png',

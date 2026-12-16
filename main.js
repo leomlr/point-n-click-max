@@ -471,6 +471,17 @@ const MarlenBrando = {
                 }
             }
 
+            if (clickZone.fillReceptacles) {
+
+                if (!this.adminMode) return;
+
+                this.Objects.fillReceptacles(
+                    clickZone.fillReceptacles
+                );
+
+                return;
+            }
+
             if (clickZone.addObject) {
                 await this.Objects.addObject(clickZone);
 
