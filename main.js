@@ -313,6 +313,13 @@ const MarlenBrando = {
             return;
         }
 
+        if (
+            typeof clickZone.condition === "function" &&
+            !clickZone.condition(this.currentGame)
+        ) {
+            return;
+        }
+
         const zone = this.createZone(clickZone.toStep, clickZone);
 
         // Afficher une image dans la zone cliquable
@@ -997,12 +1004,26 @@ const MarlenBrando = {
                 this.currentGame.tickets -= 1;
             }
         }
-        if (this.currentGame.path == 'HEPETT') {
-            if (step.id == "HEPETT-serveur-ascenseur-1-victoire") {
-                this.currentGame.HEPETTAccess2 = true
+        if (this.currentGame.path === 'HEPETT') {
+
+            if (
+                step.id === "HEPETT-tigre-ascenseur-0-victoire" &&
+                !this.currentGame.HEPETTAccess1
+            ) {
+                this.currentGame.HEPETTAccess1 = true;
+                this.currentGame.HEPETTCloud1Pending = true;
+
+                this.saveGameInLS();
             }
-            if (step.id == "HEPETT-tigre-ascenseur-0-victoire") {
-                this.currentGame.HEPETTAccess1 = true
+
+            if (
+                step.id === "HEPETT-serveur-ascenseur-1-victoire" &&
+                !this.currentGame.HEPETTAccess2
+            ) {
+                this.currentGame.HEPETTAccess2 = true;
+                this.currentGame.HEPETTCloud2Pending = true;
+
+                this.saveGameInLS();
             }
         }
         if (step.id == "m2-30" && !this.currentGame.hasBag) {
@@ -1052,6 +1073,10 @@ const MarlenBrando = {
 
         if (step.spriteMove) {
             await this.Objects.animateSpriteMove(step.spriteMove);
+        }
+
+        if (step.id === "HEPETT-corridor") {
+            await this.animateHEPETTClouds(step, followingSteps);
         }
     },
     createZone: function (id, clickZone) {
@@ -1841,6 +1866,82 @@ const MarlenBrando = {
             img.style.top = (row * 12) + "%";
             this.cataEl.appendChild(img);
         });
+    },
+    animateHEPETTClouds: async function (step, followingSteps) {
+
+        const clouds = [{
+            id: "HEPETT-nuage",
+            flag: "HEPETTCloud1Pending"
+        }, {
+            id: "HEPETT-nuage-etage2",
+            flag: "HEPETTCloud2Pending"
+        }];
+
+        // Identifier les clickzones actuellement verrouillées
+        const waitingZones = (step.clickZones ?? []).filter(zone =>
+            typeof zone.condition === "function" &&
+            !zone.condition(this.currentGame)
+        );
+
+        await Promise.all(clouds.map(async config => {
+
+            if (!this.currentGame[config.flag]) return;
+
+            const cloud = document.getElementById(config.id);
+
+            if (!cloud) return;
+
+            this.updateAudioChannel(
+                "Bravo.mp3",
+                "nextShortEl",
+                "short-sound"
+            );
+
+            const animation = cloud.animate([
+                { opacity: 1 },
+                { opacity: 0 }
+            ], {
+                duration: 2500,
+                easing: "ease-in-out",
+                fill: "forwards"
+            });
+
+            try {
+                await animation.finished;
+            } catch {
+                return;
+            }
+
+            // Vérifier que le joueur est toujours dans le corridor
+            if (
+                !cloud.isConnected ||
+                this.currentGame.path !== "HEPETT" ||
+                this.currentGame.stepId !== "HEPETT-corridor"
+            ) {
+                return;
+            }
+
+            cloud.remove();
+
+            delete this.currentGame[config.flag];
+
+            this.saveGameInLS();
+        }));
+
+        if (
+            this.currentGame.path !== "HEPETT" ||
+            this.currentGame.stepId !== "HEPETT-corridor"
+        ) {
+            return;
+        }
+
+        // Activer les clickzones nouvellement accessibles
+        for (const zone of waitingZones) {
+
+            if (zone.condition(this.currentGame)) {
+                this.addClickableZone(zone, followingSteps);
+            }
+        }
     },
     putObjectInBag: async function (type) {
         this.currentGame.draggableObjects[type + "-0"].inBag = true;

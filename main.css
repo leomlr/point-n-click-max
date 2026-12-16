@@ -693,3 +693,9 @@ canvas {
     right: auto;
     z-index: 1000;
 }
+
+.custom-sprite.HEPETT-nuage,
+.custom-sprite.HEPETT-nuage-etage2 {
+    z-index: 135;
+    pointer-events: none !important;
+}

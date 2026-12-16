@@ -2584,6 +2584,8 @@ const ObjectMedias = {
     'HEPETT2-porte-HEPETT-premium': 'HEPETT2-porte-HEPETT-premium.png',
     'HEPETT2-ascenseur': 'HEPETT2-ascenseur.png',
     'HEPETT-écriteau': 'HEPETT écriteau.png',
+    'HEPETT-nuage': 'nuage.png',
+    'HEPETT-nuage-etage2': 'nuage.png',
 
     'bouton-fin-lavage': 'HEPETT-bouton-fin-lavage.png'
 };

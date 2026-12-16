@@ -4,10 +4,9 @@ MarlenBrando.GamePaths.HEPETT = [
         img: "histoire2/HEPETT-corridor-etage-0.png",
         sprite: [{
             id: 'HEPETT1-porte-oeuvres',
-            'left': 2.5,
-            'top': 47.6,
-            'width': 18,
-            condition: currentGame => currentGame.HEPETTAccess1
+            left: 2.5,
+            top: 47.6,
+            width: 18
         }, {
             id: 'miroir',
             left: 51,
@@ -16,40 +15,52 @@ MarlenBrando.GamePaths.HEPETT = [
             condition: () => MarlenBrando.adminMode
         }, {
             id: 'HEPETT1-porte-salle-des-machines',
-            'left': 24.5,
-            'top': 44.4,
-            'width': 23.5,
-            condition: currentGame => currentGame.HEPETTAccess1
+            left: 24.5,
+            top: 44.4,
+            width: 23.5
         }, {
             id: 'HEPETT1-serveur-ascenseur',
-            'left': 76.5,
-            'top': 49.5,
-            'width': 22.5,
-            condition: currentGame => currentGame.HEPETTAccess1
+            left: 76.5,
+            top: 49.5,
+            width: 22.5
         }, {
             id: 'HEPETT2-porte-credits',
-            'left': 4.5,
-            'top': 15,
-            'width': 17.5,
-            condition: currentGame => currentGame.HEPETTAccess2
+            left: 4.5,
+            top: 15,
+            width: 17.5
         }, {
             id: 'HEPETT2-porte-HEPETT-premium',
-            'left': 30.5,
-            'top': 4.5,
-            'width': 41.5,
-            condition: currentGame => currentGame.HEPETTAccess2
+            left: 30.5,
+            top: 4.5,
+            width: 41.5
         }, {
             id: 'HEPETT2-ascenseur',
-            'left': 76,
-            'top': 17.5,
-            'width': 23.5,
-            condition: currentGame => currentGame.HEPETTAccess2
+            left: 76,
+            top: 17.5,
+            width: 23.5
         }, {
             id: 'HEPETT-écriteau',
-            'left': -8.5,
-            'top': 1.5,
-            'width': 100,
-            condition: currentGame => currentGame.HEPETTAccess2
+            left: -8.5,
+            top: 1.5,
+            width: 100
+        },
+
+        // Nuage du premier étage
+        {
+            id: 'HEPETT-nuage',
+            left: -8,
+            top: 40,
+            width: 120,
+            condition: currentGame => !currentGame.HEPETTAccess1 || currentGame.HEPETTCloud1Pending
+        },
+
+        // Nuage du deuxième étage
+        {
+            id: 'HEPETT-nuage-etage2',
+            left: -8,
+            top: 10,
+            width: 120,
+            condition: currentGame => !currentGame.HEPETTAccess2 || currentGame.HEPETTCloud2Pending
         }],
         ambiance: "SLPPE.mp3",
         level: 2,
@@ -64,7 +75,9 @@ MarlenBrando.GamePaths.HEPETT = [
                 'height': 8.5,
                 'rotate': 180
             }
-        }, {
+        },
+        // ETAGE 0 - RDC
+        {
             'toStep': "statistiques",
             'type': 'square',
             'pos': {
@@ -91,41 +104,42 @@ MarlenBrando.GamePaths.HEPETT = [
                 'width': 21,
                 'height': 16
             }
-        }, {
+        },
+        // ETAGE 1
+        {
             'toStep': "oeuvres",
             'type': 'square',
-            'spriteId': 'HEPETT1-porte-oeuvres'
-        }, {
-            'toStep': "HEPETT-serveur-ascenseur-1",
-            'type': 'square',
-            'spriteId': "HEPETT1-serveur-ascenseur"
+            'spriteId': 'HEPETT1-porte-oeuvres',
+            condition: currentGame => currentGame.HEPETTAccess1
         }, {
             'toStep': "HEPETT-porte-salle-des-machines",
             'type': 'square',
-            'spriteId': "HEPETT1-porte-salle-des-machines"
-        }, {
-            'toStep': "credits",
-            'type': 'square',
-            'spriteId': 'HEPETT2-porte-credits'
-        }, {
-            'toStep': "HEPETT-porte-HEPETT-premium",
-            'type': 'square',
-            'spriteId': 'HEPETT2-porte-HEPETT-premium'
-        }, {
-            'toStep': "sudoku",
-            'type': 'square',
-            'pos': {
-                'left': 79,
-                'top': 20,
-                'width': 16,
-                'height': 13
-            }
+            'spriteId': "HEPETT1-porte-salle-des-machines",
+            condition: currentGame => currentGame.HEPETTAccess1
         }, {
             'toStep': "SLPPE-corridor",
             'path': 'SLPPE',
             'type': 'oval',
-            'spriteId': 'miroir'
-        }]
+            'spriteId': 'miroir',
+            condition: currentGame => currentGame.HEPETTAccess1
+        }, {
+            'toStep': "HEPETT-serveur-ascenseur-1",
+            'type': 'square',
+            'spriteId': "HEPETT1-serveur-ascenseur",
+            condition: currentGame => currentGame.HEPETTAccess1
+        },
+        // ETAGE 2
+        {
+            'toStep': "credits",
+            'type': 'square',
+            'spriteId': 'HEPETT2-porte-credits',
+            condition: currentGame => currentGame.HEPETTAccess2
+        }, {
+            'toStep': "HEPETT-porte-HEPETT-premium",
+            'type': 'square',
+            'spriteId': 'HEPETT2-porte-HEPETT-premium',
+            condition: currentGame => currentGame.HEPETTAccess2
+        },]
     }, {
         id: "sudoku",
         img: "histoire2/mur-sudoku.png",
@@ -284,6 +298,16 @@ MarlenBrando.GamePaths.HEPETT = [
                 'top': 74.5,
                 'width': 18,
                 'height': 5.8
+            }
+        }, {
+            'toStep': "sudoku",
+            'type': 'square',
+            'img': 'sudoku',
+            'pos': {
+                'left': 7,
+                'top': 70,
+                'width': 11,
+                'aspect-ratio': 1.7
             }
         }, {
             'toStep': "HEPETT-corridor",
