@@ -682,6 +682,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-126",
         img: "histoire2/126.png",
+        sound: 'fail.mp3',
         clickZones: [{
             'toStep': "game-over",
             'path': 'game-over',
@@ -1330,6 +1331,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-151",
         img: "histoire2/151.png",
+        ambiance: "Sous_l'eau.mp3",
         draggableObjects: {
             resetOnEnter: false,
             clearOnExit: true,
@@ -1426,6 +1428,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-155",
         img: "histoire2/155.png",
+        sound: "Bravo.mp3",
         clickZones: [{
             'toStep': 'zz2-137',
             'type': 'arrow',
@@ -1523,8 +1526,8 @@ MarlenBrando.GamePaths.zblugzor2 = [
         },
 
         draggableObjects: {
-            resetOnEnter: true,
-            clearOnExit: true,
+            resetOnEnter: false,
+            clearOnExit: false,
 
             groups: Array.from({ length: 6 }, (_, row) => {
 
@@ -1544,7 +1547,8 @@ MarlenBrando.GamePaths.zblugzor2 = [
             id: 'millenium-gauche',
             left: 46,
             top: 50,
-            width: 47
+            width: 47,
+            condition: (currentGame) => !currentGame.milleniumLeftCollected
         },
         clickZones: [{
             'toStep': 'zz2-160',
@@ -1577,6 +1581,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
         },
         clickZones: [{
             'toStep': "zz2-162",
+            'toStepCondition': (currentGame) => currentGame.milleniumRightCollected ? "m2-227" : "zz2-162",
             'type': 'arrow',
             'pos': {
                 'left': 73,

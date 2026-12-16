@@ -1,5 +1,8 @@
 MarlenBrando.Objects = {
     DEFAULT_OBJ_SIZE: 32,
+    NO_ROTATION_TYPES: [
+        'millenium-droit',
+    ],
     init: function (currentGame, adminMode) {
         this.currentGame = currentGame;
         this.adminMode = adminMode;
@@ -159,6 +162,9 @@ MarlenBrando.Objects = {
 
             canvas.style.top = `${data.top}%`;
             canvas.style.left = `${data.left}%`;
+            if (this.NO_ROTATION_TYPES.includes(type)) {
+                data.rotation = 0;
+            }
             canvas.style.transform = `rotate(${data.rotation ?? 0}deg)`;
             if (data.width !== undefined && data.width !== null) {
                 canvas.style.width = `${data.width}%`;
@@ -687,8 +693,44 @@ MarlenBrando.Objects = {
 
             initialStyle = element.style.cssText;
 
-            startedInBag =
-                this.currentGame.bagContent?.id === element.id;
+            startedInBag = this.currentGame.bagContent?.id === element.id;
+
+            const data = this.currentGame.draggableObjects?.[element.id];
+
+            if (startedInBag && data?.type === "millenium-droit") {
+
+                // Mémoriser la position relative du pointeur
+                const oldRect = element.getBoundingClientRect();
+
+                const anchorX = oldRect.width
+                    ? (e.clientX - oldRect.left) / oldRect.width
+                    : 0.5;
+
+                const anchorY = oldRect.height
+                    ? (e.clientY - oldRect.top) / oldRect.height
+                    : 0.5;
+
+                // Restaurer la taille normale
+                element.style.width =
+                    `${data.width ?? this.DEFAULT_OBJ_SIZE}%`;
+
+                element.style.removeProperty("height");
+                element.style.removeProperty("object-fit");
+
+                element.classList.remove("in-bag");
+
+                // Repositionner l'objet pour éviter un saut visuel
+                const newRect = element.getBoundingClientRect();
+                const parentRect = element.parentElement.getBoundingClientRect();
+
+                element.style.left =
+                    `${(e.clientX - anchorX * newRect.width - parentRect.left)
+                    / parentRect.width * 100}%`;
+
+                element.style.top =
+                    `${(e.clientY - anchorY * newRect.height - parentRect.top)
+                    / parentRect.height * 100}%`;
+            }
 
             const container = element.parentElement;
             const rect = container.getBoundingClientRect();
@@ -924,7 +966,9 @@ MarlenBrando.Objects = {
 
             element.classList.remove("in-bag");
 
-            if (startedInBag) {
+            if (this.NO_ROTATION_TYPES.includes(data.type)) {
+                data.rotation = 0;
+            } else if (startedInBag) {
                 data.rotation = this.randomObjectRotation();
             }
 
@@ -1494,8 +1538,12 @@ MarlenBrando.Objects = {
             return;
         }
 
-        if (config.toStep) {
-            await MarlenBrando.applyStep(config.toStep);
+        const toStep = typeof config.toStepCondition === "function"
+            ? config.toStepCondition(this.currentGame)
+            : config.toStep;
+
+        if (toStep) {
+            await MarlenBrando.applyStep(toStep);
         }
     },
     createDraggableObject: function (
@@ -1614,26 +1662,31 @@ MarlenBrando.Objects = {
 
         if (!config) return;
 
-        const alreadyExists = Object.entries(
+        const count = config.count ?? 1;
+
+        const existingCount = Object.entries(
             this.currentGame.draggableObjects
-        ).some(([id, data]) =>
+        ).filter(([id, data]) =>
             data.stepId === step.id &&
             data.type === config.type &&
             !data.consumed &&
             !data.inBag &&
             this.currentGame.bagContent?.id !== id
-        );
+        ).length;
 
-        if (alreadyExists) return;
+        for (let i = existingCount; i < count; i++) {
 
-        return this.createDraggableObject(
-            config.type,
-            step.id,
-            this.getRandomPosition(config.top ?? 60),
-            this.getRandomPosition(config.left ?? 40),
-            config.width ?? this.DEFAULT_OBJ_SIZE,
-            config.rotation ?? 0
-        );
+            const pos = config.positions?.[i];
+
+            this.createDraggableObject(
+                config.type,
+                step.id,
+                this.getRandomPosition(pos?.top ?? config.top ?? 60),
+                this.getRandomPosition(pos?.left ?? config.left ?? 40),
+                config.width ?? this.DEFAULT_OBJ_SIZE,
+                config.rotation ?? 0
+            );
+        }
     },
 
     prepareStepObjects: function (nextStep) {
