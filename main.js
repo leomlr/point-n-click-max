@@ -919,6 +919,9 @@ const MarlenBrando = {
             document.getElementById("stats-BG").innerHTML = stats;
             this.currentGame.playerWin = true;
         }
+        if (step.id == "game2-win") {
+            this.currentGame.playerWinGame2 = true;
+        }
 
         // Démarrer le timer du lave-linge
         if (step.id === "HEPETT-lave-linge-en-marche") {

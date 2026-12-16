@@ -1,5 +1,52 @@
 MarlenBrando.GamePaths.HEPETT = [
     {
+        id: "HEPETT",
+        img: "histoire2/HEPETT.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT2",
+            'type': 'arrow',
+            'pos': {
+                left: 2,
+                top: 1,
+                width: 23.5,
+                height: 9,
+            }
+        }, {
+            'toStep': "HEPETT-corridor",
+            'type': 'square',
+            'pos': {
+                left: 3,
+                top: 16,
+                width: 28.5,
+                height: 37,
+            }
+        }]
+    }, {
+        id: "HEPETT-victoire",
+        img: "histoire2/HEPETT-victoire.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "village-1",
+            'path': 'village',
+            'type': 'oval',
+            'pos': {
+                left: 11,
+                top: 0.5,
+                width: 15.5,
+                height: 7,
+            }
+        }, {
+            'toStep': "HEPETT-corridor",
+            'type': 'square',
+            'pos': {
+                left: 69,
+                top: 4,
+                width: 14.5,
+                height: 21,
+            }
+        }]
+    }, {
         id: "HEPETT-corridor",
         img: "histoire2/HEPETT-corridor-etage-0.png",
         sprite: [{
@@ -65,8 +112,8 @@ MarlenBrando.GamePaths.HEPETT = [
         ambiance: "SLPPE.mp3",
         level: 2,
         clickZones: [{
-            'toStep': 'game-over',
-            'path': 'game-over',
+            'toStep': null,
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",
             'type': 'arrow',
             'pos': {
                 'left': 3,
@@ -146,7 +193,8 @@ MarlenBrando.GamePaths.HEPETT = [
         hideBag: true,
 
         clickZones: [{
-            'toStep': "HEPETT-corridor",
+            'toStep': null,
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",
             'type': 'arrow',
             'pos': {
                 'left': 2.5,
@@ -757,7 +805,7 @@ MarlenBrando.GamePaths.HEPETT = [
         onInput: {
             placeholder: "Écris le nom ici ...",
             fontSize: 18,
-            fontWeight: "bold",
+            wrapPlaceholder: true,
             color: "#000000",
             backgroundColor: "#FFFFFF",
             textAlign: "center",
@@ -801,8 +849,8 @@ MarlenBrando.GamePaths.HEPETT = [
         ambiance: "SLPPE.mp3",
         onInput: {
             placeholder: "Écris le nom ici ...",
+            wrapPlaceholder: true,
             fontSize: 18,
-            fontWeight: "bold",
             color: "#000000",
             backgroundColor: "#FFFFFF",
             textAlign: "center",
@@ -853,6 +901,116 @@ MarlenBrando.GamePaths.HEPETT = [
                 'width': 32.5,
                 'height': 12.5,
                 'rotate': 0
+            }
+        }]
+    }, {
+        id: "HEPETT-porte-HEPETT-premium",
+        img: "histoire2/Porte-HEPETT-premium.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 4,
+                'top': 85,
+                'width': 18.5,
+                'height': 7.5,
+                'rotate': 180
+            }
+        }, {
+            'toStep': null,
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-premium-oui-sincere" : "HEPETT-premium-oui-menteur",
+            'type': 'oval',
+            'pos': {
+                'left': 37.5,
+                'top': 81.5,
+                'width': 21.5,
+                'height': 7.5,
+                'rotate': 180
+            }
+        }, {
+            'toStep': null,
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-premium-non-menteur" : "HEPETT-premium-non-sincere",
+            'type': 'oval',
+            'pos': {
+                'left': 70,
+                'top': 80.5,
+                'width': 18.5,
+                'height': 9.5,
+                'rotate': 180
+            }
+        }]
+    }, {
+        id: "HEPETT-premium-oui-sincere",
+        img: "histoire2/HEPETT-premium-oui-sincère.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-premium-corridor",
+            'type': 'oval',
+            'pos': {
+                'left': 46.5,
+                'top': 85.5,
+                'width': 18,
+                'height': 8.5
+            }
+        }]
+    }, {
+        id: "HEPETT-premium-oui-menteur",
+        img: "histoire2/HEPETT-premium-oui-menteur.png",
+        ambiance: "Baston.mp3",
+        clickZones: [{
+            'toStep': "game-over",
+            'path': 'game-over',
+            'type': 'oval',
+            'pos': {
+                'left': 30.5,
+                'top': 85,
+                'width': 23.5,
+                'height': 8
+            }
+        }]
+    }, {
+        id: "HEPETT-premium-non-sincere",
+        img: "histoire2/HEPETT-premium-non-sincère-1.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-premium-non-sincere-2",
+            'type': 'oval',
+            'pos': {
+                'left': 29,
+                'top': 85.5,
+                'width': 18.5,
+                'height': 8.5
+            }
+        }]
+    }, {
+        id: "HEPETT-premium-non-sincere-2",
+        img: "histoire2/HEPETT-premium-non-sincère-2.png",
+        sound: "epiphanie.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 4,
+                'top': 86,
+                'width': 28.5,
+                'height': 11.5,
+                'rotate': 180
+            }
+        }]
+    }, {
+        id: "HEPETT-premium-non-menteur",
+        img: "histoire2/HEPETT-premium-non-menteur.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "game-over",
+            'path': 'game-over',
+            'type': 'oval',
+            'pos': {
+                'left': 31.5,
+                'top': 84.5,
+                'width': 21.5,
+                'height': 8
             }
         }]
     }
