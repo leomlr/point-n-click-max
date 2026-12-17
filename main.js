@@ -121,6 +121,7 @@ const MarlenBrando = {
             this.currentGame.deads = 0;
             this.currentGame.deads2 = 0;
             this.currentGame.tickets = 0;
+            this.currentGame.jetons = 0;
             this.currentGame.hasBag = false;
             this.currentGame.bagContent = null;
         } else {
@@ -210,6 +211,7 @@ const MarlenBrando = {
             discovery: [startStep],
             catapultes: 0,
             tickets: 0,
+            jetons: 0,
             deads: 0,
             deads2: 0,
             snakeMaxScore: 0,
@@ -1008,6 +1010,12 @@ const MarlenBrando = {
             }
         }
         if (this.currentGame.path === 'HEPETT') {
+            if (["HEPETT-premium-non-sincere", "HEPETT-premium-jeton"].includes(step.id)) {
+                this.currentGame.jetons += 1;
+            }
+            if (step.id == "HEPETT-lave-linge") {
+                this.currentGame.jetons -= 1;
+            }
 
             if (
                 step.id === "HEPETT-tigre-ascenseur-0-victoire" &&
@@ -1587,6 +1595,9 @@ const MarlenBrando = {
         }
         if (!this.currentGame.tickets) {
             this.currentGame.tickets = 0;
+        }
+        if (!this.currentGame.jetons) {
+            this.currentGame.jetons = 0;
         }
         if (!this.currentGame.catapultes) {
             this.currentGame.catapultes = 0;

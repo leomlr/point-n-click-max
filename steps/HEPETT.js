@@ -23,6 +23,21 @@ MarlenBrando.GamePaths.HEPETT = [
             }
         }]
     }, {
+        id: "HEPETT2",
+        img: "histoire2/HEPETT2.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "game-over",
+            'path': "game-over",
+            'type': 'arrow',
+            'pos': {
+                left: 2,
+                top: 1,
+                width: 23.5,
+                height: 9,
+            }
+        }]
+    }, {
         id: "HEPETT-victoire",
         img: "histoire2/HEPETT-victoire.png",
         ambiance: "SLPPE.mp3",
@@ -40,10 +55,10 @@ MarlenBrando.GamePaths.HEPETT = [
             'toStep': "HEPETT-corridor",
             'type': 'square',
             'pos': {
-                left: 69,
-                top: 4,
-                width: 14.5,
-                height: 21,
+                left: 3,
+                top: 16,
+                width: 28.5,
+                height: 37,
             }
         }]
     }, {
@@ -143,7 +158,8 @@ MarlenBrando.GamePaths.HEPETT = [
                 'height': 20
             }
         }, {
-            'toStep': "HEPETT-tigre-ascenseur-0",
+            'toStep': null,
+            'toStepCondition': (currentGame) => currentGame.HEPETTAccess1 ? "HEPETT-tigre-ascenseur-0-gagné" : "HEPETT-tigre-ascenseur-0",
             'type': 'square',
             'pos': {
                 'left': 77,
@@ -159,7 +175,8 @@ MarlenBrando.GamePaths.HEPETT = [
             'spriteId': 'HEPETT1-porte-oeuvres',
             condition: currentGame => currentGame.HEPETTAccess1
         }, {
-            'toStep': "HEPETT-porte-salle-des-machines",
+            'toStep': null,
+            'toStepCondition': (currentGame) => currentGame.jetons>0 ? "HEPETT-lave-linge-insérer-jeton" : "HEPETT-lave-linge-demande-jeton",
             'type': 'square',
             'spriteId': "HEPETT1-porte-salle-des-machines",
             condition: currentGame => currentGame.HEPETTAccess1
@@ -170,10 +187,15 @@ MarlenBrando.GamePaths.HEPETT = [
             'spriteId': 'miroir',
             condition: currentGame => currentGame.HEPETTAccess1
         }, {
+            'toStep': "HEPETT-serveur-ascenseur-1-gagné",
+            'type': 'square',
+            'spriteId': "HEPETT1-serveur-ascenseur",
+            condition: currentGame => currentGame.HEPETTAccess1 && currentGame.HEPETTAccess2
+        }, {
             'toStep': "HEPETT-serveur-ascenseur-1",
             'type': 'square',
             'spriteId': "HEPETT1-serveur-ascenseur",
-            condition: currentGame => currentGame.HEPETTAccess1
+            condition: currentGame => currentGame.HEPETTAccess1 && !currentGame.HEPETTAccess2
         },
         // ETAGE 2
         {
@@ -193,8 +215,7 @@ MarlenBrando.GamePaths.HEPETT = [
         hideBag: true,
 
         clickZones: [{
-            'toStep': null,
-            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",
+            'toStep': "HEPETT-premium-corridor",
             'type': 'arrow',
             'pos': {
                 'left': 2.5,
@@ -426,6 +447,20 @@ MarlenBrando.GamePaths.HEPETT = [
             }
         }]
     }, {
+        id: "HEPETT-tigre-ascenseur-0-gagné",
+        img: "histoire2/HEPETT-tigre-ascenseur-0-gagné.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'type': 'oval',
+            'pos': {
+                'left': 66,
+                'top': 77.5,
+                'width': 21,
+                'height': 9
+            }
+        }]
+    }, {
         id: "HEPETT-tigre-ascenseur-0",
         img: "histoire2/HEPETT-tigre-ascenseur-0.png",
         ambiance: "SLPPE.mp3",
@@ -537,7 +572,44 @@ MarlenBrando.GamePaths.HEPETT = [
             }
         }]
     }, {
-        id: "HEPETT-porte-salle-des-machines",
+        id: "HEPETT-lave-linge-demande-jeton",
+        img: "histoire2/HEPETT-lave-linge-demande-jeton.png",
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 6.5,
+                'top': 84,
+                'width': 30,
+                'height': 10,
+                'rotate': 180
+            }
+        }]
+    }, {
+        id: "HEPETT-lave-linge-insérer-jeton",
+        img: "histoire2/HEPETT-lave-linge-insérer-jeton.png",
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 6.5,
+                'top': 84,
+                'width': 30,
+                'height': 10,
+                'rotate': 180
+            }
+        }, {
+            'toStep': "HEPETT-lave-linge",
+            'type': 'oval',
+            'pos': {
+                'left': 32,
+                'top': 37.5,
+                'width': 33.5,
+                'height': 10.5
+            }
+        }]
+    }, {
+        id: "HEPETT-lave-linge",
         img: "histoire2/HEPETT-lave-linge.png",
         draggableObjects: {
             resetOnEnter: true,
@@ -751,12 +823,27 @@ MarlenBrando.GamePaths.HEPETT = [
                 'rotate': 180
             }
         }, {
-            'toStep': "HEPETT-porte-salle-des-machines",
+            'toStep': null,
+            'toStepCondition': (currentGame) => currentGame.jetons>0 ? "HEPETT-lave-linge-insérer-jeton" : "HEPETT-lave-linge-demande-jeton",
             'type': 'oval',
             'pos': {
                 'left': 74.5,
                 'top': 7,
                 'width': 22,
+                'height': 10
+            }
+        }]
+    }, {
+        id: "HEPETT-serveur-ascenseur-1-gagné",
+        img: "histoire2/HEPETT-serveur-ascenseur-1-gagné.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'type': 'oval',
+            'pos': {
+                'left': 62,
+                'top': 61.5,
+                'width': 23,
                 'height': 10
             }
         }]
@@ -1011,6 +1098,125 @@ MarlenBrando.GamePaths.HEPETT = [
                 'top': 84.5,
                 'width': 21.5,
                 'height': 8
+            }
+        }]
+    }, {
+        id: "HEPETT-premium-corridor",
+        img: "histoire2/HEPETT-premium-corridor.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 5,
+                'top': 88,
+                'width': 22,
+                'height': 8.5,
+                'rotate': 180
+            }
+        }, {
+            'toStep': "HEPETT-premium-sudoku",
+            'type': 'door',
+            'pos': {
+                'left': 36,
+                'top': 51,
+                'width': 8,
+                'height': 16
+            }
+        }, {
+            'toStep': "HEPETT-premium-cinéma",
+            'type': 'reversedoor',
+            'pos': {
+                'left': 76,
+                'top': 45.5,
+                'width': 23.5,
+                'height': 34
+            }
+        }, {
+            'toStep': "HEPETT-premium-distributeur",
+            'type': 'door',
+            'pos': {
+                'left': 6.5,
+                'top': 59,
+                'width': 21,
+                'height': 29.5
+            }
+        }]
+    }, {
+        id: "HEPETT-premium-cinéma",
+        img: "histoire2/HEPETT-premium-cinéma.png",
+        clickZones: [{
+            'toStep': "HEPETT-premium-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 7,
+                'top': 89,
+                'width': 19.5,
+                'height': 7,
+                'rotate': 180
+            }
+        }]
+    }, {
+        id: "HEPETT-premium-sudoku",
+        img: "histoire2/HEPETT-premium-sudoku.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-premium-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 2.5,
+                'top': 89,
+                'width': 25.5,
+                'height': 8,
+                'rotate': 180
+            }
+        }, {
+            'toStep': "sudoku",
+            'type': 'oval',
+            'pos': {
+                'left': 55,
+                'top': 73.5,
+                'width': 34.5,
+                'height': 16
+            }
+        }]
+    }, {
+        id: "HEPETT-premium-distributeur",
+        img: "histoire2/HEPETT-premium-distributeur.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-premium-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 2.5,
+                'top': 87,
+                'width': 28.5,
+                'height': 10,
+                'rotate': 180
+            }
+        }, {
+            'toStep': "HEPETT-premium-jeton",
+            'type': 'oval',
+            'pos': {
+                'left': 56,
+                'top': 73.5,
+                'width': 34.5,
+                'height': 15
+            }
+        }]
+    }, {
+        id: "HEPETT-premium-jeton",
+        img: "histoire2/HEPETT-premium-jeton.png",
+        sound: "epiphanie.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-premium-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 3.5,
+                'top': 86,
+                'width': 29.5,
+                'height': 11,
+                'rotate': 180
             }
         }]
     }
