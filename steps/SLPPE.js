@@ -182,7 +182,7 @@ MarlenBrando.GamePaths.SLPPE = [
             }
         }, {
             'toStep': "start-1",
-            'path': 'starter',
+            'path': 'VDN1',
             'reset': true,
             'type': 'oval',
             'pos': {
@@ -237,7 +237,7 @@ MarlenBrando.GamePaths.SLPPE = [
         ambiance: "SLPPE.mp3",
         clickZones: [{
             'toStep': "start-1",
-            'path': 'starter',
+            'path': 'VDN1',
             'type': 'oval',
             'pos': {
                 left: 7,

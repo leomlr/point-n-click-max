@@ -20,16 +20,17 @@ const MarlenBrando = {
     ],
     ADVENTURE_PATHS: {
         1: [
-            "starter",
+            "VDN1",
             "brandon",
             "marlene",
-            "Zblugzor",
+            "reunification1",
             "SLPPE"
         ],
         2: [
-            "village",
+            "VDN2",
             "zblugzor2",
             "marlene2",
+            "reunification2",
             "HEPETT"
         ],
         common: [
@@ -110,11 +111,11 @@ const MarlenBrando = {
             this.currentGame.history = [];
             if (adventure == "2") {
                 this.currentGame.stepId = 'village-1';
-                this.currentGame.path = 'village';
+                this.currentGame.path = 'VDN2';
                 this.currentGame.discovery = ['village-1'];
             } else {
                 this.currentGame.stepId = 'start-1';
-                this.currentGame.path = 'starter';
+                this.currentGame.path = 'VDN1';
                 this.currentGame.discovery = ['start-1'];
             }
             this.currentGame.catapultes = 0;
@@ -137,9 +138,9 @@ const MarlenBrando = {
                     if (!knowHistory2) {
                         this.currentGame.discovery.push(('village-1'));
                     }
-                    this.currentGame.history.push({ path: 'village', stepId: 'village-1' });
+                    this.currentGame.history.push({ path: 'VDN2', stepId: 'village-1' });
                     this.currentGame.stepId = 'village-1';
-                    this.currentGame.path = 'village';
+                    this.currentGame.path = 'VDN2';
                     this.currentGame.player = null;
                 }
             } else {
@@ -148,9 +149,9 @@ const MarlenBrando = {
                         this.currentGame.discovery.push(('start-1'));
                     }
                     if (!this.isInFirstAdventure(this.currentGame.stepId)) {
-                        this.currentGame.history.push({ path: 'starter', stepId: 'start-1' });
+                        this.currentGame.history.push({ path: 'VDN1', stepId: 'start-1' });
                         this.currentGame.stepId = 'start-1';
-                        this.currentGame.path = 'starter';
+                        this.currentGame.path = 'VDN1';
                         this.currentGame.player = null;
                     }
                 }
@@ -184,8 +185,8 @@ const MarlenBrando = {
             : "start-1";
 
         const startPath = adventure === "2"
-            ? "village"
-            : "starter";
+            ? "VDN2"
+            : "VDN1";
 
         // Conserver uniquement l'historique précédent
         const history = [...(this.currentGame.history ?? [])];
@@ -284,7 +285,7 @@ const MarlenBrando = {
         return btoa(text.trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
     },
     isInFirstAdventure: function (stepId) {
-        const paths = ["SLPPE", "Zblugzor", "brandon", "marlene", "game-over", "starter"];
+        const paths = ["SLPPE", "reunification1", "brandon", "marlene", "game-over", "VDN1"];
         return paths.some(path =>
             this.GamePaths[path]?.some(step => step.id === stepId)
         );
@@ -682,6 +683,15 @@ const MarlenBrando = {
                 }
             }
 
+            // Changement conditionnel de chemin
+            if (typeof clickZone.toPathCondition === "function") {
+                const nextPath = clickZone.toPathCondition(this.currentGame, toStepId);
+
+                if (nextPath) {
+                    this.currentGame.path = nextPath;
+                }
+            }
+
             if (clickZone.isBack) {
                 followingSteps = this.getFollowingSteps(toStepId);
             }
@@ -805,9 +815,9 @@ const MarlenBrando = {
             const path = this.currentGame.path;
 
             if (this.ADVENTURE_PATHS[1].includes(path)) {
-                this.currentGame.level = { stepId: "start-1", path: "starter" };
+                this.currentGame.level = { stepId: "start-1", path: "VDN1" };
             } else if (this.ADVENTURE_PATHS[2].includes(path)) {
-                this.currentGame.level = { stepId: "village-1", path: "village" };
+                this.currentGame.level = { stepId: "village-1", path: "VDN2" };
             }
             this.addDiscoveredStep(step.id);
             this.updateDiscoveryPercent();
@@ -1391,7 +1401,9 @@ const MarlenBrando = {
     },
     initClickMove: async function (config) {
 
-        const totalClicks = config.clicks ?? 100;
+        const totalClicks = typeof config.clicks === "function"
+            ? config.clicks()
+            : (config.clicks ?? 100);
         const decaySpeed = config.decaySpeed ?? 10;
         const decayDelay = config.decayDelay ?? 300;
 
@@ -1583,6 +1595,71 @@ const MarlenBrando = {
         this.currentGame = {};
         if (typeof localStorage !== 'undefined' && localStorage.currentGame) {
             this.currentGame = JSON.parse(localStorage.currentGame);
+        }
+        // Migration des anciens noms de chemins
+        const pathAliases = {
+            "starter": "VDN1",
+            "village": "VDN2",
+            "Zblugzor": "reunification1"
+        };
+
+        const migratePath = path => {
+            return pathAliases[path] ?? path;
+        };
+
+        let migrated = false;
+
+        // Chemin actuel
+        if (this.currentGame.path) {
+            const newPath = migratePath(this.currentGame.path);
+
+            if (newPath !== this.currentGame.path) {
+                this.currentGame.path = newPath;
+                migrated = true;
+            }
+        }
+
+        // Chemin suivant éventuel
+        if (this.currentGame.nextPath) {
+            const newPath = migratePath(this.currentGame.nextPath);
+
+            if (newPath !== this.currentGame.nextPath) {
+                this.currentGame.nextPath = newPath;
+                migrated = true;
+            }
+        }
+
+        // Chemin du niveau de référence
+        if (this.currentGame.level?.path) {
+            const newPath = migratePath(this.currentGame.level.path);
+
+            if (newPath !== this.currentGame.level.path) {
+                this.currentGame.level.path = newPath;
+                migrated = true;
+            }
+        }
+
+        // Chemins présents dans l'historique
+        if (Array.isArray(this.currentGame.history)) {
+
+            this.currentGame.history.forEach(entry => {
+
+                if (!entry.path) return;
+
+                const newPath = migratePath(entry.path);
+
+                if (newPath !== entry.path) {
+                    entry.path = newPath;
+                    migrated = true;
+                }
+            });
+        }
+
+        // Sauvegarder automatiquement les chemins migrés
+        if (migrated) {
+            localStorage.currentGame = JSON.stringify(this.currentGame);
+
+            console.log("Migration des chemins effectuée !");
         }
         if (!this.currentGame.discovery) {
             this.currentGame.discovery = [];
@@ -2120,7 +2197,7 @@ const MarlenBrando = {
             img: "common/bouzin-error.png",
             clickZones: []
         },
-        starter: [
+        VDN1: [
             {
                 id: "start-1",
                 level: 1,
@@ -2447,7 +2524,7 @@ const MarlenBrando = {
                 video: "chargement.mp4",
                 playbackRate: 0.1,
                 atEndStep: "start-1",
-                atEndPath: "starter",
+                atEndPath: "VDN1",
                 hideBag: true,
                 clickZones: []
             }, {
@@ -2493,244 +2570,9 @@ const MarlenBrando = {
                 }]
             }
         ],
-        Zblugzor: [
-            {
-                id: "zz-199",
-                img: "histoire1/199.png",
-                ambiance: "Mozart.mp3",
-                clickZones: [{
-                    'toStep': "zz-200",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 73,
-                        'top': 89,
-                        'width': 24,
-                        'height': 8
-                    }
-                }]
-            }, {
-                id: "zz-200",
-                img: "histoire1/200.png",
-                ambiance: "Baston.mp3",
-                clickZones: [{
-                    'toStep': "zz-fusionner",
-                    'type': 'oval',
-                    'pos': {
-                        'left': 8.5,
-                        'top': 73,
-                        'width': 39,
-                        'height': 14
-                    }
-                }, {
-                    'toStep': null,
-                    'toStepCondition': (currentGame) => currentGame.playerWin ? "SLPPE-victoire" : "SLPPE",
-                    'path': 'SLPPE',
-                    'type': 'oval',
-                    'pos': {
-                        'left': 61,
-                        'top': 71.5,
-                        'width': 34.5,
-                        'height': 15
-                    }
-                }]
-            }, {
-                id: "zz-fusionner",
-                img: "histoire1/201.png",
-                ambiance: "Baston.mp3",
-                clickZones: [{
-                    'toStep': "zz-202",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 71,
-                        'top': 89.5,
-                        'width': 23.5,
-                        'height': 8
-                    }
-                }]
-            }, {
-                id: "zz-202",
-                img: "histoire1/202.png",
-                ambiance: "Baston.mp3",
-                clickZones: [{
-                    'toStep': "zz-203",
-                    'type': 'oval',
-                    'pos': {
-                        'left': 34,
-                        'top': 79,
-                        'width': 26,
-                        'height': 12.5
-                    }
-                }]
-            }, {
-                id: "zz-203",
-                img: "histoire1/203.png",
-                ambiance: "Baston.mp3",
-                clickZones: [{
-                    'toStep': "brandir-frichtefracht",
-                    'type': 'oval',
-                    'pos': {
-                        'left': 6,
-                        'top': 74,
-                        'width': 24,
-                        'height': 8.5
-                    }
-                }, {
-                    'toStep': "masque-halloween",
-                    'type': 'oval',
-                    'pos': {
-                        'left': 49,
-                        'top': 79,
-                        'width': 29,
-                        'height': 12.5
-                    }
-                }]
-            }, {
-                id: "masque-halloween",
-                img: "histoire1/204.png",
-                sound: "fail.mp3",
-                clickZones: [{
-                    'toStep': "game-over",
-                    'path': 'game-over',
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 72,
-                        'top': 88,
-                        'width': 23.5,
-                        'height': 8
-                    }
-                }]
-            }, {
-                id: "brandir-frichtefracht",
-                img: "histoire1/205.png",
-                sound: "epiphanie.mp3",
-                clickZones: [{
-                    'toStep': "zz-206",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 68,
-                        'top': 88,
-                        'width': 23.5,
-                        'height': 8
-                    }
-                }]
-            }, {
-                id: "zz-206",
-                img: "histoire1/206.png",
-                ambiance: "Baston.mp3",
-                clickZones: [{
-                    'toStep': "zz-207",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 72.5,
-                        'top': 90,
-                        'width': 23.5,
-                        'height': 8
-                    }
-                }]
-            }, {
-                id: "zz-207",
-                img: "histoire1/207.png",
-                ambiance: "Baston.mp3",
-                clickZones: [{
-                    'toStep': "zz-245",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 71,
-                        'top': 89,
-                        'width': 23.5,
-                        'height': 8
-                    }
-                }]
-            }, {
-                id: "zz-245",
-                img: "histoire1/245.png",
-                sound: "epiphanie.mp3",
-                isWin: true,
-                clickZones: [{
-                    'toStep': "zz-208",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 71.5,
-                        'top': 87.5,
-                        'width': 23,
-                        'height': 8.5
-                    }
-                }]
-            }, {
-                id: "zz-208",
-                img: "histoire1/208.png",
-                ambiance: "emotion.mp3",
-                clickZones: [{
-                    'toStep': "zz-209",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 72.5,
-                        'top': 88,
-                        'width': 23,
-                        'height': 8
-                    }
-                }]
-            }, {
-                id: "zz-209",
-                img: "histoire1/209.png",
-                ambiance: "emotion.mp3",
-                clickZones: [{
-                    'toStep': "zz-72",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 71.5,
-                        'top': 88.5,
-                        'width': 23.5,
-                        'height': 8
-                    }
-                }]
-            }, {
-                id: "zz-72",
-                img: "histoire1/72.png",
-                ambiance: "emotion.mp3",
-                clickZones: [{
-                    'toStep': "zz-210",
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 73,
-                        'top': 89,
-                        'width': 23.5,
-                        'height': 8.5
-                    }
-                }]
-            }, {
-                id: "zz-210",
-                img: "histoire1/210.png",
-                clickZones: [{
-                    'toStep': "game-win",
-                    'type': 'oval',
-                    'pos': {
-                        'left': 31,
-                        'top': 73.5,
-                        'width': 33.5,
-                        'height': 15.5
-                    }
-                }]
-            }, {
-                id: "game-win",
-                img: "histoire1/246.png",
-                sound: "Bravo.mp3",
-                clickZones: [{
-                    'toStep': "SLPPE-victoire",
-                    'path': 'SLPPE',
-                    'type': 'arrow',
-                    'pos': {
-                        'left': 73,
-                        'top': 89,
-                        'width': 23.5,
-                        'height': 8.5
-                    }
-                }]
-            }
-        ],
         brandon: BRANDON_STEPS,
         marlene: MARLENE_STEPS,
-        village: [{
+        VDN2: [{
             id: "village-1",
             level: 2,
             img: "histoire2/1.png",

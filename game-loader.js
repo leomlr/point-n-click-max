@@ -48,6 +48,8 @@
             "steps/HEPETT.js",
             "steps/2-marlene.js",
             "steps/2-zblugzor.js",
+            "steps/1-reunification.js",
+            "steps/2-reunification.js",
             "Sudoku.js",
             "Snake.js"
         ];

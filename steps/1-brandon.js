@@ -1046,7 +1046,7 @@ const BRANDON_STEPS = [
         ambiance: "emotion.mp3",
         clickZones: [{
             'toStep': "zz-72",
-            'path': 'Zblugzor',
+            'path': 'reunification1',
             'type': 'arrow',
             'pos': {
                 'left': 73,
@@ -1368,7 +1368,7 @@ const BRANDON_STEPS = [
         ambiance: "Baston.mp3",
         clickZones: [{
             'toStep': "zz-199",
-            'path': 'Zblugzor',
+            'path': 'reunification1',
             'type': 'arrow',
             'pos': {
                 'left': 72.5,
