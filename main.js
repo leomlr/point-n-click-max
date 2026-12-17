@@ -518,7 +518,7 @@ const MarlenBrando = {
             if (clickZone.toStepCondition) {
 
                 // Actualiser le contenu du lave-linge au moment du clic
-                if (this.currentGame.stepId === "HEPETT-porte-salle-des-machines") {
+                if (this.currentGame.stepId === "HEPETT-lave-linge") {
 
                     const occupant = Object.entries(
                         this.currentGame.draggableObjects ?? {}
@@ -705,6 +705,12 @@ const MarlenBrando = {
 
                 this.currentGame.laveLingeEndTime =
                     Date.now() + clickZone.timer * 1000;
+
+                if (this.currentGame.laveLingeDuration == 3599) {
+                    this.currentGame.lavelingeUneHeure = true
+                } else {
+                    this.currentGame.lavelingeUneHeure = false
+                }
 
                 this.currentGame.laveLingeRemainingTime = clickZone.timer;
 
@@ -1840,9 +1846,15 @@ const MarlenBrando = {
 
                 this.saveGameInLS();
 
-                await this.applyStep(
+                if (this.currentGame.lavelingeUneHeure) {
+                    await this.applyStep(
+                    "HEPETT-lave-linge-fin-programme-une-heure"
+                    )
+                } else {
+                    await this.applyStep(
                     "HEPETT-lave-linge-fin-programme"
-                );
+                    )
+                };
 
                 return;
             }

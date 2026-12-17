@@ -729,7 +729,7 @@ MarlenBrando.GamePaths.HEPETT = [
             }
         }, {
             'toStep': "HEPETT-lave-linge-en-marche",
-            'timer': 3599,
+            'timer': 9,
             'type': 'oval',
             'pos': {
                 'left': 33.5,
@@ -806,6 +806,36 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-lave-linge-fin-programme",
         img: "histoire2/HEPETT-lave-linge-fin-programme.png",
+        sprite: [{
+            id: "lavelingeContent",
+            left: 38,
+            top: 69,
+            width: 25
+        }],
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 3.5,
+                'top': 88,
+                'width': 30,
+                'height': 10,
+                'rotate': 180
+            }
+        }, {
+            'toStep': null,
+            'toStepCondition': (currentGame) => currentGame.jetons>0 ? "HEPETT-lave-linge-insérer-jeton" : "HEPETT-lave-linge-demande-jeton",
+            'type': 'oval',
+            'pos': {
+                'left': 74.5,
+                'top': 7,
+                'width': 22,
+                'height': 10
+            }
+        }]
+    }, {
+        id: "HEPETT-lave-linge-fin-programme-une-heure",
+        img: "histoire2/HEPETT-lave-linge-fin-programme-une-heure.png",
         sprite: [{
             id: "lavelingeContent",
             left: 38,
