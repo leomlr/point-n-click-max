@@ -1427,20 +1427,24 @@ MarlenBrando.Objects = {
     removeStepObjects: function (stepId) {
 
         const objects = this.currentGame.draggableObjects;
+        const bagId = this.currentGame.bagContent?.id;
 
         for (const [id, data] of Object.entries(objects)) {
 
             if (data.stepId !== stepId) continue;
 
+            // Protéger les objets transportés
+            if (data.inBag || id === bagId) continue;
+
+            // Protéger les objets uniques
+            if (this.isUniqueObject(data.type)) continue;
+
             document.getElementById(id)?.remove();
 
             delete objects[id];
-
-            if (this.currentGame.bagContent?.id === id) {
-                this.currentGame.bagContent = {};
-            }
         }
     },
+
     transferStepObjects: function (fromStep, toStep) {
 
         const objects = this.currentGame.draggableObjects;
@@ -1521,17 +1525,49 @@ MarlenBrando.Objects = {
 
         sprite.style.pointerEvents = "none";
 
-        const animation = sprite.animate([
-            {
-                left: `${config.from[0]}%`,
-                top: `${config.from[1]}%`
-            },
-            {
-                left: `${config.to[0]}%`,
-                top: `${config.to[1]}%`
+        const duration = config.duration ?? 3000;
+        const pause = config.via ? (config.viaPause ?? 0) : 0;
+        const totalDuration = duration + pause;
+
+        const keyframes = [{
+            left: `${config.from[0]}%`,
+            top: `${config.from[1]}%`,
+            width: `${config.width}%`,
+            offset: 0
+        }];
+
+        if (config.via) {
+
+            const viaTime = duration * (config.viaOffset ?? 0.5);
+
+            const viaFrame = {
+                left: `${config.via[0]}%`,
+                top: `${config.via[1]}%`,
+                width: `${config.width}%`
+            };
+
+            keyframes.push({
+                ...viaFrame,
+                offset: viaTime / totalDuration
+            });
+
+            if (pause > 0) {
+                keyframes.push({
+                    ...viaFrame,
+                    offset: (viaTime + pause) / totalDuration
+                });
             }
-        ], {
-            duration: config.duration ?? 3000,
+        }
+
+        keyframes.push({
+            left: `${config.to[0]}%`,
+            top: `${config.to[1]}%`,
+            width: `${config.endWidth ?? config.width}%`,
+            offset: 1
+        });
+
+        const animation = sprite.animate(keyframes, {
+            duration: totalDuration,
             easing: config.easing ?? "linear",
             fill: "forwards"
         });
@@ -1667,36 +1703,73 @@ MarlenBrando.Objects = {
             };
         }
     },
-
     spawnObjectOnEnter: function (step) {
 
         const config = step.draggableObjects?.spawnOnEnter;
 
         if (!config) return;
 
-        if (
-            config.unique &&
-            Object.values(this.currentGame.draggableObjects).some(
-                data => data.type === config.type
-            )
-        ) {
-            return;
-        }
+        const objects = this.currentGame.draggableObjects;
+        const bagId = this.currentGame.bagContent?.id;
 
+        // Vérifier l'étape de provenance
         if (config.fromStep && config.fromStep !== this.currentGame.stepId) {
             return;
         }
 
+        // Vérifier la condition d'apparition
+        if (
+            typeof config.condition === "function" &&
+            !config.condition(this.currentGame)
+        ) {
+            return;
+        }
+
+        // Gestion des objets uniques
+        if (config.unique) {
+
+            const entry = Object.entries(objects).find(
+                ([id, data]) => data.type === config.type
+            );
+
+            if (entry) {
+
+                const [id, data] = entry;
+
+                // Récupérer un objet unique abandonné dans une autre scène
+                if (
+                    config.recoverOnEnter &&
+                    !data.consumed &&
+                    !data.inBag &&
+                    id !== bagId &&
+                    data.stepId !== step.id
+                ) {
+
+                    Object.assign(data, {
+                        stepId: step.id,
+                        left: this.getRandomPosition(config.left ?? 40),
+                        top: this.getRandomPosition(config.top ?? 60),
+                        width: config.width ?? this.DEFAULT_OBJ_SIZE,
+                        rotation: config.rotation ?? 0
+                    });
+
+                    delete data.receptacleId;
+                }
+
+                // Ne jamais créer de doublon
+                return;
+            }
+        }
+
+        // Repositionner un objet existant dans la scène
         if (config.repositionOnEnter) {
 
-            const entry = Object.entries(
-                this.currentGame.draggableObjects
-            ).find(([id, data]) =>
+            const entry = Object.entries(objects).find(([id, data]) =>
                 data.stepId === step.id &&
                 data.type === config.type &&
                 !data.consumed &&
                 !data.inBag &&
-                this.currentGame.bagContent?.id !== id
+                id !== bagId
             );
 
             if (entry) {
@@ -1712,18 +1785,18 @@ MarlenBrando.Objects = {
             }
         }
 
+        // Déterminer le nombre d'objets à générer
         const count = config.count ?? 1;
 
-        const existingCount = Object.entries(
-            this.currentGame.draggableObjects
-        ).filter(([id, data]) =>
+        const existingCount = Object.entries(objects).filter(([id, data]) =>
             data.stepId === step.id &&
             data.type === config.type &&
             !data.consumed &&
             !data.inBag &&
-            this.currentGame.bagContent?.id !== id
+            id !== bagId
         ).length;
 
+        // Générer uniquement les objets manquants
         for (let i = existingCount; i < count; i++) {
 
             const pos = config.positions?.[i];
@@ -1740,6 +1813,23 @@ MarlenBrando.Objects = {
     },
 
     prepareStepObjects: function (nextStep) {
+
+        const typeToConsume = nextStep.draggableObjects?.consumeBagObject;
+
+        const bagId = this.currentGame.bagContent?.id;
+        const bagObject = this.currentGame.draggableObjects?.[bagId];
+
+        if (typeToConsume && bagObject?.type === typeToConsume) {
+
+            bagObject.consumed = true;
+            bagObject.inBag = false;
+
+            delete bagObject.receptacleId;
+
+            this.currentGame.bagContent = {};
+
+            document.getElementById(bagId)?.remove();
+        }
 
         const consumeFrom =
             nextStep.draggableObjects?.consumeReceptaclesFrom;
@@ -2068,6 +2158,16 @@ MarlenBrando.Objects = {
                 this.currentGame.pirogueReturnStep ?? null,
             objects: objects
         }));
+    },
+    isUniqueObject: function (type) {
+        return Object.values(MarlenBrando.GamePaths)
+            .flat()
+            .some(step => {
+                const config = step?.draggableObjects?.spawnOnEnter;
+
+                return config?.unique === true &&
+                    config.type === type;
+            });
     },
     restoreRiverState: function (state) {
 
@@ -2709,6 +2809,7 @@ const ObjectMedias = {
     'bouton-pondre-gaufre': 'bouton_rouge-serrure.png',
     'bouton-hacker-riviere': 'bouton_rouge-riviere.png',
     'bouton-invoquer-ingredients': 'bouton_rouge-invoquer-infredients.png',
+    'bouton-prevenir-admins': 'bouton_rouge-bouzin.png',
 
     'sudoku': 'sudoku.png',
     'pressoir': 'pressoir.png',
