@@ -44,6 +44,9 @@ const MarlenBrando = {
     ascenseur1name: 'Isildur Caillera',
     _fadeInRaf: {},
     _fadeOutRaf: {},
+    _audioVolumes: {},
+    _duckFactor: 1,
+    DUCKING_VOLUME: 0.35,
     rotationAnimations: {},
     rotationSpeeds: {},
     currentRotatingSprites: [],
@@ -305,19 +308,56 @@ const MarlenBrando = {
     showImage: function (src, overlay = null) {
         return new Promise((resolve) => {
             const img = overlay ? new Image() : this.imageEl;
-            const onLoad = () => {
+
+            const cleanup = () => {
                 img.removeEventListener('load', onLoad);
+                img.removeEventListener('error', onError);
+            };
+
+            const onLoad = () => {
+                cleanup();
                 this.resizeTextLabel();
                 resolve(img);
             };
+
+            const onError = () => {
+                cleanup();
+
+                if (overlay) {
+                    img.remove();
+                    console.error("Unable to find overlay:", src);
+                }
+
+                resolve(null);
+            };
+
             img.addEventListener('load', onLoad);
-            img.src = 'media/image/' + src;
+            img.addEventListener('error', onError);
+
             if (overlay) {
                 img.classList.add("gif-overlay");
-                img.classList.add(overlay.class ? overlay.class : "");
+                if (overlay.class) {
+                    img.classList.add(
+                        ...overlay.class.trim().split(/\s+/).map(c => "gif-" + c)
+                    );
+                }
                 this.imageEl.parentNode.appendChild(img);
             } else {
                 img.classList.add("current-img");
+            }
+
+            if (src == null && !overlay) {
+                const width = 1080;
+                const height = 1920;
+
+                const svg = `<svg xmlns="http://www.w3.org/2000/svg"
+                width="${width}" height="${height}">
+                <rect width="100%" height="100%" fill="black"/>
+            </svg>`;
+
+                img.src = "data:image/svg+xml," + encodeURIComponent(svg);
+            } else {
+                img.src = 'media/image/' + src;
             }
         });
     },
@@ -828,7 +868,7 @@ const MarlenBrando = {
             }
             const pathSteps = this.GamePaths[this.currentGame.path];
             if (pathSteps) {
-                step = pathSteps.find(obj => (obj.id === id));
+                step = pathSteps.find(obj => obj?.id === id);
             } else {
                 return console.error("Le chemin '" + this.currentGame.path + "' est introuvable.")
             }
@@ -874,20 +914,28 @@ const MarlenBrando = {
             return await this.onVideoEnd(step);
         }
         // show image
-        if (!step.img && !step.video) {
-            console.error("Unable to find image: " + id + " for player " + this.currentGame.player);
-            return await this.applyStep('bouzin');
-        } else if (step.video && step.img) {
-            await this.showImage(step.img);
-            await this.playVideo(step);
-        } else if (step.video) {
-            await this.playVideo(step);
-        } else if (step.img) {
-            await this.showImage(step.img);
-            if (this.readingVideoId) {
-                this.stopVideo();
-                delete this.readingVideoId;
+        if (!step.video || step.img != null) {
+            const loadedImage = await this.showImage(step.img);
+
+            if (!loadedImage) {
+                console.error(
+                    "Unable to find image: " + id +
+                    " for player " + this.currentGame.player
+                );
+
+                if (id !== "bouzin") {
+                    return await this.applyStep("bouzin");
+                }
+
+                await this.showImage(null);
             }
+        }
+
+        if (step.video) {
+            await this.playVideo(step);
+        } else if (this.readingVideoId) {
+            this.stopVideo();
+            delete this.readingVideoId;
         }
         // add click zones
         if (step.clickZones) {
@@ -937,7 +985,7 @@ const MarlenBrando = {
         }
         if (Array.isArray(step.gif)) {
             for (const gif of step.gif) {
-                this.showImage(gif.src, { class: "gif-" + gif.class });
+                this.showImage(gif.src, { class: gif.class });
             }
         }
         if (step.id == 'time-machine-construct') {
@@ -1728,6 +1776,20 @@ const MarlenBrando = {
         if (!this.currentGame.draggableObjects) {
             this.currentGame.draggableObjects = {};
         }
+        // Vérifier la validité du contenu du sac
+        const bagId = this.currentGame.bagContent?.id;
+        const bagObject = this.currentGame.draggableObjects[bagId];
+
+        if (!bagObject || bagObject.consumed) {
+            this.currentGame.bagContent = {};
+        }
+
+        // Synchroniser les objets avec le contenu réel du sac
+        const validBagId = this.currentGame.bagContent?.id;
+
+        for (const [id, data] of Object.entries(this.currentGame.draggableObjects)) {
+            data.inBag = id === validBagId;
+        }
         if (this.currentGame.hasBag === undefined) {
             this.currentGame.hasBag = false;
         }
@@ -2095,7 +2157,7 @@ const MarlenBrando = {
         this.saveGameInLS();
         await this.Objects.attachBag();
     },
-    updateAudioChannel: function (file, channel, prefix, instant = false) {
+    updateAudioChannel: function (file, channel, prefix, startAt = 0, instant = false) {
 
         const currentId = this[channel];
 
@@ -2114,7 +2176,12 @@ const MarlenBrando = {
         if (!audio) return;
 
         // Ne pas relancer une ambiance déjà en cours de lecture
-        if (prefix === "bg-sound" && audio.src.endsWith(file) && !audio.paused && !audio.ended) {
+        if (
+            prefix === "bg-sound" &&
+            audio.src === new URL(src, document.baseURI).href &&
+            !audio.paused &&
+            !audio.ended
+        ) {
             return;
         }
 
@@ -2130,7 +2197,10 @@ const MarlenBrando = {
 
         this[channel] = nextId;
 
-        this.audioEl(nextId).src = src;
+        const nextAudio = this.audioEl(nextId);
+        nextAudio.src = src;
+        nextAudio.currentTime = startAt;
+
         this.fadeInAndPlay(nextId);
     },
 
@@ -2139,6 +2209,7 @@ const MarlenBrando = {
             step.ambiance,
             "nextAmbianceEl",
             "bg-sound",
+            step.ambianceStart ?? 0,
             step.instantAudioStop
         );
 
@@ -2150,61 +2221,167 @@ const MarlenBrando = {
         );
     },
     stopAudio: function (id) {
+
         const audio = this.audioEl(id);
+
         if (!audio) return;
 
         cancelAnimationFrame(this._fadeInRaf[id]);
         cancelAnimationFrame(this._fadeOutRaf[id]);
 
+        delete this._fadeInRaf[id];
+        delete this._fadeOutRaf[id];
+
         audio.pause();
         audio.currentTime = 0;
         audio.removeAttribute("src");
         audio.load();
-        audio.volume = 1;
+
+        this.setAudioVolume(id, 1);
     },
     fadeOutAndStop: function (id, ms = 1200) {
-        if (!this.audioEl(id)) return;
-        if (this.audioEl(id).paused) return;
-        cancelAnimationFrame(this._fadeOutRaf[id]);
-        const startVolume = this.audioEl(id).volume ?? 1;
+
+        const audio = this.audioEl(id);
+
+        if (!audio || audio.paused || audio.ended) return;
+
+        // Ne pas relancer un fondu déjà en cours
+        if (this._fadeOutRaf[id] != null) return;
+
+        // Arrêter un éventuel fondu d'entrée
+        cancelAnimationFrame(this._fadeInRaf[id]);
+        delete this._fadeInRaf[id];
+
+        const startVolume = this._audioVolumes[id] ?? audio.volume;
         const startTime = performance.now();
+
         const tick = (now) => {
+
             const t = Math.min(1, (now - startTime) / ms);
-            const v = startVolume * (1 - t);
-            this.audioEl(id).volume = Math.max(0, Math.min(1, v));
+
+            this.setAudioVolume(id, startVolume * (1 - t));
+
             if (t < 1) {
                 this._fadeOutRaf[id] = requestAnimationFrame(tick);
             } else {
-                this.audioEl(id).pause();
-                this.audioEl(id).currentTime = 0;
-                this.audioEl(id).removeAttribute('src');
-                this.audioEl(id).load();
-                this.audioEl(id).volume = startVolume;
+                this.stopAudio(id);
             }
-        }
+        };
+
         this._fadeOutRaf[id] = requestAnimationFrame(tick);
     },
     fadeInAndPlay: function (id, ms = 1000, targetVolume = 1) {
-        if (!this.audioEl(id)) return;
+
+        const audio = this.audioEl(id);
+
+        if (!audio) return;
+
         cancelAnimationFrame(this._fadeInRaf[id]);
+        cancelAnimationFrame(this._fadeOutRaf[id]);
+
+        delete this._fadeInRaf[id];
+        delete this._fadeOutRaf[id];
+
         const endVolume = Math.max(0, Math.min(1, targetVolume));
         const startTime = performance.now();
-        this.audioEl(id).volume = 0;
-        if (this.audioEl(id).paused) {
-            this.audioEl(id).play().catch(() => { });
+
+        this.setAudioVolume(id, 0);
+
+        if (audio.paused) {
+            audio.play().catch(() => { });
         }
+
         const tick = (now) => {
+
             const t = Math.min(1, (now - startTime) / ms);
-            const v = endVolume * t;
-            this.audioEl(id).volume = Math.max(0, Math.min(1, v));
+
+            this.setAudioVolume(id, endVolume * t);
+
             if (t < 1) {
                 this._fadeInRaf[id] = requestAnimationFrame(tick);
+            } else {
+                delete this._fadeInRaf[id];
             }
-        }
+        };
+
         this._fadeInRaf[id] = requestAnimationFrame(tick);
     },
     audioEl: function (id) {
         return document.getElementById(id);
+    },
+    setAudioVolume: function (id, volume) {
+        const audio = this.audioEl(id);
+        if (!audio) return;
+
+        volume = Math.max(0, Math.min(1, volume));
+        this._audioVolumes[id] = volume;
+
+        audio.volume = id.startsWith("bg-sound-")
+            ? volume * this._duckFactor
+            : volume;
+    },
+
+    initAudioDucking: function () {
+
+        const soundIds = ["short-sound-A", "short-sound-B"];
+        const ambianceIds = ["bg-sound-A", "bg-sound-B"];
+
+        let raf;
+        let target = 1;
+
+        const refresh = () => {
+
+            const isPlaying = soundIds.some(id => {
+                const audio = this.audioEl(id);
+
+                return audio &&
+                    !audio.paused &&
+                    !audio.ended &&
+                    !audio.error;
+            });
+
+            const nextTarget = isPlaying
+                ? this.DUCKING_VOLUME
+                : 1;
+
+            if (nextTarget === target) return;
+
+            target = nextTarget;
+
+            cancelAnimationFrame(raf);
+
+            const start = this._duckFactor;
+            const startTime = performance.now();
+            const duration = 300;
+
+            const tick = (now) => {
+                const t = Math.min(1, (now - startTime) / duration);
+
+                this._duckFactor = start + (target - start) * t;
+
+                for (const id of ambianceIds) {
+                    this.setAudioVolume(
+                        id,
+                        this._audioVolumes[id] ?? 1
+                    );
+                }
+
+                if (t < 1) {
+                    raf = requestAnimationFrame(tick);
+                }
+            };
+
+            raf = requestAnimationFrame(tick);
+        };
+
+        for (const id of soundIds) {
+            const audio = this.audioEl(id);
+            if (!audio) continue;
+
+            for (const event of ["play", "pause", "ended", "emptied", "error"]) {
+                audio.addEventListener(event, refresh);
+            }
+        }
     },
     startSpriteRotation: function (sprite, speed = 180) {
 
@@ -2302,10 +2479,7 @@ const MarlenBrando = {
             resume?.kind === "pause" ||
             (resume && !resume.kind && config.pauseAt);
 
-        const reduction = Math.max(
-            0,
-            Math.min(100, config.resumeReduction ?? 0)
-        );
+        const reduction = isPauseResume ? 0 : Math.max(0, Math.min(100, config.resumeReduction ?? 0));
 
         const retained = 1 - reduction / 100;
 
@@ -2721,7 +2895,23 @@ const MarlenBrando = {
         bouzin: {
             id: "bouzin",
             img: "common/bouzin-error.png",
-            clickZones: []
+            sprite: {
+                id: 'bouton-prevenir-admins',
+                left: 32,
+                top: 0,
+                width: 40
+            },
+            clickZones: [{
+                'toStep': 'credits',
+                'toPathCondition': (currentGame) => currentGame.level?.path === "VDN2" ? "HEPETT" : "SLPPE",
+                'type': 'oval',
+                'pos': {
+                    'left': 37,
+                    'top': 3,
+                    'width': 30,
+                    'height': 12
+                }
+            }]
         },
         VDN1: [
             {
@@ -2846,6 +3036,21 @@ const MarlenBrando = {
             }
         ],
         troptard: [{
+            id: "TT-255",
+            img: "histoire2/255.png",
+            sound: "Trop_tard.mp3",
+            clickZones: [{
+                'toStep': "game-over",
+                'path': 'game-over',
+                'type': 'arrow',
+                'pos': {
+                    'left': 65.5,
+                    'top': 86,
+                    'width': 30,
+                    'height': 12
+                },
+            }]
+        }, {
             id: "TROP-TARD",
             img: "histoire1/Trop tard.png",
             sound: "Trop_tard.mp3",
@@ -3278,7 +3483,7 @@ const MarlenBrando = {
                     'height': 18
                 }
             }, {
-                'toStep': null,
+                'toStep': "village-279",
                 'type': 'square',
                 'pos': {
                     'left': 33.5,
@@ -3293,8 +3498,8 @@ const MarlenBrando = {
             ambiance: "Attente.mp3",
             hideBag: true,
             clickZones: [{
-                'path': 'zblugzor2',
                 'toStep': "zz2-15",
+                'path': 'zblugzor2',
                 'type': 'oval',
                 'pos': {
                     'left': 2,
@@ -3303,8 +3508,8 @@ const MarlenBrando = {
                     'aspect-ratio': 2 / 1
                 }
             }, {
-                'path': 'marlene2',
                 'toStep': "m2-20",
+                'path': 'marlene2',
                 'type': 'oval',
                 'pos': {
                     'left': 50,
@@ -3312,6 +3517,56 @@ const MarlenBrando = {
                     'width': 38,
                     'aspect-ratio': 2 / 1
                 }
+            }]
+        }, {
+            id: "village-279",
+            img: "histoire2/279.png",
+            clickZones: [{
+                'toStep': "HEPETT",
+                'path': 'HEPETT',
+                'type': 'oval',
+                'pos': {
+                    'left': 10,
+                    'top': 70,
+                    'width': 33,
+                    'height': 16
+                }
+            }, {
+                'toStep': "village-280",
+                'type': 'oval',
+                'pos': {
+                    'left': 55,
+                    'top': 73,
+                    'width': 35,
+                    'height': 13
+                }
+            }]
+        }, {
+            id: "village-280",
+            img: "histoire2/280.png",
+            clickZones: [{
+                'toStep': "village-281",
+                'type': 'arrow',
+                'pos': {
+                    'left': 73,
+                    'top': 89,
+                    'width': 24,
+                    'height': 9
+                },
+            }]
+        }, {
+            id: "village-281",
+            img: "histoire2/281.png",
+            clickZones: [{
+                'toStep': "game-over",
+                'path': 'game-over',
+                'type': 'arrow',
+                'pos': {
+                    'left': 71,
+                    'top': 88,
+                    'width': 24,
+                    'height': 9
+                },
             }]
         }]
     },

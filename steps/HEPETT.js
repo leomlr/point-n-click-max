@@ -227,7 +227,7 @@ MarlenBrando.GamePaths.HEPETT = [
             condition: currentGame => currentGame.HEPETTAccess1
         }, {
             'toStep': null,
-            'toStepCondition': (currentGame) => currentGame.jetons>0 ? "HEPETT-lave-linge-insérer-jeton" : "HEPETT-lave-linge-demande-jeton",
+            'toStepCondition': (currentGame) => currentGame.jetons > 0 ? "HEPETT-lave-linge-insérer-jeton" : "HEPETT-lave-linge-demande-jeton",
             'type': 'square',
             'spriteId': "HEPETT1-porte-salle-des-machines",
             condition: currentGame => currentGame.HEPETTAccess1
@@ -328,34 +328,17 @@ MarlenBrando.GamePaths.HEPETT = [
                 [0, 8, 0, 0, 0, 0, 0, 4, 0],
                 [0, 0, 9, 6, 4, 2, 8, 0, 0]
             ],
-            // redGrid: [
-            //     [3, 0, 8, 5, 0, 4, 6, 0, 7],
-            //     [0, 4, 0, 0, 8, 0, 0, 2, 0],
-            //     [2, 0, 0, 0, 0, 0, 0, 0, 9],
-
-            //     [9, 0, 0, 0, 0, 0, 0, 0, 1],
-            //     [4, 0, 0, 0, 5, 0, 0, 0, 6],
-            //     [0, 6, 0, 0, 0, 0, 0, 7, 0],
-
-            //     [0, 0, 7, 0, 0, 0, 8, 0, 0],
-            //     [0, 0, 0, 9, 0, 1, 0, 0, 0],
-            //     [5, 0, 0, 0, 3, 0, 0, 0, 4]
-            // ],
-
             solution: [
-                [3, 9, 8, 5, 2, 4, 6, 1, 7],
-                [7, 4, 1, 6, 8, 9, 3, 2, 5],
-                [2, 5, 6, 7, 1, 3, 4, 8, 9],
-
-                [9, 8, 5, 3, 7, 6, 2, 4, 1],
-                [4, 7, 2, 1, 5, 8, 9, 3, 6],
-                [1, 6, 3, 4, 9, 2, 5, 7, 8],
-
-                [6, 1, 7, 2, 4, 5, 8, 9, 3],
-                [8, 3, 4, 9, 6, 1, 7, 5, 2],
-                [5, 2, 9, 8, 3, 7, 1, 6, 4]
+                [2, 9, 1, 4, 5, 3, 6, 8, 7],
+                [7, 5, 6, 8, 1, 9, 3, 2, 4],
+                [8, 3, 4, 2, 6, 7, 1, 5, 9],
+                [5, 6, 3, 7, 2, 8, 4, 9, 1],
+                [4, 2, 8, 1, 9, 6, 5, 7, 3],
+                [9, 1, 7, 5, 3, 4, 2, 6, 8],
+                [3, 4, 2, 9, 8, 5, 7, 1, 6],
+                [6, 8, 5, 3, 7, 1, 9, 4, 2],
+                [1, 7, 9, 6, 4, 2, 8, 3, 5]
             ],
-
             toStep: null
         }
     }, {
@@ -940,7 +923,7 @@ MarlenBrando.GamePaths.HEPETT = [
             }
         }, {
             'toStep': null,
-            'toStepCondition': (currentGame) => currentGame.jetons>0 ? "HEPETT-lave-linge-insérer-jeton" : "HEPETT-lave-linge-demande-jeton",
+            'toStepCondition': (currentGame) => currentGame.jetons > 0 ? "HEPETT-lave-linge-insérer-jeton" : "HEPETT-lave-linge-demande-jeton",
             'type': 'oval',
             'pos': {
                 'left': 74.5,
@@ -970,7 +953,7 @@ MarlenBrando.GamePaths.HEPETT = [
             }
         }, {
             'toStep': null,
-            'toStepCondition': (currentGame) => currentGame.jetons>0 ? "HEPETT-lave-linge-insérer-jeton" : "HEPETT-lave-linge-demande-jeton",
+            'toStepCondition': (currentGame) => currentGame.jetons > 0 ? "HEPETT-lave-linge-insérer-jeton" : "HEPETT-lave-linge-demande-jeton",
             'type': 'oval',
             'pos': {
                 'left': 74.5,
@@ -1418,60 +1401,60 @@ MarlenBrando.GamePaths.HEPETT = [
         img: "histoire2/HEPETT-premium-backroom.png",
         instantAudioStop: true,
         sprite: [{
-                id: "pressoir",
-                left: [10, 50],
-                top: [10, 50],
-                width: [15,35],
-                rotation: [0, 360],
-            }, {
-                id: "grille-pain",
-                left: [10, 50],
-                top: [10, 50],
-                width: [15,35],
-                rotation: [0, 360],
-            }, {
-                id: "cafetiere",
-                left: [10, 50],
-                top: [10, 50],
-                width: [15,35],
-                rotation: [0, 360],
-            }, {
-                id: "raclette",
-                left: [10, 50],
-                top: [10, 50],
-                width: [15,35],
-                rotation: [0, 360],
-            }, {
-                id: "yaourtiere",
-                left: [10, 50],
-                top: [10, 50],
-                width: [15,35],
-                rotation: [0, 360],
-            }, {
-                id: "autocuiseur",
-                left: [10, 50],
-                top: [10, 50],
-                width: [15,35],
-                rotation: [0, 360],
-            }, {
-                id: "four",
-                left: [10, 50],
-                top: [10, 50],
-                width: [15,35],
-                rotation: [0, 360],
-            }, {
-                id: "lave-linge",
-                left: [10, 50],
-                top: [10, 50],
-                width: [15,35],
-                rotation: [0, 360],
-            }, {
-                id: "frigo",
-                left: [10, 50],
-                top: [10, 50],
-                width: [15,35],
-                rotation: [0, 360],
-            }],
+            id: "pressoir",
+            left: [10, 50],
+            top: [10, 50],
+            width: [15, 35],
+            rotation: [0, 360],
+        }, {
+            id: "grille-pain",
+            left: [10, 50],
+            top: [10, 50],
+            width: [15, 35],
+            rotation: [0, 360],
+        }, {
+            id: "cafetiere",
+            left: [10, 50],
+            top: [10, 50],
+            width: [15, 35],
+            rotation: [0, 360],
+        }, {
+            id: "raclette",
+            left: [10, 50],
+            top: [10, 50],
+            width: [15, 35],
+            rotation: [0, 360],
+        }, {
+            id: "yaourtiere",
+            left: [10, 50],
+            top: [10, 50],
+            width: [15, 35],
+            rotation: [0, 360],
+        }, {
+            id: "autocuiseur",
+            left: [10, 50],
+            top: [10, 50],
+            width: [15, 35],
+            rotation: [0, 360],
+        }, {
+            id: "four",
+            left: [10, 50],
+            top: [10, 50],
+            width: [15, 35],
+            rotation: [0, 360],
+        }, {
+            id: "lave-linge",
+            left: [10, 50],
+            top: [10, 50],
+            width: [15, 35],
+            rotation: [0, 360],
+        }, {
+            id: "frigo",
+            left: [10, 50],
+            top: [10, 50],
+            width: [15, 35],
+            rotation: [0, 360],
+        }],
         clickZones: [{
             'toStep': "HEPETT-premium-backroom-lightoff",
             'type': 'square',

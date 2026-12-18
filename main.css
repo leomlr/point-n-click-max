@@ -93,6 +93,36 @@ body {
     z-index: 1;
 }
 
+/* Propriétés communes */
+.gif-popup-common {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: auto;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    pointer-events: auto;
+}
+
+/* Popup congratulations */
+.gif-popup-congratulations {
+    width: 60%;
+}
+
+/* Bravo */
+.gif-bravo {
+    width: 100%;
+}
+
+/* Chien */
+.gif-chien {
+    left: 0;
+    bottom: 0;
+    top: auto;
+    width: 80%;
+    transform: none;
+}
+
 .overlay-video {
     position: absolute;
     inset: 0;
