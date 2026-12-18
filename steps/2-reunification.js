@@ -850,7 +850,6 @@ MarlenBrando.GamePaths.reunification2 = [
         clickZones: [{
             toStep: "HEPETT-victoire",
             path: "HEPETT",
-            setFlag: "playerWinGame2",
             'type': 'arrow',
             'pos': {
                 'left': 73,
