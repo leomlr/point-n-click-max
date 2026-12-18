@@ -43,7 +43,7 @@ MarlenBrando.GamePaths.HEPETT = [
         ambiance: "SLPPE.mp3",
         clickZones: [{
             'toStep': "village-1",
-            'path': 'village',
+            'path': 'VDN2',
             'type': 'oval',
             'pos': {
                 left: 11,
@@ -62,9 +62,53 @@ MarlenBrando.GamePaths.HEPETT = [
             }
         }]
     }, {
+        id: "HEPETT-losers",
+        img: "histoire2/HEPETT-losers.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "game-over",
+            'path': 'game-over',
+            'type': 'oval',
+            'pos': {
+                left: 2,
+                top: 0,
+                width: 20.5,
+                height: 7,
+            }
+        }, {
+            'toStep': "HEPETT-corridor",
+            'type': 'square',
+            'pos': {
+                left: 3,
+                top: 16,
+                width: 28.5,
+                height: 37,
+            }
+        }]
+    }, {
         id: "HEPETT-corridor",
         img: "histoire2/HEPETT-corridor-etage-0.png",
         sprite: [{
+            id: 'fissure',
+            left: 71,
+            top: -3,
+            width: 33,
+            condition: currentGame => currentGame.YglorgWin
+        }, {
+            id: 'fissure',
+            left: 51,
+            top: 41,
+            width: 33,
+            rotation: 180,
+            condition: currentGame => currentGame.YglorgWin
+        }, {
+            id: 'fissure',
+            left: -3,
+            top: 71,
+            width: 24,
+            rotation: 270,
+            condition: currentGame => currentGame.YglorgWin
+        }, {
             id: 'HEPETT1-porte-oeuvres',
             left: 2.5,
             top: 47.6,
@@ -123,12 +167,19 @@ MarlenBrando.GamePaths.HEPETT = [
             top: 10,
             width: 120,
             condition: currentGame => !currentGame.HEPETTAccess2 || currentGame.HEPETTCloud2Pending
+        },
+        {
+            id: 'assombri',
+            left: 0,
+            top: 0,
+            width: 100,
+            condition: currentGame => currentGame.YglorgWin
         }],
         ambiance: "SLPPE.mp3",
         level: 2,
         clickZones: [{
             'toStep': null,
-            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : currentGame.YglorgWin ? "HEPETT-losers" : "HEPETT",
             'type': 'arrow',
             'pos': {
                 'left': 3,
@@ -213,6 +264,13 @@ MarlenBrando.GamePaths.HEPETT = [
         id: "sudoku",
         img: "histoire2/mur-sudoku.png",
         hideBag: true,
+        sprite: [{
+            id: "sudoku-continuer",
+            left: 70,
+            top: 0,
+            width: 25,
+            condition: currentGame => currentGame.sudokuCompleted
+        }],
 
         clickZones: [{
             'toStep': "HEPETT-premium-corridor",
@@ -243,6 +301,10 @@ MarlenBrando.GamePaths.HEPETT = [
                 'width': 30,
                 'height': 8
             }
+        }, {
+            toStep: "HEPETT-premium-victoire-badge",
+            type: "arrow",
+            spriteId: "sudoku-continuer"
         }],
 
         sudoku: {
@@ -806,9 +868,10 @@ MarlenBrando.GamePaths.HEPETT = [
         rotatingSprites: [
             {
                 id: "lavelingeContent",
-                left: 38,
+                left: 34,
                 top: 38,
-                width: 20,
+                width: 30,
+                height: 30,
                 speed: 180
             }
         ],

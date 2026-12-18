@@ -2720,6 +2720,7 @@ const ObjectMedias = {
     'lave-linge': 'lave-linge.png',
     'frigo': 'frigo.png',
     'yaourtiere': 'yaourtiere.png',
+    'sudoku-continuer': 'fleche.png',
 
     'HEPETT1-porte-oeuvres': 'HEPETT1-porte-oeuvres.png',
     'HEPETT1-porte-salle-des-machines': 'HEPETT1-porte-salle-des-machines.png',
@@ -2730,6 +2731,8 @@ const ObjectMedias = {
     'HEPETT-écriteau': 'HEPETT écriteau.png',
     'HEPETT-nuage': 'nuage.png',
     'HEPETT-nuage-etage2': 'nuage.png',
+    'fissure': 'fissure.png',
+    'assombri': 'assombri.png',
 
     'bouton-fin-lavage': 'HEPETT-bouton-fin-lavage.png'
 };

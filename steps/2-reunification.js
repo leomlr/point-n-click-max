@@ -851,7 +851,7 @@ MarlenBrando.GamePaths.reunification2 = [
         id: "reu2-277",
         img: "histoire2/277.png",
         clickZones: [{
-            'toStep': "HEPETT-winners",
+            'toStep': "HEPETT-victoire",
             'path': 'HEPETT',
             'type': 'arrow',
             'pos': {

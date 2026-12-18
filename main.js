@@ -956,8 +956,13 @@ const MarlenBrando = {
             document.getElementById("stats-BG").innerHTML = stats;
             this.currentGame.playerWin = true;
         }
-        if (step.id == "game2-win") {
+        if (step.id == "reu2-267") {
             this.currentGame.playerWinGame2 = true;
+            this.currentGame.YglorgWin = false;
+        }
+        if (step.id == "reu2-266") {
+            this.currentGame.playerWinGame2 = false;
+            this.currentGame.YglorgWin = true;
         }
 
         // Démarrer le timer du lave-linge

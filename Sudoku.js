@@ -136,6 +136,9 @@ MarlenBrando.Sudoku = {
         this.cleanSavedDigits();
         this.refreshLayout();
         this.bindResize();
+        if (MarlenBrando.currentGame.sudokuCompleted) {
+            await this.showCompletedSprite();
+        }
 
         MarlenBrando.saveGameInLS();
     },
@@ -194,6 +197,10 @@ MarlenBrando.Sudoku = {
         if (!this.isActive()) return;
 
         const game = MarlenBrando.currentGame;
+
+        game.sudokuCompleted = false;
+
+        document.getElementById("sudoku-continuer")?.remove();
 
         // Supprimer tous les objets placés par le joueur
         for (const [id, data] of this.entries()) {
@@ -1087,16 +1094,13 @@ MarlenBrando.Sudoku = {
 
             //this.showPairHints();
 
-            if (
-                Object.prototype.hasOwnProperty.call(
-                    this.config,
-                    "toStep"
-                ) &&
-                this.isSolved()
-            ) {
-                await MarlenBrando.applyStep(
-                    this.config.toStep
-                );
+            if (this.isSolved()) {
+
+                MarlenBrando.currentGame.sudokuCompleted = true;
+
+                MarlenBrando.saveGameInLS();
+
+                await this.showCompletedSprite();
             }
 
             return true;
@@ -1148,16 +1152,13 @@ MarlenBrando.Sudoku = {
 
             //this.showPairHints();
 
-            if (
-                Object.prototype.hasOwnProperty.call(
-                    this.config,
-                    "toStep"
-                ) &&
-                this.isSolved()
-            ) {
-                await MarlenBrando.applyStep(
-                    this.config.toStep
-                );
+            if (this.isSolved()) {
+
+                MarlenBrando.currentGame.sudokuCompleted = true;
+
+                MarlenBrando.saveGameInLS();
+
+                await this.showCompletedSprite();
             }
 
             return true;
@@ -1175,16 +1176,13 @@ MarlenBrando.Sudoku = {
 
             //this.showPairHints();
 
-            if (
-                Object.prototype.hasOwnProperty.call(
-                    this.config,
-                    "toStep"
-                ) &&
-                this.isSolved()
-            ) {
-                await MarlenBrando.applyStep(
-                    this.config.toStep
-                );
+            if (this.isSolved()) {
+
+                MarlenBrando.currentGame.sudokuCompleted = true;
+
+                MarlenBrando.saveGameInLS();
+
+                await this.showCompletedSprite();
             }
 
             return true;
@@ -1206,16 +1204,13 @@ MarlenBrando.Sudoku = {
         //this.showPairHints();
 
         // Vérifier si le sudoku est terminé
-        if (
-            Object.prototype.hasOwnProperty.call(
-                this.config,
-                "toStep"
-            ) &&
-            this.isSolved()
-        ) {
-            await MarlenBrando.applyStep(
-                this.config.toStep
-            );
+        if (this.isSolved()) {
+
+            MarlenBrando.currentGame.sudokuCompleted = true;
+
+            MarlenBrando.saveGameInLS();
+
+            await this.showCompletedSprite();
         }
 
         return true;
@@ -1224,6 +1219,23 @@ MarlenBrando.Sudoku = {
     // ========================================
     // VALIDATION DU SUDOKU
     // ========================================
+
+    showCompletedSprite: async function () {
+
+        if (!this.isActive()) return;
+
+        if (!MarlenBrando.currentGame.sudokuCompleted) return;
+
+        // Éviter les doublons
+        if (document.getElementById("sudoku-continuer")) return;
+
+        await MarlenBrando.Objects.showSprite(
+            "sudoku-continuer",
+            70,
+            0,
+            25
+        );
+    },
 
     isSolved: function () {
 
