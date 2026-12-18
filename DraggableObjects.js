@@ -19,7 +19,8 @@ MarlenBrando.Objects = {
         id,
         left = null,
         top = null,
-        width = null
+        width = null,
+        rotation = 0
     ) {
         const canvas = await this.createSpriteCanvas(
             `media/objets/${ObjectMedias[id] ?? id + ".png"}`
@@ -48,6 +49,8 @@ MarlenBrando.Objects = {
             if (this.adminMode) {
                 canvas.style.pointerEvents = "auto";
             }
+
+            canvas.style.transform = `rotate(${rotation}deg)`;
 
         } else {
 

@@ -3015,7 +3015,8 @@ MarlenBrando.GamePaths.marlene2 = [
         id: "m2-226",
         img: "histoire2/226.png",
         clickZones: [{
-            'toStep': "HEPETT-corridor",
+            'toStep': null,
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",
             'path': 'HEPETT',
             'type': 'oval',
             'pos': {

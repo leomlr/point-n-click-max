@@ -122,6 +122,7 @@ const MarlenBrando = {
             this.currentGame.deads = 0;
             this.currentGame.deads2 = 0;
             this.currentGame.tickets = 0;
+            this.currentGame.jetons = 0;
             this.currentGame.hasBag = false;
             this.currentGame.bagContent = null;
         } else {
@@ -211,6 +212,7 @@ const MarlenBrando = {
             discovery: [startStep],
             catapultes: 0,
             tickets: 0,
+            jetons: 0,
             deads: 0,
             deads2: 0,
             snakeMaxScore: 0,
@@ -523,7 +525,7 @@ const MarlenBrando = {
             if (clickZone.toStepCondition) {
 
                 // Actualiser le contenu du lave-linge au moment du clic
-                if (this.currentGame.stepId === "HEPETT-porte-salle-des-machines") {
+                if (this.currentGame.stepId === "HEPETT-lave-linge") {
 
                     const occupant = Object.entries(
                         this.currentGame.draggableObjects ?? {}
@@ -710,6 +712,12 @@ const MarlenBrando = {
 
                 this.currentGame.laveLingeEndTime =
                     Date.now() + clickZone.timer * 1000;
+
+                if (this.currentGame.laveLingeDuration == 3599) {
+                    this.currentGame.lavelingeUneHeure = true
+                } else {
+                    this.currentGame.lavelingeUneHeure = false
+                }
 
                 this.currentGame.laveLingeRemainingTime = clickZone.timer;
 
@@ -936,6 +944,9 @@ const MarlenBrando = {
             document.getElementById("stats-BG").innerHTML = stats;
             this.currentGame.playerWin = true;
         }
+        if (step.id == "game2-win") {
+            this.currentGame.playerWinGame2 = true;
+        }
 
         // Démarrer le timer du lave-linge
         if (step.id === "HEPETT-lave-linge-en-marche") {
@@ -960,6 +971,16 @@ const MarlenBrando = {
                     const imageId = sprite.id === "lavelingeContent"
                         ? this.currentGame.lavelingeContent
                         : sprite.id;
+                    
+                    const randomBetween = (min, max) =>
+                        Math.random() * (max - min) + min;
+
+                    const getRandomValue = (value) => {
+                        if (Array.isArray(value)) {
+                            return randomBetween(value[0], value[1]);
+                        }
+                        return value;
+                    };
 
                     if (!imageId) {
                         console.error("Aucun objet dans le lave-linge !");
@@ -968,9 +989,10 @@ const MarlenBrando = {
 
                     await this.Objects.showSprite(
                         imageId,
-                        sprite.left,
-                        sprite.top,
-                        sprite.width
+                        getRandomValue(sprite.left),
+                        getRandomValue(sprite.top),
+                        getRandomValue(sprite.width),
+                        getRandomValue(sprite.rotation ?? 0)
                     );
                 }
             }
@@ -1022,6 +1044,12 @@ const MarlenBrando = {
             }
         }
         if (this.currentGame.path === 'HEPETT') {
+            if (["HEPETT-premium-non-sincere", "HEPETT-premium-jeton"].includes(step.id)) {
+                this.currentGame.jetons += 1;
+            }
+            if (step.id == "HEPETT-lave-linge") {
+                this.currentGame.jetons -= 1;
+            }
 
             if (
                 step.id === "HEPETT-tigre-ascenseur-0-victoire" &&
@@ -1674,6 +1702,9 @@ const MarlenBrando = {
         if (!this.currentGame.tickets) {
             this.currentGame.tickets = 0;
         }
+        if (!this.currentGame.jetons) {
+            this.currentGame.jetons = 0;
+        }
         if (!this.currentGame.catapultes) {
             this.currentGame.catapultes = 0;
         }
@@ -1838,9 +1869,15 @@ const MarlenBrando = {
 
                 this.saveGameInLS();
 
-                await this.applyStep(
+                if (this.currentGame.lavelingeUneHeure) {
+                    await this.applyStep(
+                    "HEPETT-lave-linge-fin-programme-une-heure"
+                    )
+                } else {
+                    await this.applyStep(
                     "HEPETT-lave-linge-fin-programme"
-                );
+                    )
+                };
 
                 return;
             }
@@ -2041,12 +2078,16 @@ const MarlenBrando = {
         this.saveGameInLS();
         await this.Objects.attachBag();
     },
-    updateAudioChannel: function (file, channel, prefix) {
+    updateAudioChannel: function (file, channel, prefix, instant = false) {
 
         const currentId = this[channel];
 
         if (!file) {
-            this.fadeOutAndStop(currentId);
+            if (instant) {
+                this.stopAudio(currentId);
+            } else {
+                this.fadeOutAndStop(currentId);
+            }
             return;
         }
 
@@ -2060,7 +2101,11 @@ const MarlenBrando = {
             return;
         }
 
-        this.fadeOutAndStop(currentId);
+        if (instant) {
+            this.stopAudio(currentId);
+        } else {
+            this.fadeOutAndStop(currentId);
+        }
 
         const nextId = currentId === `${prefix}-A`
             ? `${prefix}-B`
@@ -2076,13 +2121,29 @@ const MarlenBrando = {
         this.updateAudioChannel(
             step.ambiance,
             "nextAmbianceEl",
-            "bg-sound"
+            "bg-sound",
+            step.instantAudioStop
         );
+
         this.updateAudioChannel(
             step.sound,
             "nextShortEl",
-            "short-sound"
+            "short-sound",
+            step.instantAudioStop
         );
+    },
+    stopAudio: function (id) {
+        const audio = this.audioEl(id);
+        if (!audio) return;
+
+        cancelAnimationFrame(this._fadeInRaf[id]);
+        cancelAnimationFrame(this._fadeOutRaf[id]);
+
+        audio.pause();
+        audio.currentTime = 0;
+        audio.removeAttribute("src");
+        audio.load();
+        audio.volume = 1;
     },
     fadeOutAndStop: function (id, ms = 1200) {
         if (!this.audioEl(id)) return;

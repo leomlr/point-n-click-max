@@ -166,7 +166,8 @@ MarlenBrando.GamePaths.zblugzor2 = [
                 'height': 10
             }
         }, {
-            'toStep': "HEPETT-corridor",
+            'toStep': null,
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",
             'path': 'HEPETT',
             'type': 'oval',
             'pos': {
@@ -331,7 +332,8 @@ MarlenBrando.GamePaths.zblugzor2 = [
             }]
         },
         clickZones: [{
-            'toStep': "HEPETT-corridor",
+            'toStep': null,
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",
             'path': 'HEPETT',
             'type': 'oval',
             'pos': {
@@ -445,7 +447,8 @@ MarlenBrando.GamePaths.zblugzor2 = [
                 'height': 16
             }
         }, {
-            'toStep': "HEPETT-corridor",
+            'toStep': null,
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",
             'path': 'HEPETT',
             'type': 'oval',
             'pos': {
@@ -723,7 +726,8 @@ MarlenBrando.GamePaths.zblugzor2 = [
                 'height': 9
             }
         }, {
-            'toStep': "HEPETT-corridor",
+            'toStep': null,
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",
             'path': 'HEPETT',
             'type': 'oval',
             'pos': {
@@ -968,7 +972,8 @@ MarlenBrando.GamePaths.zblugzor2 = [
         img: "histoire2/146.png",
         ambiance: "Sous_l'eau.mp3",
         clickZones: [{
-            'toStep': "HEPETT-corridor",
+            'toStep': null,
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",
             'path': 'HEPETT',
             'type': 'oval',
             'pos': {
@@ -1668,7 +1673,8 @@ MarlenBrando.GamePaths.zblugzor2 = [
                 'height': 9
             }
         }, {
-            'toStep': "HEPETT-corridor",
+            'toStep': null,
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",
             'path': 'HEPETT',
             'type': 'oval',
             'pos': {
