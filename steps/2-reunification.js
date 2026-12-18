@@ -184,9 +184,12 @@ MarlenBrando.GamePaths.reunification2 = [
         sound: "rocket.wav",
         spriteMove: {
             id: "faucon-feu-gauche",
+            // from: [91, 39],
+            // via: [50, 70],
+            // to: [-40, 70],
             from: [91, 39],
-            via: [50, 70],
-            to: [-40, 70],
+            via: [45, 63],
+            to: [-62, 63],
             width: 8,
             endWidth: 100,
             viaOffset: 4 / 6,
@@ -860,3 +863,54 @@ MarlenBrando.GamePaths.reunification2 = [
         }]
     }
 ];
+
+async function remplirSudoku() {
+
+    const sudoku = MarlenBrando.Sudoku;
+    const objects = MarlenBrando.Objects;
+    const game = MarlenBrando.currentGame;
+
+    if (!sudoku.isActive()) {
+        return console.warn("Le sudoku n'est pas ouvert.");
+    }
+
+    const solution = sudoku.config.solution;
+
+    if (!solution) {
+        return console.warn("Solution introuvable.");
+    }
+
+    // Réinitialiser les chiffres placés par le joueur
+    sudoku.resetGrid();
+
+    // Remplir toutes les cases non imposées
+    for (let cell = 0; cell < 81; cell++) {
+
+        if (sudoku.getFixedValue(cell)) continue;
+
+        const row = Math.floor(cell / 9);
+        const col = cell % 9;
+        const value = solution[row][col];
+
+        const geometry = sudoku.getCellGeometry(cell);
+
+        const id = objects.createDraggableObject(
+            `sudoku-digit-${value}`,
+            game.stepId,
+            geometry.top,
+            geometry.left,
+            geometry.width,
+            0
+        );
+
+        game.draggableObjects[id].sudokuCell = cell;
+    }
+
+    await objects.showDraggableObjects();
+
+    sudoku.refreshLayout();
+
+    MarlenBrando.saveGameInLS();
+
+    console.log("Sudoku résolu :", sudoku.isSolved());
+}

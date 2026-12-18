@@ -149,26 +149,19 @@ MarlenBrando.GamePaths.HEPETT = [
             left: -8.5,
             top: 1.5,
             width: 100
-        },
-
-        // Nuage du premier étage
-        {
+        }, {
             id: 'HEPETT-nuage',
             left: -8,
             top: 40,
             width: 120,
             condition: currentGame => !currentGame.HEPETTAccess1 || currentGame.HEPETTCloud1Pending
-        },
-
-        // Nuage du deuxième étage
-        {
+        }, {
             id: 'HEPETT-nuage-etage2',
             left: -8,
             top: 10,
             width: 120,
             condition: currentGame => !currentGame.HEPETTAccess2 || currentGame.HEPETTCloud2Pending
-        },
-        {
+        }, {
             id: 'assombri',
             left: 0,
             top: 0,
@@ -227,7 +220,12 @@ MarlenBrando.GamePaths.HEPETT = [
             condition: currentGame => currentGame.HEPETTAccess1
         }, {
             'toStep': null,
-            'toStepCondition': (currentGame) => currentGame.jetons > 0 ? "HEPETT-lave-linge-insérer-jeton" : "HEPETT-lave-linge-demande-jeton",
+            'toStepCondition': (currentGame) => {
+                if (!(currentGame.jetons > 0)) {
+                    return "HEPETT-lave-linge-demande-jeton";
+                }
+                return currentGame.laveLingeJetonInsere ? "HEPETT-lave-linge" : "HEPETT-lave-linge-insérer-jeton";
+            },
             'type': 'square',
             'spriteId': "HEPETT1-porte-salle-des-machines",
             condition: currentGame => currentGame.HEPETTAccess1
@@ -263,13 +261,13 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "sudoku",
         img: "histoire2/mur-sudoku.png",
+        ambiance: "SLPPE.mp3",
         hideBag: true,
         sprite: [{
             id: "sudoku-continuer",
             left: 70,
             top: 0,
-            width: 25,
-            condition: currentGame => currentGame.sudokuCompleted
+            width: 25
         }],
 
         clickZones: [{
@@ -303,6 +301,11 @@ MarlenBrando.GamePaths.HEPETT = [
             }
         }, {
             toStep: "HEPETT-premium-victoire-badge",
+            toStepCondition: () => MarlenBrando.Sudoku.validateGrid()
+                ? "HEPETT-premium-victoire-badge"
+                : null,
+            blockIfNull: true,
+            setFlag: "sudokuCompleted",
             type: "arrow",
             spriteId: "sudoku-continuer"
         }],
@@ -339,6 +342,15 @@ MarlenBrando.GamePaths.HEPETT = [
                 [6, 8, 5, 3, 7, 1, 9, 4, 2],
                 [1, 7, 9, 6, 4, 2, 8, 3, 5]
             ],
+            errorGifs: [{
+                src: "histoire2/fire.gif",
+                class: "fire sudoku-fire-random",
+                count: 5,
+                randomInGrid: true
+            }, {
+                src: "histoire2/fire.gif",
+                class: "fire sudoku-fire-back"
+            }],
             toStep: null
         }
     }, {
@@ -698,6 +710,7 @@ MarlenBrando.GamePaths.HEPETT = [
             }
         }, {
             'toStep': "HEPETT-lave-linge",
+            'setFlag': "laveLingeJetonInsere",
             'type': 'oval',
             'pos': {
                 'left': 32,
@@ -710,8 +723,8 @@ MarlenBrando.GamePaths.HEPETT = [
         id: "HEPETT-lave-linge",
         img: "histoire2/HEPETT-lave-linge.png",
         draggableObjects: {
-            resetOnEnter: true,
-            clearOnExit: true,
+            resetOnEnter: false,
+            clearOnExit: false,
             groups: [{
                 type: "pressoir",
                 count: 1,
@@ -1341,9 +1354,9 @@ MarlenBrando.GamePaths.HEPETT = [
             'toStep': "HEPETT-premium-corridor",
             'type': 'arrow',
             'pos': {
-                'left': 2.5,
+                'left': 3.5,
                 'top': 87,
-                'width': 28.5,
+                'width': 28,
                 'height': 10,
                 'rotate': 180
             }
@@ -1365,9 +1378,9 @@ MarlenBrando.GamePaths.HEPETT = [
             'toStep': "HEPETT-premium-corridor",
             'type': 'arrow',
             'pos': {
-                'left': 3.5,
+                'left': 4,
                 'top': 86,
-                'width': 29.5,
+                'width': 29,
                 'height': 11,
                 'rotate': 180
             }
@@ -1389,10 +1402,10 @@ MarlenBrando.GamePaths.HEPETT = [
             'toStep': "HEPETT-premium-corridor",
             'type': 'arrow',
             'pos': {
-                'left': 5.5,
+                'left': 5,
                 'top': 88,
                 'width': 22,
-                'height': 7,
+                'height': 8,
                 'rotate': 180
             }
         }]
@@ -1469,9 +1482,9 @@ MarlenBrando.GamePaths.HEPETT = [
             'type': 'arrow',
             'pos': {
                 'left': 5.5,
-                'top': 90,
+                'top': 89,
                 'width': 22,
-                'height': 7,
+                'height': 8,
                 'rotate': 180
             }
         }]

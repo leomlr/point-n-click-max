@@ -136,9 +136,6 @@ MarlenBrando.Sudoku = {
         this.cleanSavedDigits();
         this.refreshLayout();
         this.bindResize();
-        if (MarlenBrando.currentGame.sudokuCompleted) {
-            await this.showCompletedSprite();
-        }
 
         MarlenBrando.saveGameInLS();
     },
@@ -198,11 +195,9 @@ MarlenBrando.Sudoku = {
 
         const game = MarlenBrando.currentGame;
 
-        game.sudokuCompleted = false;
+        delete game.sudokuErrorActive;
 
-        document.getElementById("sudoku-continuer")?.remove();
-
-        // Supprimer tous les objets placés par le joueur
+        // Supprimer les objets placés par le joueur
         for (const [id, data] of this.entries()) {
 
             document.getElementById(id)?.remove();
@@ -210,9 +205,7 @@ MarlenBrando.Sudoku = {
             delete game.draggableObjects[id];
         }
 
-        //this.showPairHints();
-
-        MarlenBrando.saveGameInLS();
+        this.updateContinueArrow();
     },
 
     refreshLayout: function () {
@@ -251,7 +244,7 @@ MarlenBrando.Sudoku = {
         }
 
         this.showFixedDigits();
-        //this.showPairHints();
+        this.updateContinueArrow(true);
     },
 
     isActive: function () {
@@ -1091,17 +1084,7 @@ MarlenBrando.Sudoku = {
             element.remove();
 
             MarlenBrando.saveGameInLS();
-
-            //this.showPairHints();
-
-            if (this.isSolved()) {
-
-                MarlenBrando.currentGame.sudokuCompleted = true;
-
-                MarlenBrando.saveGameInLS();
-
-                await this.showCompletedSprite();
-            }
+            this.updateContinueArrow();
 
             return true;
         }
@@ -1149,17 +1132,7 @@ MarlenBrando.Sudoku = {
             }
 
             MarlenBrando.saveGameInLS();
-
-            //this.showPairHints();
-
-            if (this.isSolved()) {
-
-                MarlenBrando.currentGame.sudokuCompleted = true;
-
-                MarlenBrando.saveGameInLS();
-
-                await this.showCompletedSprite();
-            }
+            this.updateContinueArrow();
 
             return true;
         }
@@ -1173,17 +1146,7 @@ MarlenBrando.Sudoku = {
             element.remove();
 
             MarlenBrando.saveGameInLS();
-
-            //this.showPairHints();
-
-            if (this.isSolved()) {
-
-                MarlenBrando.currentGame.sudokuCompleted = true;
-
-                MarlenBrando.saveGameInLS();
-
-                await this.showCompletedSprite();
-            }
+            this.updateContinueArrow();
 
             return true;
         }
@@ -1200,40 +1163,181 @@ MarlenBrando.Sudoku = {
         );
 
         MarlenBrando.saveGameInLS();
-
-        //this.showPairHints();
-
-        // Vérifier si le sudoku est terminé
-        if (this.isSolved()) {
-
-            MarlenBrando.currentGame.sudokuCompleted = true;
-
-            MarlenBrando.saveGameInLS();
-
-            await this.showCompletedSprite();
-        }
+        this.updateContinueArrow();
 
         return true;
     },
 
-    // ========================================
-    // VALIDATION DU SUDOKU
-    // ========================================
-
-    showCompletedSprite: async function () {
+    updateContinueArrow: function () {
 
         if (!this.isActive()) return;
 
-        if (!MarlenBrando.currentGame.sudokuCompleted) return;
+        const game = MarlenBrando.currentGame;
 
-        // Éviter les doublons
-        if (document.getElementById("sudoku-continuer")) return;
+        const arrow = document.getElementById("sudoku-continuer");
 
-        await MarlenBrando.Objects.showSprite(
-            "sudoku-continuer",
-            70,
-            0,
-            25
+        const backZone = document.getElementById(
+            "HEPETT-premium-corridor-zone"
+        );
+
+        // Conserver l'état d'erreur tant que le sudoku
+        // n'a pas été réinitialisé
+        if (game.sudokuErrorActive) {
+
+            if (arrow) arrow.style.display = "none";
+
+            if (backZone) backZone.style.display = "";
+
+            // Restaurer les flammes si elles ne sont plus affichées
+            if (!document.querySelector(".gif-sudoku-erreur")) {
+                this.showErrorGifs();
+            }
+
+            return;
+        }
+
+        // Fonctionnement normal
+        if (arrow) {
+            arrow.style.display = this.isFull() ? "block" : "none";
+        }
+
+        if (backZone) {
+            backZone.style.display = "";
+        }
+
+        document.querySelectorAll(".gif-sudoku-erreur")
+            .forEach(element => element.remove());
+
+        MarlenBrando.saveGameInLS();
+    },
+
+    validateGrid: function () {
+
+        if (!this.isFull()) return false;
+
+        const values = this.getValues();
+        const solution = this.config.solution;
+
+        // Comparer chaque case avec la solution
+        const correct = values.every((row, r) =>
+            row.every((value, c) =>
+                value === solution[r][c]
+            )
+        );
+
+        // Retirer les anciens GIF d'erreur
+        document.querySelectorAll(".gif-sudoku-erreur")
+            .forEach(element => element.remove());
+
+        if (!correct) {
+
+            MarlenBrando.updateAudioChannel(
+                "fail.mp3",
+                "nextShortEl",
+                "short-sound"
+            );
+
+            this.showErrorGifs();
+        }
+
+        return correct;
+    },
+
+    showErrorGifs: function () {
+
+        MarlenBrando.currentGame.sudokuErrorActive = true;
+        MarlenBrando.saveGameInLS();
+
+        // Masquer la flèche de validation
+        const arrow = document.getElementById("sudoku-continuer");
+
+        if (arrow) {
+            arrow.style.display = "none";
+        }
+
+        const board = this.getBoardRect();
+
+        if (!board) return;
+
+        // Zone intérieure autorisée pour les flammes
+        const area = {
+            left: board.left + board.width * 0.12,
+            top: board.top + board.height * 0.12,
+            width: board.width * 0.76,
+            height: board.height * 0.73
+        };
+
+        const scene = MarlenBrando.imageEl.parentElement
+            .getBoundingClientRect();
+
+        for (const gif of this.config.errorGifs ?? []) {
+
+            const count = gif.count ?? 1;
+
+            // Les 9 blocs du sudoku
+            const sectors = Array.from({ length: 9 }, (_, i) => i);
+
+            for (let i = 0; i < count; i++) {
+
+                const promise = MarlenBrando.showImage(gif.src, {
+                    class: `sudoku-erreur ${gif.class ?? ""}`
+                });
+
+                if (!gif.randomInGrid) continue;
+
+                // Choisir un bloc aléatoire encore disponible
+                if (!sectors.length) continue;
+
+                const index = Math.floor(Math.random() * sectors.length);
+                const sector = sectors.splice(index, 1)[0];
+
+                const col = sector % 3;
+                const row = Math.floor(sector / 3);
+
+                // Position aléatoire à l'intérieur du bloc
+                const x = board.left + board.width *
+                    (col + 0.3 + Math.random() * 0.4) / 3;
+
+                const y = board.top + board.height *
+                    (row + 0.3 + Math.random() * 0.4) / 3;
+
+                promise.then(img => {
+
+                    if (!img?.isConnected || !this.isActive()) return;
+
+                    img.style.width = `${18 + Math.random() * 8}%`;
+
+                    img.style.maxWidth = `${area.width}px`;
+                    img.style.maxHeight = `${area.height}px`;
+
+                    const rect = img.getBoundingClientRect();
+
+                    // Tenir compte de la taille réelle de la flamme
+                    const availableWidth = Math.max(0, area.width - rect.width);
+                    const availableHeight = Math.max(0, area.height - rect.height);
+
+                    const x = area.left + rect.width / 2 +
+                        availableWidth * (col + 0.3 + Math.random() * 0.4) / 3;
+
+                    const y = area.top + rect.height / 2 +
+                        availableHeight * (row + 0.3 + Math.random() * 0.4) / 3;
+
+                    Object.assign(img.style, {
+                        left: `${(x - scene.left) / scene.width * 100}%`,
+                        top: `${(y - scene.top) / scene.height * 100}%`,
+                        visibility: "visible"
+                    });
+                });
+            }
+        }
+    },
+
+    isFull: function () {
+
+        if (!this.isActive()) return false;
+
+        return this.getValues().every(row =>
+            row.every(value => value >= 1 && value <= 9)
         );
     },
 

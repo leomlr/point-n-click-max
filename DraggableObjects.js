@@ -2835,5 +2835,6 @@ const ObjectMedias = {
     'fissure': 'fissure.png',
     'assombri': 'assombri.png',
 
-    'bouton-fin-lavage': 'HEPETT-bouton-fin-lavage.png'
+    'bouton-fin-lavage': 'HEPETT-bouton-fin-lavage.png',
+    'badge-premium': 'badge HEPETT premium.png'
 };

@@ -760,16 +760,25 @@ const MarlenBrando = {
                 this.currentGame.stepId === "HEPETT-lave-linge-choisir-programme" &&
                 clickZone.timer
             ) {
+
+                // Vérifier la disponibilité d'un jeton
+                if ((this.currentGame.jetons ?? 0) <= 0) {
+                    return await this.applyStep("HEPETT-lave-linge-demande-jeton");
+                }
+
+                // Consommer le jeton au lancement du programme
+                this.currentGame.jetons -= 1;
+                delete this.currentGame.laveLingeJetonInsere;
+                // Réinitialiser les objets pour le prochain lavage
+                this.Objects.removeStepObjects("HEPETT-lave-linge");
+
                 this.currentGame.laveLingeDuration = clickZone.timer;
 
                 this.currentGame.laveLingeEndTime =
                     Date.now() + clickZone.timer * 1000;
 
-                if (this.currentGame.laveLingeDuration == 3599) {
-                    this.currentGame.lavelingeUneHeure = true
-                } else {
-                    this.currentGame.lavelingeUneHeure = false
-                }
+                this.currentGame.lavelingeUneHeure =
+                    this.currentGame.laveLingeDuration === 3599;
 
                 this.currentGame.laveLingeRemainingTime = clickZone.timer;
 
@@ -908,7 +917,7 @@ const MarlenBrando = {
         }
 
         this.currentGame.stepId = step.id;
-        this.currentGame.stepId = step.id;
+        this.updatePremiumBadge();
         if (this.isArrivingToGame && step.video && step.atEndStep) {
             this.isArrivingToGame = false;
             return await this.onVideoEnd(step);
@@ -1111,9 +1120,6 @@ const MarlenBrando = {
         if (this.currentGame.path === 'HEPETT') {
             if (["HEPETT-premium-non-sincere", "HEPETT-premium-jeton"].includes(step.id)) {
                 this.currentGame.jetons += 1;
-            }
-            if (step.id == "HEPETT-lave-linge") {
-                this.currentGame.jetons -= 1;
             }
 
             if (
@@ -2095,6 +2101,10 @@ const MarlenBrando = {
             const cloud = document.getElementById(config.id);
 
             if (!cloud) return;
+            // Mémoriser immédiatement le déclenchement de l'animation
+            delete this.currentGame[config.flag];
+
+            this.saveGameInLS();
 
             this.updateAudioChannel(
                 "Bravo.mp3",
@@ -2127,10 +2137,6 @@ const MarlenBrando = {
             }
 
             cloud.remove();
-
-            delete this.currentGame[config.flag];
-
-            this.saveGameInLS();
         }));
 
         if (
@@ -2156,6 +2162,29 @@ const MarlenBrando = {
         };
         this.saveGameInLS();
         await this.Objects.attachBag();
+    },
+    updatePremiumBadge: function () {
+
+        const unlocked = this.currentGame.discovery?.includes(
+            "HEPETT-premium-victoire-badge"
+        );
+
+        let badge = document.getElementById("badge-premium");
+
+        if (!unlocked) {
+            badge?.remove();
+            return;
+        }
+
+        // Éviter les doublons
+        if (badge) return;
+
+        badge = document.createElement("img");
+        badge.id = "badge-premium";
+        badge.src = `media/objets/${ObjectMedias["badge-premium"]}`;
+        badge.draggable = false;
+
+        this.gameContainer.appendChild(badge);
     },
     updateAudioChannel: function (file, channel, prefix, startAt = 0, instant = false) {
 

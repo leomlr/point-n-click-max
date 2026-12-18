@@ -209,9 +209,9 @@ body {
 
 .clickable-reversedoor {
     clip-path: polygon(100% 85%,
-                100% 0%,
-                0% 4%,
-                0% 77%);
+            100% 0%,
+            0% 4%,
+            0% 77%);
     aspect-ratio: 2 / 1;
 }
 
@@ -557,6 +557,7 @@ canvas {
     white-space: pre-wrap;
 }
 
+/* Receptacles */
 
 .receptacle {
     position: absolute;
@@ -617,7 +618,7 @@ canvas {
     background-color: rgba(127, 255, 0, 0.2);
 }
 
-/* Coverage step */
+/* Coverage steps */
 
 #coverage-debug {
     position: absolute;
@@ -674,6 +675,30 @@ canvas {
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
 }
 
+#sudoku-continuer {
+    display: none;
+}
+
+.gif-fire {
+    z-index: 135;
+    pointer-events: none;
+}
+
+.gif-sudoku-fire-random {
+    transform: translate(-50%, -50%);
+    visibility: hidden;
+}
+
+.gif-sudoku-fire-back {
+    left: 13.5%;
+    bottom: 5.5%;
+    top: auto;
+    width: 25%;
+    transform: translateX(-50%);
+}
+
+/* Snake step */
+
 #snake {
     display: block;
 
@@ -725,6 +750,8 @@ canvas {
     width: 65%;
 }
 
+/* Salle des machine */
+
 .chrono-wrapper.chrono-lave-linge {
     position: absolute;
     top: 17%;
@@ -739,11 +766,37 @@ canvas {
     pointer-events: none !important;
 }
 
+#badge-premium {
+    transform: translateZ(0);
+    will-change: transform;
+    user-select: none;
+    pointer-events: none;
+}
+
+#badge-premium {
+    position: absolute;
+    top: 1.5%;
+    right: 2%;
+    width: 10%;
+    height: auto;
+    z-index: 145;
+    pointer-events: none;
+    transform: translateZ(0);
+    will-change: transform;
+    user-select: none;
+    filter:
+        drop-shadow(1px 0 0 white) drop-shadow(-1px 0 0 white) drop-shadow(0 1px 0 white) drop-shadow(0 -1px 0 white) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+}
+
+/* Etape vote élections */
+
 .vote-urn {
     position: absolute;
     overflow: hidden;
     pointer-events: none;
     z-index: 80;
+    contain: paint;
+    isolation: isolate;
 }
 
 .vote-ballot {
