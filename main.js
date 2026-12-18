@@ -964,6 +964,16 @@ const MarlenBrando = {
                     const imageId = sprite.id === "lavelingeContent"
                         ? this.currentGame.lavelingeContent
                         : sprite.id;
+                    
+                    const randomBetween = (min, max) =>
+                        Math.random() * (max - min) + min;
+
+                    const getRandomValue = (value) => {
+                        if (Array.isArray(value)) {
+                            return randomBetween(value[0], value[1]);
+                        }
+                        return value;
+                    };
 
                     if (!imageId) {
                         console.error("Aucun objet dans le lave-linge !");
@@ -972,9 +982,10 @@ const MarlenBrando = {
 
                     await this.Objects.showSprite(
                         imageId,
-                        sprite.left,
-                        sprite.top,
-                        sprite.width
+                        getRandomValue(sprite.left),
+                        getRandomValue(sprite.top),
+                        getRandomValue(sprite.width),
+                        getRandomValue(sprite.rotation ?? 0)
                     );
                 }
             }
@@ -2055,12 +2066,16 @@ const MarlenBrando = {
         this.saveGameInLS();
         await this.Objects.attachBag();
     },
-    updateAudioChannel: function (file, channel, prefix) {
+    updateAudioChannel: function (file, channel, prefix, instant = false) {
 
         const currentId = this[channel];
 
         if (!file) {
-            this.fadeOutAndStop(currentId);
+            if (instant) {
+                this.stopAudio(currentId);
+            } else {
+                this.fadeOutAndStop(currentId);
+            }
             return;
         }
 
@@ -2074,7 +2089,11 @@ const MarlenBrando = {
             return;
         }
 
-        this.fadeOutAndStop(currentId);
+        if (instant) {
+            this.stopAudio(currentId);
+        } else {
+            this.fadeOutAndStop(currentId);
+        }
 
         const nextId = currentId === `${prefix}-A`
             ? `${prefix}-B`
@@ -2090,13 +2109,29 @@ const MarlenBrando = {
         this.updateAudioChannel(
             step.ambiance,
             "nextAmbianceEl",
-            "bg-sound"
+            "bg-sound",
+            step.instantAudioStop
         );
+
         this.updateAudioChannel(
             step.sound,
             "nextShortEl",
-            "short-sound"
+            "short-sound",
+            step.instantAudioStop
         );
+    },
+    stopAudio: function (id) {
+        const audio = this.audioEl(id);
+        if (!audio) return;
+
+        cancelAnimationFrame(this._fadeInRaf[id]);
+        cancelAnimationFrame(this._fadeOutRaf[id]);
+
+        audio.pause();
+        audio.currentTime = 0;
+        audio.removeAttribute("src");
+        audio.load();
+        audio.volume = 1;
     },
     fadeOutAndStop: function (id, ms = 1200) {
         if (!this.audioEl(id)) return;

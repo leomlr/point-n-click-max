@@ -369,9 +369,8 @@ MarlenBrando.GamePaths.HEPETT = [
                 'height': 5.8
             }
         }, {
-            'toStep': "sudoku",
+            'toStep': "HEPETT-jeu-en-construction",
             'type': 'square',
-            'img': 'sudoku',
             'pos': {
                 'left': 7,
                 'top': 70,
@@ -389,6 +388,10 @@ MarlenBrando.GamePaths.HEPETT = [
                 'rotate': 180
             }
         }]
+    }, {
+        id: "HEPETT-jeu-en-construction",
+        img: "histoire2/HEPETT-jeu-en-construction.png",
+        ambiance: "SLPPE.mp3",
     }, {
         id: "snake-choisir-joueur",
         img: "histoire2/snake-choisir-joueur.png",
@@ -1163,6 +1166,15 @@ MarlenBrando.GamePaths.HEPETT = [
                 'height': 34
             }
         }, {
+            'toStep': "HEPETT-premium-backroom-lightoff",
+            'type': 'reversedoor',
+            'pos': {
+                'left': 59,
+                'top': 45.5,
+                'width': 11.5,
+                'height': 21
+            }
+        }, {
             'toStep': "HEPETT-premium-distributeur",
             'type': 'door',
             'pos': {
@@ -1261,6 +1273,109 @@ MarlenBrando.GamePaths.HEPETT = [
                 'top': 86,
                 'width': 29.5,
                 'height': 11,
+                'rotate': 180
+            }
+        }]
+    }, {
+        id: "HEPETT-premium-backroom-lightoff",
+        img: "histoire2/HEPETT-premium-backroom-lightoff.png",
+        ambiance: "backroom.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-premium-backroom",
+            'type': 'square',
+            'pos': {
+                'left': 76,
+                'top': 81,
+                'width': 9,
+                'height': 11
+            }
+        }, {
+            'toStep': "HEPETT-premium-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 5.5,
+                'top': 88,
+                'width': 22,
+                'height': 7,
+                'rotate': 180
+            }
+        }]
+    }, {
+        id: "HEPETT-premium-backroom",
+        img: "histoire2/HEPETT-premium-backroom.png",
+        instantAudioStop: true,
+        sprite: [{
+                id: "pressoir",
+                left: [10, 50],
+                top: [10, 50],
+                width: [15,35],
+                rotation: [0, 360],
+            }, {
+                id: "grille-pain",
+                left: [10, 50],
+                top: [10, 50],
+                width: [15,35],
+                rotation: [0, 360],
+            }, {
+                id: "cafetiere",
+                left: [10, 50],
+                top: [10, 50],
+                width: [15,35],
+                rotation: [0, 360],
+            }, {
+                id: "raclette",
+                left: [10, 50],
+                top: [10, 50],
+                width: [15,35],
+                rotation: [0, 360],
+            }, {
+                id: "yaourtiere",
+                left: [10, 50],
+                top: [10, 50],
+                width: [15,35],
+                rotation: [0, 360],
+            }, {
+                id: "autocuiseur",
+                left: [10, 50],
+                top: [10, 50],
+                width: [15,35],
+                rotation: [0, 360],
+            }, {
+                id: "four",
+                left: [10, 50],
+                top: [10, 50],
+                width: [15,35],
+                rotation: [0, 360],
+            }, {
+                id: "lave-linge",
+                left: [10, 50],
+                top: [10, 50],
+                width: [15,35],
+                rotation: [0, 360],
+            }, {
+                id: "frigo",
+                left: [10, 50],
+                top: [10, 50],
+                width: [15,35],
+                rotation: [0, 360],
+            }],
+        clickZones: [{
+            'toStep': "HEPETT-premium-backroom-lightoff",
+            'type': 'square',
+            'pos': {
+                'left': 77,
+                'top': 81,
+                'width': 9,
+                'height': 11
+            }
+        }, {
+            'toStep': "HEPETT-premium-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 5.5,
+                'top': 90,
+                'width': 22,
+                'height': 7,
                 'rotate': 180
             }
         }]
