@@ -1815,6 +1815,42 @@ MarlenBrando.Objects = {
             this.initStepObjects(nextStep);
         }
 
+        if (nextStep.id === 'm2-204') {
+
+            const objects = this.currentGame.draggableObjects;
+            const bagId = this.currentGame.bagContent?.id;
+
+            const lostEgg = Object.entries(objects).find(([id, data]) =>
+                data.type === 'oeuf-rigolo' &&
+                !data.consumed &&
+                !data.inBag &&
+                id !== bagId &&
+                ['m2-205', 'm2-206', 'm2-207', 'm2-208']
+                    .includes(data.stepId)
+            );
+
+            if (lostEgg) {
+
+                // Supprimer l'œuf perdu
+                delete objects[lostEgg[0]];
+
+                // Supprimer les œufs de la scène, sauf ceux dans le sac
+                for (const [id, data] of Object.entries(objects)) {
+                    if (
+                        data.stepId === 'm2-204' &&
+                        !data.inBag &&
+                        id !== bagId
+                    ) {
+                        document.getElementById(id)?.remove();
+                        delete objects[id];
+                    }
+                }
+
+                // Régénérer les groupes d'œufs
+                this.initStepObjects(nextStep);
+            }
+        }
+
         this.spawnObjectOnEnter(nextStep);
     },
     savePirogue: function (stepId) {

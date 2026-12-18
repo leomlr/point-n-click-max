@@ -233,15 +233,27 @@ const MarlenBrando = {
             JSON.stringify(newGame)
         );
 
+        // Réinitialiser le sac
+        this.Objects.resetBag();
+
+        // Remplacer la partie en mémoire
+        this.currentGame = newGame;
+        this.Objects.currentGame = this.currentGame;
+
+        // Réinitialiser les objets
+        this.Objects.createDraggableObjects();
+
+        // Sauvegarder la nouvelle partie
+        this.saveGameInLS();
+
         // Actualiser l'histoire dans l'URL
         const url = new URL(window.location.href);
-
         url.searchParams.set("adventure", adventure);
-
         window.history.replaceState(window.history.state, "", url.href);
 
-        // Recharger entièrement le moteur du jeu
-        window.location.reload();
+        // Afficher l'étape de départ sans recharger la page
+        this.isArrivingToGame = true;
+        return this.applyStep(startStep);
     },
     isThrowStep: (id) => ["page-suspens", "page-suspens-bis", "continuer-plus-haut", "m-104", "m-192", "m-187"].includes(id),
     getFollowingSteps: function (toStepId) {
@@ -474,7 +486,7 @@ const MarlenBrando = {
             }
 
             if (clickZone.reset) {
-                this.resetGame();
+                return this.resetGame();
             }
 
             if (clickZone.manageCatapultes && typeof clickZone.manageCatapultes == 'function') {
@@ -971,7 +983,7 @@ const MarlenBrando = {
                     const imageId = sprite.id === "lavelingeContent"
                         ? this.currentGame.lavelingeContent
                         : sprite.id;
-                    
+
                     const randomBetween = (min, max) =>
                         Math.random() * (max - min) + min;
 
@@ -1871,11 +1883,11 @@ const MarlenBrando = {
 
                 if (this.currentGame.lavelingeUneHeure) {
                     await this.applyStep(
-                    "HEPETT-lave-linge-fin-programme-une-heure"
+                        "HEPETT-lave-linge-fin-programme-une-heure"
                     )
                 } else {
                     await this.applyStep(
-                    "HEPETT-lave-linge-fin-programme"
+                        "HEPETT-lave-linge-fin-programme"
                     )
                 };
 
@@ -3085,7 +3097,7 @@ const MarlenBrando = {
             id: "village-1",
             level: 2,
             img: "histoire2/1.png",
-            sound: "village_de_noel.mp3",
+            ambiance: "village_de_noel.mp3",
             clickZones: [{
                 'toStep': "village-2",
                 'type': 'arrow',
@@ -3099,7 +3111,7 @@ const MarlenBrando = {
         }, {
             id: "village-2",
             img: "histoire2/2.png",
-            sound: "village_de_noel.mp3",
+            ambiance: "village_de_noel.mp3",
             clickZones: [{
                 'toStep': "village-3",
                 'type': 'arrow',
@@ -3113,6 +3125,7 @@ const MarlenBrando = {
         }, {
             id: "village-3",
             img: "histoire2/3.png",
+            ambiance: "village_de_noel.mp3",
             clickZones: [{
                 'toStep': "village-4",
                 'type': 'arrow',
@@ -3126,6 +3139,7 @@ const MarlenBrando = {
         }, {
             id: "village-4",
             img: "histoire2/4.png",
+            ambiance: "village_de_noel.mp3",
             clickZones: [{
                 'toStep': "village-5",
                 'type': 'arrow',
@@ -3139,6 +3153,7 @@ const MarlenBrando = {
         }, {
             id: "village-5",
             img: "histoire2/5.png",
+            ambiance: "village_de_noel.mp3",
             clickZones: [{
                 'toStep': "village-6",
                 'type': 'arrow',

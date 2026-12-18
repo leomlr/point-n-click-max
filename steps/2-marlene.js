@@ -2360,41 +2360,42 @@ MarlenBrando.GamePaths.marlene2 = [
         id: "m2-204",
         img: "histoire2/204.png",
         draggableObjects: {
+            resetOnEnter: true,
             groups: [{
+                type: 'oeuf-rigolo',
+                count: 1,
+                left: [28, 88],
+                top: [65, 82],
+                width: 20
+            }, {
                 type: 'oeuf',
-                count: 3,
+                count: 9,
                 left: [55, 88],
                 top: [57, 64],
                 width: 20
             }, {
                 type: 'oeuf',
-                count: 4,
+                count: 12,
                 left: [28, 88],
                 top: [65, 75],
                 width: 20
             }, {
                 type: 'oeuf',
-                count: 3,
+                count: 9,
                 left: [5, 88],
                 top: [76, 83],
                 width: 20
             }, {
                 type: 'oeuf',
-                count: 1,
+                count: 3,
                 left: [5, 30],
                 top: [85, 92],
                 width: 20
             }, {
                 type: 'oeuf',
-                count: 1,
+                count: 3,
                 left: [65, 88],
                 top: [85, 92],
-                width: 20
-            }, {
-                type: 'oeuf-rigolo',
-                count: 1,
-                left: [28, 88],
-                top: [65, 82],
                 width: 20
             }]
         },
@@ -2469,20 +2470,18 @@ MarlenBrando.GamePaths.marlene2 = [
         id: "m2-173",
         img: "histoire2/173.png",
         draggableObjects: {
-            draggableObjects: {
-                spawnOnEnter: {
-                    type: 'lait',
-                    count: 4,
-                    width: 32,
-                    rotation: 0,
-                    positions: [
-                        { left: 69, top: 75 },
-                        { left: 73, top: 77 },
-                        { left: 60, top: 76 },
-                        { left: 63, top: 80 }
-                    ]
-                }
-            },
+            spawnOnEnter: {
+                type: 'lait',
+                count: 4,
+                width: 32,
+                rotation: 0,
+                positions: [
+                    { left: 69, top: 75 },
+                    { left: 73, top: 77 },
+                    { left: 60, top: 76 },
+                    { left: 63, top: 80 }
+                ]
+            }
         },
         receptacles: [{
             id: 'ingredient1',
@@ -3054,9 +3053,12 @@ MarlenBrando.GamePaths.marlene2 = [
             width: 50,
             from: [90, 72],
             to: [5, 25],
+            // clicks: () => MarlenBrando.adminMode ? 10 : 100,
+            // decaySpeed: 8,
+            // decayDelay: 150,
             clicks: () => MarlenBrando.adminMode ? 10 : 100,
-            decaySpeed: 8,
-            decayDelay: 150,
+            decaySpeed: 3,
+            decayDelay: 400,
             toStep: "m2-218"
         }
     }, {

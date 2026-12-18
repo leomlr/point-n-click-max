@@ -356,6 +356,56 @@ MarlenBrando.GamePaths.HEPETT = [
             }
         }]
     }, {
+        id: "credits",
+        img: "histoire1/Crédits.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 4.5,
+                'top': 89,
+                'width': 23.5,
+                'height': 8,
+                'rotate': 180
+            }
+        }, {
+            'toStep': "credits-2",
+            'type': 'oval',
+            'pos': {
+                'left': 36.5,
+                'top': 87,
+                'width': 15.5,
+                'height': 7.5
+            }
+        }]
+    }, {
+        id: "credits-2",
+        img: "histoire1/Crédits2.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "credits",
+            'type': 'arrow',
+            'pos': {
+                'left': 4.5,
+                'top': 89,
+                'width': 23.5,
+                'height': 8,
+                'rotate': 180
+            }
+        }, {
+            'toStep': "village-1",
+            'path': 'VDN2',
+            'reset': true,
+            'type': 'oval',
+            'pos': {
+                'left': 36.5,
+                'top': 38,
+                'width': 25.5,
+                'height': 12.5
+            }
+        }]
+    }, {
         id: "salle-de-jeux",
         img: "histoire2/salledejeux.png",
         ambiance: "SLPPE.mp3",
