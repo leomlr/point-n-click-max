@@ -2810,6 +2810,7 @@ const ObjectMedias = {
     'bouton-hacker-riviere': 'bouton_rouge-riviere.png',
     'bouton-invoquer-ingredients': 'bouton_rouge-invoquer-infredients.png',
     'bouton-prevenir-admins': 'bouton_rouge-bouzin.png',
+    'bouton-cool': 'bouton_vert-Cool.png',
 
     'sudoku': 'sudoku.png',
     'pressoir': 'pressoir.png',

@@ -499,6 +499,22 @@ MarlenBrando.GamePaths.HEPETT = [
         id: "HEPETT-jeu-en-construction",
         img: "histoire2/HEPETT-jeu-en-construction.png",
         ambiance: "SLPPE.mp3",
+        sprite: {
+            id: 'bouton-cool',
+            'left': 27,
+            'top': 10,
+            'width': 36
+        },
+        clickZones: [{
+            'toStep': 'salle-de-jeux',
+            'type': 'oval',
+            'pos': {
+                'left': 33,
+                'top': 10.5,
+                'width': 25,
+                'height': 11
+            }
+        }]
     }, {
         id: "snake-choisir-joueur",
         img: "histoire2/snake-choisir-joueur.png",
