@@ -2,6 +2,7 @@ MarlenBrando.Objects = {
     DEFAULT_OBJ_SIZE: 32,
     NO_ROTATION_TYPES: [
         'millenium-droit',
+        'kristen'
     ],
     init: function (currentGame, adminMode) {
         this.currentGame = currentGame;
@@ -563,7 +564,7 @@ MarlenBrando.Objects = {
     },
     manageBagView: async function (step) {
         const bagContainer = document.getElementById("attached-bag-container");
-        const allowedBagPaths = ["marlene2"];
+        const allowedBagPaths = ["marlene2", "reunification2"];
         if (
             step.hideBag ||
             !this.currentGame.hasBag ||
@@ -857,8 +858,16 @@ MarlenBrando.Objects = {
 
                     const config = step?.onBagDrop;
 
-                    if (config?.types.includes(data.type)) {
-                        await MarlenBrando.applyStep(config.toStep);
+                    if (config?.types?.includes(data.type)) {
+
+                        if (config.setFlag) {
+                            this.currentGame[config.setFlag] = true;
+                            MarlenBrando.saveGameInLS();
+                        }
+
+                        if (config.toStep) {
+                            await MarlenBrando.applyStep(config.toStep);
+                        }
                     }
 
                     return;
@@ -1661,6 +1670,44 @@ MarlenBrando.Objects = {
         const config = step.draggableObjects?.spawnOnEnter;
 
         if (!config) return;
+
+        if (
+            config.unique &&
+            Object.values(this.currentGame.draggableObjects).some(
+                data => data.type === config.type
+            )
+        ) {
+            return;
+        }
+
+        if (config.fromStep && config.fromStep !== this.currentGame.stepId) {
+            return;
+        }
+
+        if (config.repositionOnEnter) {
+
+            const entry = Object.entries(
+                this.currentGame.draggableObjects
+            ).find(([id, data]) =>
+                data.stepId === step.id &&
+                data.type === config.type &&
+                !data.consumed &&
+                !data.inBag &&
+                this.currentGame.bagContent?.id !== id
+            );
+
+            if (entry) {
+
+                const [, data] = entry;
+
+                data.left = this.getRandomPosition(config.left ?? 40);
+                data.top = this.getRandomPosition(config.top ?? 60);
+                data.rotation = config.rotation ?? 0;
+                data.width = config.width ?? this.DEFAULT_OBJ_SIZE;
+
+                delete data.receptacleId;
+            }
+        }
 
         const count = config.count ?? 1;
 
@@ -2598,12 +2645,15 @@ const ObjectMedias = {
     'electricien': 'électricien grosse tête.png',
     'tigre': 'tigre2.png',
     'flamingo': 'flamingo.png',
+    'kristen': 'kristen.png',
 
     'menthe': 'feuille 1.png',
     'erable': 'feuille 2.png',
 
     'millenium-gauche': 'faucon millénium gauche.png',
     'millenium-droit': 'faucon millénium droite.png',
+    'faucon-feu-gauche': 'faucon feu gauche.png',
+    'faucon-feu-droit': 'faucon feu droite.png',
 
     'essuie-glace': 'essuie-glace.png',
     'sable': 'sable.png',
@@ -2613,6 +2663,8 @@ const ObjectMedias = {
     'oeuf': 'oeuf.png',
     'oeuf-rigolo': 'oeuf rigolo.png',
     'gaufre': 'gaufre.png',
+    'tresor': 'trésor.png',
+    'bulletin-vote': 'bulletin de vote.png',
 
     'bouton-elec-admin': 'bouton_rouge-admin-elec.png',
     'bouton-pondre-gaufre': 'bouton_rouge-serrure.png',

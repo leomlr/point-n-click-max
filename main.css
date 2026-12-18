@@ -699,3 +699,18 @@ canvas {
     z-index: 135;
     pointer-events: none !important;
 }
+
+.vote-urn {
+    position: absolute;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 80;
+}
+
+.vote-ballot {
+    position: absolute;
+    object-fit: fill;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 1px 1px #0005);
+}

@@ -201,6 +201,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-104",
         img: "histoire2/104.png",
+        ambiance: "Reflexion2.mp3",
         clickZones: [{
             'toStep': "zz2-105",
             'type': 'square',
@@ -214,6 +215,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-105",
         img: "histoire2/105.png",
+        ambiance: "Reflexion2.mp3",
         clickZones: [{
             'toStep': "zz2-106",
             'type': 'square',
@@ -227,6 +229,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-106",
         img: "histoire2/106.png",
+        ambiance: "Reflexion2.mp3",
         clickZones: [{
             'toStep': "game-over",
             'path': 'game-over',
@@ -1517,22 +1520,11 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-140",
         img: "histoire2/140.png",
-
-        sprite: {
-            id: 'millenium-gauche',
-            left: 41,
-            top: 48,
-            width: 15
-        },
-
         draggableObjects: {
             resetOnEnter: false,
             clearOnExit: false,
-
             groups: Array.from({ length: 6 }, (_, row) => {
-
                 const count = 6 - row;
-
                 return Array.from({ length: count }, (_, col) => ({
                     type: 'sable',
                     count: 1,
@@ -1540,15 +1532,14 @@ MarlenBrando.GamePaths.zblugzor2 = [
                     top: 65 - row * 6,
                     rotation: 0
                 }));
-
             }).flat()
         },
         sprite: {
             id: 'millenium-gauche',
             left: 46,
             top: 50,
-            width: 47,
-            condition: (currentGame) => !currentGame.milleniumLeftCollected
+            width: 47
+            //condition: (currentGame) => !currentGame.milleniumLeftCollected
         },
         clickZones: [{
             'toStep': 'zz2-160',
@@ -1581,7 +1572,8 @@ MarlenBrando.GamePaths.zblugzor2 = [
         },
         clickZones: [{
             'toStep': "zz2-162",
-            'toStepCondition': (currentGame) => currentGame.milleniumRightCollected ? "m2-227" : "zz2-162",
+            'toStepCondition': (currentGame) => currentGame.milleniumRightCollected ? "reu2-227" : "zz2-162",
+            'toPathCondition': (currentGame, toStepId) => toStepId == "reu2-227" ? 'reunification2': null,
             'type': 'arrow',
             'pos': {
                 'left': 73,

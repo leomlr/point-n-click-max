@@ -339,6 +339,13 @@ const MarlenBrando = {
 
         this.gameContainer.appendChild(zone);
 
+        if (clickZone.vote) {
+            zone.classList.add("vote-zone");
+            zone.style.touchAction = "manipulation";
+            zone.style.pointerEvents = "none";
+            return;
+        }
+
         // Zone de déplacement par clics
         if (clickZone.clickMove) {
 
@@ -1069,6 +1076,10 @@ const MarlenBrando = {
             await this.initClickMove(step.clickMove);
         }
 
+        if (step.vote) {
+            this.initVote(step.vote);
+        }
+
         if (step.id === "zz2-108") {
             document.querySelectorAll("#draggable-container .draggable")
                 .forEach(el => el.style.pointerEvents = "none");
@@ -1231,6 +1242,7 @@ const MarlenBrando = {
     },
 
     removeElementsFromPreviousStep: function () {
+        this.stopVote();
         Object.keys(this.rotationAnimations).forEach(id => {
             this.stopSpriteRotation(id);
         });
@@ -2177,6 +2189,456 @@ const MarlenBrando = {
 
         //console.log("Nouvelle vitesse :", this.rotationSpeeds[id]);
     },
+    stopVote: function () {
+
+        clearInterval(this.voteTimer);
+        this.voteTimer = null;
+
+        document.querySelectorAll(".vote-urn")
+            .forEach(el => el.remove());
+    },
+
+    initVote: function (config) {
+
+        this.stopVote();
+
+        const zone = this.gameContainer.querySelector(".vote-zone");
+
+        if (!zone) return;
+
+        const total = config.count ?? 50;
+        const stepId = this.currentGame.stepId;
+        const path = this.currentGame.path;
+
+        // Récupération du vote sauvegardé
+        const savedVote = this.currentGame.votePause;
+
+        const resume =
+            savedVote?.stepId === stepId &&
+                savedVote.path === path
+                ? savedVote
+                : null;
+
+        // Ne jamais appliquer de réduction après une simple pause
+        const isPauseResume =
+            resume?.kind === "pause" ||
+            (resume && !resume.kind && config.pauseAt);
+
+        const reduction = Math.max(
+            0,
+            Math.min(100, config.resumeReduction ?? 0)
+        );
+
+        const retained = 1 - reduction / 100;
+
+        let playerVotes = Math.round(
+            (resume?.playerVotes ?? 0) * retained
+        );
+
+        let opponentVotes = Math.round(
+            (resume?.opponentVotes ?? 0) * retained
+        );
+
+        let pauseDone = resume?.pauseDone ?? Boolean(isPauseResume);
+        let completed = false;
+        let doomed = false;
+        let timer = null;
+
+        // Création des conteneurs des urnes
+        const createUrn = (pos) => {
+
+            const urn = document.createElement("div");
+
+            urn.className = "vote-urn";
+
+            Object.assign(urn.style, {
+                left: `${pos.left}%`,
+                top: `${pos.top}%`,
+                width: `${pos.width}%`,
+                height: pos.height != null
+                    ? `${pos.height}%`
+                    : "auto",
+                aspectRatio: pos.aspectRatio ?? 1.4
+            });
+
+            this.gameContainer.appendChild(urn);
+
+            return urn;
+        };
+
+        const playerUrn = createUrn(config.pos);
+        const opponentUrn = createUrn(config.opponentPos);
+
+        const isActive = () =>
+            zone.isConnected &&
+            playerUrn.isConnected &&
+            opponentUrn.isConnected &&
+            this.currentGame.stepId === stepId &&
+            this.currentGame.path === path;
+
+        // Création d'une image de bulletin
+        const createBallot = () => {
+
+            const ballot = document.createElement("img");
+
+            ballot.src =
+                `media/objets/${ObjectMedias[config.id] ?? config.id + ".png"}`;
+
+            ballot.className = "vote-ballot";
+            ballot.draggable = false;
+
+            return ballot;
+        };
+
+        // Restaurer les bulletins sans animation
+        const restoreBallots = (urn, ballots) => {
+
+            for (const style of ballots) {
+
+                const ballot = createBallot();
+
+                ballot.style.cssText = style;
+
+                urn.appendChild(ballot);
+            }
+        };
+
+        if (resume) {
+
+            restoreBallots(
+                playerUrn,
+                resume.playerBallots.slice(0, playerVotes)
+            );
+
+            restoreBallots(
+                opponentUrn,
+                resume.opponentBallots.slice(0, opponentVotes)
+            );
+
+            delete this.currentGame.votePause;
+
+            this.saveGameInLS();
+        }
+
+        // Sauvegarder le vote en cours
+        const saveVoteFor = (targetStepId, kind) => {
+
+            const saveBallots = urn =>
+                [...urn.querySelectorAll(".vote-ballot:not(.removing)")]
+                    .map(ballot => ballot.style.cssText);
+
+            this.currentGame.votePause = {
+                stepId: targetStepId,
+                path,
+                kind,
+                pauseDone,
+                playerVotes,
+                opponentVotes,
+                playerBallots: saveBallots(playerUrn),
+                opponentBallots: saveBallots(opponentUrn)
+            };
+
+            this.saveGameInLS();
+        };
+
+        // Ajouter un bulletin dans le tas
+        const addBallot = (urn, index) => {
+
+            const ballot = createBallot();
+
+            const row = Math.floor(index / 4);
+            const columns = [0, 2, 1, 3];
+            const column = columns[index % 4];
+
+            const left =
+                3 + column * 19 +
+                (Math.random() - 0.5) * 8;
+
+            const bottom =
+                (config.startBottom ?? 2) +
+                row * (config.rowHeight ?? 9.5) +
+                Math.random() * 5;
+
+            const rotation =
+                (Math.random() - 0.5) * 65;
+
+            Object.assign(ballot.style, {
+                left: `${left}%`,
+                bottom: `${bottom}%`,
+                width: "40%",
+                height: "23%",
+                transform: `rotate(${rotation}deg)`
+            });
+
+            urn.appendChild(ballot);
+
+            // Animation de chute
+            const distance =
+                urn.clientHeight *
+                Math.max(0, 1 - (bottom + 23) / 100);
+
+            ballot.animate([
+                {
+                    transform: `translateY(-${distance + 20}px)
+                    rotate(${rotation + 40}deg)`
+                },
+                {
+                    transform: `rotate(${rotation}deg)`
+                }
+            ], {
+                duration: 300,
+                easing: "ease-in"
+            });
+        };
+
+        // Retirer un ou plusieurs bulletins
+        const removeBallots = (urn, count) => {
+
+            const ballots = [
+                ...urn.querySelectorAll(".vote-ballot:not(.removing)")
+            ];
+
+            const removed = Math.min(count, ballots.length);
+
+            for (let i = 0; i < removed; i++) {
+
+                const ballot = ballots.pop();
+
+                ballot.classList.add("removing");
+
+                // Annuler l'éventuelle animation de chute
+                ballot.getAnimations().forEach(animation => {
+                    animation.cancel();
+                });
+
+                ballot.animate([
+                    {
+                        opacity: 1,
+                        transform: ballot.style.transform
+                    },
+                    {
+                        opacity: 0,
+                        transform: "translateY(-40px) rotate(45deg)"
+                    }
+                ], {
+                    duration: 250,
+                    easing: "ease-out",
+                    fill: "forwards"
+                }).onfinish = () => ballot.remove();
+            }
+
+            return removed;
+        };
+
+        // Arrêter le timer de cette session
+        const stopTimer = () => {
+
+            clearInterval(timer);
+
+            if (this.voteTimer === timer) {
+                this.voteTimer = null;
+            }
+
+            timer = null;
+        };
+
+        // Démarrer ou modifier la vitesse du vote adverse
+        const startTimer = delay => {
+
+            stopTimer();
+
+            timer = setInterval(opponentTick, delay);
+
+            this.voteTimer = timer;
+        };
+
+        // Fin du vote
+        const finish = async (won) => {
+
+            if (completed) return;
+
+            completed = true;
+
+            stopTimer();
+
+            zone.style.pointerEvents = "none";
+
+            await this.sleep_ms(500);
+
+            if (!isActive()) return;
+
+            if (won) {
+
+                // Conserver le vote pour une autre étape
+                if (config.resumeAt) {
+                    saveVoteFor(config.resumeAt, "transfer");
+                }
+
+                await this.applyStep(config.toStep);
+
+            } else if (config.loseStep) {
+
+                await this.applyStep(config.loseStep);
+
+            } else {
+
+                this.initVote(config);
+            }
+        };
+
+        // Mise en pause du vote
+        const pauseVote = async () => {
+
+            if (completed || pauseDone) return;
+
+            pauseDone = true;
+            completed = true;
+
+            stopTimer();
+
+            zone.style.pointerEvents = "none";
+
+            // Sauvegarder pour reprendre cette même étape
+            saveVoteFor(stepId, "pause");
+
+            await this.applyStep(config.pauseAt.toStep);
+        };
+
+        // Vote manuel du joueur
+        zone.style.pointerEvents = "auto";
+
+        zone.onclick = event => {
+
+            event.preventDefault();
+
+            if (
+                completed ||
+                doomed ||
+                !isActive() ||
+                playerVotes >= total
+            ) {
+                return;
+            }
+
+            addBallot(playerUrn, playerVotes);
+
+            playerVotes++;
+
+            // Pouvoir de Kristen
+            if (config.playerRemovesVotes) {
+
+                const count = Math.min(
+                    config.playerRemovesVotes,
+                    opponentVotes
+                );
+
+                opponentVotes -= removeBallots(
+                    opponentUrn,
+                    count
+                );
+            }
+
+            // Victoire classique hors checkpoint scénarisé
+            if (!config.checkpoint && playerVotes >= total) {
+
+                finish(true);
+            }
+        };
+
+        // Vote automatique de l'adversaire
+        const opponentTick = () => {
+
+            if (completed || !isActive()) {
+
+                stopTimer();
+
+                return;
+            }
+
+            // Ajouter un vote à Yglorg
+            addBallot(opponentUrn, opponentVotes);
+
+            opponentVotes++;
+
+            // Retirer un vote au joueur
+            if (config.opponentRemovesVote && playerVotes > 0) {
+
+                playerVotes -= removeBallots(playerUrn, 1);
+            }
+
+            // Déclencher la pause une seule fois
+            if (
+                config.pauseAt &&
+                !pauseDone &&
+                opponentVotes >= Math.ceil(
+                    total * config.pauseAt.opponent / 100
+                )
+            ) {
+
+                pauseVote();
+
+                return;
+            }
+
+            // Défaite accélérée
+            if (!doomed && config.fastLoss) {
+
+                const opponentThreshold = Math.ceil(
+                    total * config.fastLoss.opponent / 100
+                );
+
+                const playerThreshold = Math.ceil(
+                    total * config.fastLoss.player / 100
+                );
+
+                if (
+                    opponentVotes >= opponentThreshold &&
+                    playerVotes < playerThreshold
+                ) {
+
+                    doomed = true;
+
+                    zone.style.pointerEvents = "none";
+
+                    startTimer(
+                        config.fastLoss.delay ?? 100
+                    );
+                }
+            }
+
+            // Victoire scénarisée
+            if (!doomed && config.checkpoint) {
+
+                const opponentThreshold = Math.ceil(
+                    total * config.checkpoint.opponent / 100
+                );
+
+                const playerThreshold = Math.ceil(
+                    total * config.checkpoint.player / 100
+                );
+
+                if (
+                    opponentVotes === opponentThreshold &&
+                    playerVotes >= playerThreshold
+                ) {
+
+                    finish(true);
+
+                    return;
+                }
+            }
+
+            // Défaite définitive
+            if (opponentVotes >= total) {
+
+                finish(false);
+            }
+        };
+
+        // Lancer le vote automatique
+        startTimer(config.opponentDelay ?? 500);
+    },
+
     GamePaths: {
         bouzin: {
             id: "bouzin",
@@ -2774,4 +3236,8 @@ const MarlenBrando = {
     },
 }
 
-
+function removeObject(id) {
+    delete MarlenBrando.currentGame.draggableObjects[id];
+    document.getElementById(id)?.remove();
+    MarlenBrando.saveGameInLS();
+}

@@ -1711,15 +1711,14 @@ MarlenBrando.GamePaths.marlene2 = [
         id: "m2-170",
         img: "histoire2/170.png",
         draggableObjects: {
-            resetOnEnter: false,
-            clearOnExit: false,
-            groups: [{
+            spawnOnEnter: {
                 type: "essuie-glace",
                 count: 3,
                 left: [45, 75],
                 top: [65, 70],
-                width: 35
-            }]
+                width: 35,
+                rotation: 0
+            }
         },
         clickZones: [{
             'toStep': "m2-168",
@@ -1768,16 +1767,30 @@ MarlenBrando.GamePaths.marlene2 = [
             'toStep': "m2-187",
             'type': 'door',
             'pos': {
-                'left': 34.5,
-                'top': 47.5,
-                'width': 62,
-                'height': 21.5,
+                'left': 38.5,
+                'top': 45.5,
+                'width': 48,
+                'height': 17.5,
                 'rotate': -90
             }
         }]
     }, {
         id: "m2-187",
         img: "histoire2/187.png",
+        draggableObjects: {
+            spawnOnEnter: {
+                type: 'tresor',
+                fromStep: 'm2-175',
+                left: 78,
+                top: 57,
+                width: 19,
+                rotation: 0
+            }
+        },
+        onBagDrop: {
+            types: ['tresor'],
+            toStep: 'm2-188'
+        },
         clickZones: [{
             'toStep': "m2-175",
             'type': 'arrow',
@@ -1787,15 +1800,6 @@ MarlenBrando.GamePaths.marlene2 = [
                 'width': 26,
                 'height': 9.5,
                 'rotate': 90
-            }
-        }, {
-            'toStep': "m2-188",
-            'type': 'oval',
-            'pos': {
-                'left': 76,
-                'top': 56.5,
-                'width': 21,
-                'height': 11.5
             }
         }]
     }, {
@@ -2836,26 +2840,30 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-218",
         img: "histoire2/218.png",
-        sprite: {
-            id: 'millenium-droit',
-            left: 52,
-            top: 36,
-            width: 47,
-            condition: (currentGame) => !currentGame.milleniumRightCollected
+        draggableObjects: {
+            spawnOnEnter: {
+                type: 'millenium-droit',
+                unique: true,
+                left: 52,
+                top: 36,
+                width: 47,
+                rotation: 0
+            }
+        },
+        onBagDrop: {
+            types: ['millenium-droit'],
+            setFlag: 'milleniumRightCollected',
+            toStep: 'm2-219'
         },
         clickZones: [{
             'toStep': "m2-220",
             'type': 'oval',
             'pos': {
-                'left': 39,
-                'top': 80.5,
-                'width': 33,
+                'left': 30,
+                'top': 81,
+                'width': 32,
                 'height': 13
             }
-        }, {
-            'toStep': 'm2-219',
-            'type': 'square',
-            'spriteId': 'millenium-droit'
         }, {
             'toStep': "m2-174",
             'type': 'catatract',
@@ -2931,7 +2939,8 @@ MarlenBrando.GamePaths.marlene2 = [
         id: "m2-221",
         img: "histoire2/221.png",
         clickZones: [{
-            'toStepCondition': (currentGame) => currentGame.milleniumLeftCollected ? "m2-227" : "m2-222",
+            'toStepCondition': (currentGame) => currentGame.milleniumLeftCollected ? "reu2-227" : "m2-222",
+            'toPathCondition': (currentGame, toStepId) => toStepId == "reu2-227" ? 'reunification2' : null,
             'type': 'arrow',
             'pos': {
                 'left': 73,
@@ -3026,50 +3035,6 @@ MarlenBrando.GamePaths.marlene2 = [
             }
         }]
     }, {
-        id: "m2-227",
-        img: "histoire2/227.png",
-        clickZones: [{
-            'toStep': "m2-228",
-            'type': 'arrow',
-            'pos': {
-                'left': 72,
-                'top': 89.5,
-                'width': 24,
-                'height': 8
-            }
-        }]
-    }, {
-        id: "m2-228",
-        img: "histoire2/228.png",
-        clickZones: [{
-            'toStepCondition': (currentGame) => {
-                const bagId = currentGame.bagContent?.id;
-                const bagObject = bagId ? currentGame.draggableObjects?.[bagId] : null;
-                return bagObject?.type === "millenium-droit" && bagObject.inBag &&
-                    !bagObject.consumed ? "m2-231" : "m2-229";
-            },
-            'type': 'arrow',
-            'pos': {
-                'left': 72,
-                'top': 89.5,
-                'width': 24,
-                'height': 8
-            }
-        }]
-    }, {
-        id: "m2-229",
-        img: "histoire2/229.png",
-        clickZones: [{
-            'toStep': "m2-230",
-            'type': 'oval',
-            'pos': {
-                'left': 63,
-                'top': 83,
-                'width': 32,
-                'height': 13
-            }
-        }]
-    }, {
         id: "m2-230",
         img: "histoire2/230.png",
         clickZones: [{
@@ -3077,10 +3042,10 @@ MarlenBrando.GamePaths.marlene2 = [
             'type': 'oval',
             'clickMove': true,
             'pos': {
-                'left': 31,
-                'top': 80.5,
+                'left': 61,
+                'top': 78.5,
                 'width': 34,
-                'height': 12
+                'height': 13
             }
         }],
         clickMove: {
@@ -3094,92 +3059,11 @@ MarlenBrando.GamePaths.marlene2 = [
             toStep: "m2-218"
         }
     }, {
-        id: "m2-231",
-        img: "histoire2/231.png",
-        clickZones: [{
-            'toStep': "m2-232",
-            'type': 'oval',
-            'pos': {
-                'left': 63,
-                'top': 83,
-                'width': 32,
-                'height': 13
-            }
-        }]
-    }, {
-        id: "m2-232",
-        img: "histoire2/232.png",
-        receptacles: [{
-            id: 'millenium',
-            pos: {
-                left: 42,
-                top: 51,
-                width: 15,
-                height: 9
-            }
-        }],
-        onReceptaclesComplete: {
-            receptacles: ['millenium'],
-            types: ['millenium-droit'],
-            toStep: 'm2-233'
-        },
-        clickZones: [{
-            'toStep': "m2-231",
-            'type': 'arrow',
-            'pos': {
-                'left': 29,
-                'top': 88.5,
-                'width': 27,
-                'height': 10,
-                'rotate': 180
-            }
-        }]
-    }, {
-        id: "m2-233",
-        img: "histoire2/233.png",
-        sound: "epiphanie.mp3",
-        clickZones: [{
-            'toStepCondition': (currentGame) => currentGame.marleneEssuiGlaceDropped ? null : "m2-234",
-            'type': 'arrow',
-            'pos': {
-                'left': 71.5,
-                'top': 88,
-                'width': 23.5,
-                'height': 9
-            },
-            setFlag: 'milleniumReady'
-        }]
-    }, {
-        id: "m2-234",
-        img: "histoire2/234.png",
-        clickZones: [{
-            'toStep': "m2-235",
-            'type': 'arrow',
-            'pos': {
-                'left': 71.5,
-                'top': 88,
-                'width': 23.5,
-                'height': 9
-            }
-        }]
-    }, {
-        id: "m2-235",
-        img: "histoire2/235.png",
-        clickZones: [{
-            'toStep': "m2-230",
-            'type': 'oval',
-            'pos': {
-                'left': 63,
-                'top': 82,
-                'width': 29,
-                'height': 13
-            }
-        }]
-    }, {
         id: "m2-236",
         img: "histoire2/236.png",
         clickZones: [{
-            'toStep': "m2-237",
+            'toStep': "reu2-237",
+            'path': 'reunification2',
             'type': 'arrow',
             'pos': {
                 'left': 72.5,
@@ -3187,46 +3071,15 @@ MarlenBrando.GamePaths.marlene2 = [
                 'width': 23.5,
                 'height': 9
             }
-        }]
-    }, {
-        id: "m2-237",
-        img: "histoire2/237.png",
-        clickZones: [{
-            'toStep': "m2-238",
-            'type': 'arrow',
-            'pos': {
-                'left': 35,
-                'top': 87.5,
-                'width': 20,
-                'height': 8,
-                'rotate': 90
-            }
-        }]
-    }, {
-        id: "m2-238",
-        img: "histoire2/238.png",
-        clickZones: [{
-            'toStep': "m2-239",
-            'type': 'arrow',
-            'pos': {
-                'left': 71.5,
-                'top': 88,
-                'width': 23.5,
-                'height': 9
-            },
-        }]
-    }, {
-        id: "m2-239",
-        img: "histoire2/239.png",
-        clickZones: [{
-            'toStep': null,
+        }, {
+            'toStep': "m2-230",
             'type': 'oval',
             'pos': {
-                'left': 35.5,
-                'top': 80.5,
-                'width': 28.5,
-                'height': 12
-            },
+                'left': 33,
+                'top': 86.5,
+                'width': 27,
+                'height': 10
+            }
         }]
     }
 ]
