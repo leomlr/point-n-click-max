@@ -235,7 +235,7 @@ MarlenBrando.GamePaths.HEPETT = [
                 'height': 7
             }
         }, {
-            'toStep': null,
+            'toStep': "HEPETT-sudoku-marre-électroménagers",
             'type': 'oval',
             'pos': {
                 'left': 65,
@@ -1211,6 +1211,21 @@ MarlenBrando.GamePaths.HEPETT = [
             }
         }]
     }, {
+        id: "HEPETT-sudoku-marre-électroménagers",
+        img: "histoire2/HEPETT-sudoku-marre-électroménagers.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "sudoku",
+            'type': 'arrow',
+            'pos': {
+                'left': 67.5,
+                'top': 2,
+                'width': 27.5,
+                'height': 9,
+                'rotate': 180
+            }
+        }]
+    }, {
         id: "HEPETT-premium-distributeur",
         img: "histoire2/HEPETT-premium-distributeur.png",
         ambiance: "SLPPE.mp3",
@@ -1244,6 +1259,35 @@ MarlenBrando.GamePaths.HEPETT = [
             'pos': {
                 'left': 3.5,
                 'top': 86,
+                'width': 29.5,
+                'height': 11,
+                'rotate': 180
+            }
+        }]
+    }, {
+        id: "HEPETT-premium-victoire-badge",
+        img: "histoire2/HEPETT-premium-victoire-badge.png",
+        sound: "epiphanie.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-premium-victoire-cadeau",
+            'type': 'oval',
+            'pos': {
+                'left': 38,
+                'top': 83,
+                'width': 22.5,
+                'height': 10
+            }
+        }]
+    }, {
+        id: "HEPETT-premium-victoire-cadeau",
+        img: "histoire2/HEPETT-premium-victoire-cadeau.png",
+        sound: "epiphanie.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-premium-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 58.5,
+                'top': 84,
                 'width': 29.5,
                 'height': 11,
                 'rotate': 180

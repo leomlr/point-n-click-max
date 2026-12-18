@@ -71,6 +71,8 @@ MarlenBrando.Sudoku = {
             config.redGrid ?? config.initialGrid
         );
 
+        this.config.toStep = "HEPETT-premium-victoire-badge"
+
         ObjectMedias[this.config.gridId] = this.config.gridImage;
 
         for (let n = 1; n <= 9; n++) {
