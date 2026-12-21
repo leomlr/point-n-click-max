@@ -926,6 +926,22 @@ const MarlenBrando = {
             this.Objects.prepareStepObjects(step);
         }
 
+        if (
+            this.currentGame.stepId === "reu2-269" &&
+            step.id === "reu2-263"
+        ) {
+            const savedVote = this.currentGame.votePause;
+
+            this.currentGame.votePause = {
+                ...savedVote,
+                stepId: "reu2-263",
+                path: "reunification2",
+                kind: "pause",
+                pauseDone: true,
+                forcedLoss: true
+            };
+        }
+
         this.currentGame.stepId = step.id;
         this.updatePremiumBadge();
         if (this.isArrivingToGame && step.video && step.atEndStep) {
@@ -2048,7 +2064,7 @@ const MarlenBrando = {
             let text_i = 1;
             const displayLoadingText = async () => {
                 document.getElementById("loading-text").textContent = "";
-                await this.sleep_ms(500);
+                await this.sleep_ms(forcedLoss ? 1500 : 500);
                 if (text_i > 2) {
                     clearInterval(this.intervalId);
                 } else {
@@ -2558,10 +2574,25 @@ const MarlenBrando = {
             (resume?.opponentVotes ?? 0) * retained
         );
 
+        // Limiter l'avance adverse lors d'une reprise
+        if (resume && config.resumeOpponentMax != null) {
+            opponentVotes = Math.min(
+                opponentVotes,
+                Math.floor(total * config.resumeOpponentMax / 100)
+            );
+        }
+
         let pauseDone = resume?.pauseDone ?? Boolean(isPauseResume);
         let completed = false;
-        let doomed = false;
+        const forcedLoss = resume?.forcedLoss === true;
+        let doomed = forcedLoss;
         let timer = null;
+
+        let playerClicks = 0;
+        const voteStartTime = performance.now();
+
+        // Vérification uniquement lors du premier vote
+        let earlyLossChecked = !config.earlyLoss || pauseDone;
 
         // Création des conteneurs des urnes
         const createUrn = (pos) => {
@@ -2842,6 +2873,7 @@ const MarlenBrando = {
             addBallot(playerUrn, playerVotes);
 
             playerVotes++;
+            playerClicks++;
 
             // Pouvoir de Kristen
             if (config.playerRemovesVotes) {
@@ -2859,43 +2891,86 @@ const MarlenBrando = {
 
             // Victoire classique hors checkpoint scénarisé
             if (!config.checkpoint && playerVotes >= total) {
-
                 finish(true);
             }
         };
+
+        // Apparition différée d'un objet pendant le vote
+        if (
+            !forcedLoss &&
+            config.delayedObject &&
+            (!config.delayedObject.afterPause || pauseDone)
+        ) {
+            const obj = config.delayedObject;
+
+            setTimeout(async () => {
+
+                if (completed || doomed || !isActive()) return;
+
+                this.Objects.createDraggableObject(
+                    obj.type,
+                    stepId,
+                    obj.top,
+                    obj.left,
+                    obj.width,
+                    obj.rotation ?? 0
+                );
+
+                await this.Objects.showDraggableObjects();
+
+                this.saveGameInLS();
+
+            }, obj.delay);
+        }
 
         // Vote automatique de l'adversaire
         const opponentTick = () => {
 
             if (completed || !isActive()) {
-
                 stopTimer();
-
                 return;
             }
 
             // Ajouter un vote à Yglorg
             addBallot(opponentUrn, opponentVotes);
-
             opponentVotes++;
 
             // Retirer un vote au joueur
             if (config.opponentRemovesVote && playerVotes > 0) {
-
                 playerVotes -= removeBallots(playerUrn, 1);
             }
 
-            // Déclencher la pause une seule fois
+            // Défaite anticipée si le joueur ne participe pas assez
             if (
-                config.pauseAt &&
-                !pauseDone &&
-                opponentVotes >= Math.ceil(
-                    total * config.pauseAt.opponent / 100
-                )
+                !earlyLossChecked &&
+                performance.now() - voteStartTime >= config.earlyLoss.duration
             ) {
+                earlyLossChecked = true;
 
+                if (playerClicks < config.earlyLoss.minClicks) {
+
+                    doomed = true;
+
+                    // Empêcher le joueur de continuer à voter
+                    zone.style.pointerEvents = "none";
+
+                    // Calculer le nombre de bulletins restants
+                    const remaining = Math.max(1, total - opponentVotes);
+
+                    // Remplir l'urne de Yglorg en une seconde
+                    startTimer(
+                        (config.earlyLoss.fillDuration ?? 1000) / remaining
+                    );
+
+                    return;
+                }
+            }
+
+            // Déclencher la pause une seule fois
+            if (!doomed && config.pauseAt &&
+                !pauseDone && opponentVotes >= Math.ceil(total * config.pauseAt.opponent / 100)
+            ) {
                 pauseVote();
-
                 return;
             }
 
@@ -2937,7 +3012,7 @@ const MarlenBrando = {
                 );
 
                 if (
-                    opponentVotes === opponentThreshold &&
+                    opponentVotes >= opponentThreshold &&
                     playerVotes >= playerThreshold
                 ) {
 
@@ -2955,7 +3030,21 @@ const MarlenBrando = {
         };
 
         // Lancer le vote automatique
-        startTimer(config.opponentDelay ?? 500);
+        if (forcedLoss) {
+
+            zone.style.pointerEvents = "none";
+
+            const remaining = total - opponentVotes;
+
+            if (remaining <= 0) {
+                finish(false);
+            } else {
+                startTimer(3000 / remaining);
+            }
+
+        } else {
+            startTimer(config.opponentDelay ?? 500);
+        }
     },
 
     updateAdventureUrl: function () {

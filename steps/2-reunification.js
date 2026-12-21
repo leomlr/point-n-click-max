@@ -10,8 +10,7 @@ MarlenBrando.GamePaths.reunification2 = [
                 currentGame.milleniumReady &&
                 !Object.values(currentGame.draggableObjects ?? {}).some(obj =>
                     obj.type === 'millenium-droit' &&
-                    !obj.consumed &&
-                    !obj.inBag &&
+                    !obj.consumed && !obj.inBag &&
                     MarlenBrando.Objects.getLocationId(obj.stepId) === 'la-plaine'
                 )
         },
@@ -605,13 +604,13 @@ MarlenBrando.GamePaths.reunification2 = [
         },
         vote: {
             id: 'bulletin-vote',
-            opponentDelay: 350,
+            opponentDelay: 450,
             opponentRemovesVote: true,
             resumeReduction: 30,
             resumeAt: 'reu2-268',
             checkpoint: {
                 opponent: 75,
-                player: 50
+                player: 35
             },
             pos: {
                 left: 60,
@@ -631,12 +630,26 @@ MarlenBrando.GamePaths.reunification2 = [
                 opponent: 30,
                 toStep: 'reu2-264'
             },
+            earlyLoss: {
+                duration: 3000,
+                minClicks: 3,
+                fillDuration: 1000
+            },
             count: 50,
             rowHeight: 5.5,
             fastLoss: {
                 opponent: 50,
-                player: 30,
+                player: 20,
                 delay: 100
+            },
+            delayedObject: {
+                delay: 8000,
+                afterPause: true,
+                type: 'erable',
+                left: 45,
+                top: 81,
+                width: 30,
+                rotation: 0
             },
         },
         clickZones: [{
@@ -697,6 +710,7 @@ MarlenBrando.GamePaths.reunification2 = [
             rowHeight: 5.5,
 
             resumeReduction: 30,
+            resumeOpponentMax: 40,
 
             opponentDelay: 600,
             opponentRemovesVote: true,
@@ -750,6 +764,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-266",
         img: "histoire2/266.png",
+        sound: "fail.mp3",
         hideBag: true,
         clickZones: [{
             'toStep': "reu2-270",
