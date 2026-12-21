@@ -858,6 +858,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
             src: "histoire2/popup.gif",
             class: "popup-common popup-congratulations"
         }],
+        ambiance: "dechirax.mp3",
         clickZones: [{
             'toStep': "zz2-gif-bravo",
             'type': 'square',
@@ -874,6 +875,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
             src: "histoire2/bravo.gif",
             class: "popup-common bravo"
         }],
+        ambiance: "dechirax.mp3",
         clickZones: [{
             'toStep': "zz2-gif-chien",
             'type': 'square',
@@ -889,7 +891,9 @@ MarlenBrando.GamePaths.zblugzor2 = [
         gif: [{
             src: "histoire2/chien.gif",
             class: "popup-common chien"
-        }], clickZones: [{
+        }],
+        ambiance: "dechirax.mp3",
+        clickZones: [{
             'toStep': "zz2-104",
             'type': 'square',
             'pos': {
@@ -970,17 +974,18 @@ MarlenBrando.GamePaths.zblugzor2 = [
         clickZones: [{
             'toStep': "game-over",
             'path': 'game-over',
-            'type': 'arrow',
+            'type': 'square',
             'pos': {
-                'left': 73,
-                'top': 90,
-                'width': 23,
-                'height': 9
+                'left': 0,
+                'top': 15,
+                'width': 100,
+                'height': 60
             }
         }]
     }, {
         id: "zz2-122",
         img: "histoire2/122.png",
+        sound: "hyper_suspens.mp3",
         sprite: {
             id: 'zblugzor',
             left: -3,
@@ -1029,6 +1034,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-124",
         img: "histoire2/124.png",
+        sound: "Trop_tard.mp3",
         clickZones: [{
             'toStep': "zz2-125",
             'type': 'arrow',
@@ -1042,6 +1048,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-125",
         img: "histoire2/125.png",
+        sound: "Bravo.mp3",
         clickZones: [{
             'toStep': "zz2-126",
             'type': 'arrow',
@@ -1070,6 +1077,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-123",
         img: "histoire2/123.png",
+        sound: "Bravo.mp3",
         clickZones: [{
             'toStep': "zz2-127",
             'type': 'arrow',
@@ -1226,6 +1234,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-134",
         img: "histoire2/134.png",
+        sound: "Bravo.mp3",
         clickZones: [{
             'toStep': "zz2-135",
             'type': 'arrow',
@@ -1515,6 +1524,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-156",
         img: "histoire2/156.png",
+        sound: "fail.mp3",
         clickZones: [{
             'toStep': null,
             'toStepCondition': (currentGame) =>
@@ -1584,6 +1594,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-157",
         img: "histoire2/157.png",
+        sound: "fail.mp3",
         clickZones: [{
             'toStep': 'game-over',
             'path': 'game-over',
@@ -1761,6 +1772,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-154",
         img: "histoire2/154.png",
+        sound: "fail.mp3",
         clickZones: [{
             'toStep': 'game-over',
             'path': 'game-over',
@@ -1775,6 +1787,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-153",
         img: "histoire2/153.png",
+        sound: "fail.mp3",
         clickZones: [{
             'toStep': 'game-over',
             'path': 'game-over',
@@ -1789,6 +1802,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-152",
         img: "histoire2/152.png",
+        sound: "fail.mp3",
         clickZones: [{
             'toStep': 'game-over',
             'path': 'game-over',
@@ -1908,10 +1922,9 @@ MarlenBrando.GamePaths.zblugzor2 = [
         },
         sprite: {
             id: 'millenium-gauche',
-            left: 46,
-            top: 50,
-            width: 47
-            //condition: (currentGame) => !currentGame.milleniumLeftCollected
+            left: 47,
+            top: 52,
+            width: 46
         },
         clickZones: [{
             'toStep': 'zz2-160',
@@ -1944,7 +1957,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
         },
         clickZones: [{
             'toStep': "zz2-162",
-            'toStepCondition': (currentGame) => currentGame.milleniumRightCollected ? "reu2-227" : "zz2-162",
+            'toStepCondition': (currentGame) => currentGame.marleneInLand || currentGame.milleniumReady ? "reu2-227" : "zz2-162",
             'toPathCondition': (currentGame, toStepId) => toStepId == "reu2-227" ? 'reunification2' : null,
             'type': 'arrow',
             'pos': {

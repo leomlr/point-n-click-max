@@ -179,17 +179,9 @@ const MarlenBrando = {
     resetGame: function () {
 
         // Déterminer l'histoire depuis laquelle le reset est effectué
-        const adventure = this.currentGame.path === "HEPETT"
-            ? "2"
-            : "1";
-
-        const startStep = adventure === "2"
-            ? "village-1"
-            : "start-1";
-
-        const startPath = adventure === "2"
-            ? "VDN2"
-            : "VDN1";
+        const adventure = this.currentGame.path === "HEPETT" ? "2" : "1";
+        const startStep = adventure === "2" ? "village-1" : "start-1";
+        const startPath = adventure === "2" ? "VDN2" : "VDN1";
 
         // Conserver uniquement l'historique précédent
         const history = [...(this.currentGame.history ?? [])];
@@ -227,7 +219,8 @@ const MarlenBrando = {
             electricianUnlocked: false,
             trappeUnlocked: false,
             HEPETTAccess1: false,
-            HEPETTAccess2: false
+            HEPETTAccess2: false,
+            marleneInLand: false
         };
 
         // Remplacer intégralement l'ancienne sauvegarde
@@ -451,12 +444,17 @@ const MarlenBrando = {
 
         zone.onclick = async () => {
             // Gestion du clavier numérique
-            // Gestion du clavier numérique
             if (clickZone.key != null) {
 
                 const input = document.getElementById("mdp-input");
 
-                if (/^[0-9*#]$/.test(clickZone.key)) {
+                if (!input) return;
+
+                if (clickZone.key === "removeDigit") {
+
+                    input.value = input.value.slice(0, -1);
+
+                } else if (/^[0-9*#]$/.test(clickZone.key)) {
 
                     if (input.maxLength < 0 ||
                         input.value.length < input.maxLength) {
@@ -888,9 +886,17 @@ const MarlenBrando = {
         } else {
             const path = this.currentGame.path;
 
-            if (this.ADVENTURE_PATHS[1].includes(path)) {
+            // Retrouver l'histoire d'origine lors d'une transition
+            const levelPath = path === "Transition"
+                ? (this.currentGame.history ?? []).findLast(entry =>
+                    this.ADVENTURE_PATHS[1].includes(entry.path) ||
+                    this.ADVENTURE_PATHS[2].includes(entry.path)
+                )?.path
+                : path;
+
+            if (this.ADVENTURE_PATHS[1].includes(levelPath)) {
                 this.currentGame.level = { stepId: "start-1", path: "VDN1" };
-            } else if (this.ADVENTURE_PATHS[2].includes(path)) {
+            } else if (this.ADVENTURE_PATHS[2].includes(levelPath)) {
                 this.currentGame.level = { stepId: "village-1", path: "VDN2" };
             }
             this.addDiscoveredStep(step.id);
@@ -907,8 +913,12 @@ const MarlenBrando = {
                 this.currentGame.deads += 1;
             } else if (this.currentGame.level?.stepId === "village-1") {
                 this.currentGame.deads2 += 1;
+
+                // Restaurer Kristina à son emplacement initial
+                this.Objects.restoreKristen();
             }
         }
+
         if (step.isSaveStep) {
             this.currentGame.saveStepId = id;
         }
@@ -1145,7 +1155,35 @@ const MarlenBrando = {
         if (step.id == "m2-30" && !this.currentGame.hasBag) {
             await this.Objects.showSprite("bag", 10, 40, 25);
         }
+
+        // Garantir la présence du sac lors de la réunification
+        if (step.id === "reu2-227") {
+            this.currentGame.hasBag = true;
+        }
+
         await this.Objects.manageBagView(step);
+
+        // Donner automatiquement un objet à l'arrivée dans une étape
+        const bagReward = step.giveBagObjectOnEnter;
+
+        if (
+            bagReward &&
+            this.currentGame.hasBag &&
+            (!this.currentGame.bagContent?.id || step.id === "reu2-227") &&
+            (!bagReward.condition || bagReward.condition(this.currentGame))
+        ) {
+            await this.Objects.giveBagObject(
+                step.id === "reu2-227" ? {
+                    ...bagReward,
+                    dropPrevious: {
+                        stepId: step.id,
+                        left: 40,
+                        top: 65
+                    },
+                    reuseExisting: true
+                } : bagReward
+            );
+        }
 
         if (step.sudoku) {
             await this.Sudoku.init(step.sudoku);
@@ -1198,6 +1236,8 @@ const MarlenBrando = {
         if (step.id === "HEPETT-corridor") {
             await this.animateHEPETTClouds(step, followingSteps);
         }
+
+        this.updateAdventureUrl();
     },
     createZone: function (id, clickZone) {
         if (!id) {
@@ -1464,10 +1504,13 @@ const MarlenBrando = {
             left: pos.left != null ? `${pos.left}%` : "",
             top: pos.top != null ? `${pos.top}%` : "",
             width: pos.width != null ? `${pos.width}%` : "",
-            height: config.square
+            height: config.square || pos['aspect-ratio'] != null
                 ? "auto"
                 : pos.height != null ? `${pos.height}%` : "",
-            aspectRatio: config.square ? "1 / 1" : "",
+
+            aspectRatio: config.square
+                ? "1 / 1"
+                : pos['aspect-ratio'] ?? "",
             transform: pos.left != null ? "none" : "",
             backgroundColor: config.backgroundColor ?? "",
             zIndex: "140"
@@ -1476,13 +1519,8 @@ const MarlenBrando = {
         Object.assign(input.style, {
             color: config.color ?? "",
             textAlign: config.textAlign ?? "",
-            height: config.square || pos['aspect-ratio'] != null
-                ? "auto"
-                : pos.height != null ? `${pos.height}%` : "",
-
-            aspectRatio: config.square
-                ? "1 / 1"
-                : pos['aspect-ratio'] ?? "",
+            height: "100%",
+            aspectRatio: "",
             boxSizing: "border-box",
             fontSize: "",
             fontFamily: config.fontFamily ?? "",
@@ -2920,6 +2958,41 @@ const MarlenBrando = {
         startTimer(config.opponentDelay ?? 500);
     },
 
+    updateAdventureUrl: function () {
+
+        const path = this.currentGame.path;
+
+        let adventure;
+
+        if (this.ADVENTURE_PATHS[1].includes(path)) {
+            adventure = 1;
+        } else if (this.ADVENTURE_PATHS[2].includes(path)) {
+            adventure = 2;
+        } else {
+            return;
+        }
+
+        const filename = `adventure${adventure}.html`;
+        const url = new URL(window.location.href);
+
+        url.pathname = url.pathname.replace(
+            /[^/]*$/,
+            filename
+        );
+
+        if (url.searchParams.has("adventure")) {
+            url.searchParams.set("adventure", adventure);
+        }
+
+        if (url.href === window.location.href) return;
+
+        window.history.replaceState(
+            window.history.state,
+            "",
+            url
+        );
+    },
+
     GamePaths: {
         bouzin: {
             id: "bouzin",
@@ -2942,12 +3015,32 @@ const MarlenBrando = {
                 }
             }]
         },
+        Transition: [{
+            id: "transition-histoires",
+            img: "common/Transition jeux 1-2.png",
+            clickZones: [{
+                toStep: null,
+                toStepCondition: (currentGame) =>
+                    currentGame.level?.path === "VDN2"
+                        ? "start-1"
+                        : "village-1",
+                toPathCondition: (currentGame, toStepId) =>
+                    toStepId === "start-1" ? "VDN1" : "VDN2",
+                type: "arrow",
+                pos: {
+                    left: 74,
+                    top: 89.5,
+                    width: 23.5,
+                    height: 9
+                }
+            }]
+        }],
         VDN1: [
             {
                 id: "start-1",
                 level: 1,
                 img: "histoire1/1.png",
-                sound: "village_de_noel.mp3",
+                ambiance: "village_de_noel.mp3",
                 clickZones: [{
                     'toStep': "start-2",
                     'type': 'arrow',
@@ -2961,7 +3054,7 @@ const MarlenBrando = {
             }, {
                 id: "start-2",
                 img: "histoire1/2.png",
-                sound: "village_de_noel.mp3",
+                ambiance: "village_de_noel.mp3",
                 clickZones: [{
                     'toStep': "start-3",
                     'type': 'arrow',
@@ -2975,6 +3068,7 @@ const MarlenBrando = {
             }, {
                 id: "start-3",
                 img: "histoire1/3.png",
+                ambiance: "village_de_noel.mp3",
                 clickZones: [{
                     'toStep': "start-4",
                     'type': 'arrow',

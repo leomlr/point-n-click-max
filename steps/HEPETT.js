@@ -117,8 +117,7 @@ MarlenBrando.GamePaths.HEPETT = [
             id: 'miroir',
             left: 51,
             top: 48,
-            width: 22,
-            condition: () => MarlenBrando.adminMode
+            width: 22
         }, {
             id: 'HEPETT1-porte-salle-des-machines',
             left: 24.5,
@@ -230,8 +229,7 @@ MarlenBrando.GamePaths.HEPETT = [
             'spriteId': "HEPETT1-porte-salle-des-machines",
             condition: currentGame => currentGame.HEPETTAccess1
         }, {
-            'toStep': "SLPPE-corridor",
-            'path': 'SLPPE',
+            'toStep': "HEPETT-miroir",
             'type': 'oval',
             'spriteId': 'miroir',
             condition: currentGame => currentGame.HEPETTAccess1
@@ -414,7 +412,7 @@ MarlenBrando.GamePaths.HEPETT = [
         }]
     }, {
         id: "credits",
-        img: "histoire1/Crédits.png",
+        img: "histoire2/Crédits 2026.png",
         ambiance: "SLPPE.mp3",
         clickZones: [{
             'toStep': "HEPETT-corridor",
@@ -430,15 +428,15 @@ MarlenBrando.GamePaths.HEPETT = [
             'toStep': "credits-2",
             'type': 'oval',
             'pos': {
-                'left': 36.5,
+                'left': 34.5,
                 'top': 87,
-                'width': 15.5,
-                'height': 7.5
+                'width': 14.5,
+                'height': 7
             }
         }]
     }, {
         id: "credits-2",
-        img: "histoire1/Crédits2.png",
+        img: "histoire2/Crédits2 2026.png",
         ambiance: "SLPPE.mp3",
         clickZones: [{
             'toStep': "credits",
@@ -1530,6 +1528,46 @@ MarlenBrando.GamePaths.HEPETT = [
                 'top': 84,
                 'width': 29.5,
                 'height': 11,
+                'rotate': 180
+            }
+        }]
+    }, {
+        id: "HEPETT-miroir",
+        img: "histoire2/HEPETT miroir avertissement.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'type': 'oval',
+            'pos': {
+                'left': 11,
+                'top': 81,
+                'width': 28.5,
+                'height': 10
+            }
+        }, {
+            'toStep': "transition-histoires",
+            'setFlag': "SLPPEMirrorUnlocked",
+            'path': 'Transition',
+            'type': 'oval',
+            'pos': {
+                'left': 60.5,
+                'top': 80.5,
+                'width': 24.5,
+                'height': 11
+            }
+        }]
+    }, {
+        id: "oeuvres",
+        img: "histoire2/Oeuvres 2026.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "HEPETT-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 3.5,
+                'top': 89.5,
+                'width': 25,
+                'height': 8,
                 'rotate': 180
             }
         }]

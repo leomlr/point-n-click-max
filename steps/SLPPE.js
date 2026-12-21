@@ -47,7 +47,7 @@ MarlenBrando.GamePaths.SLPPE = [
             left: 74,
             top: 40,
             width: 22,
-            condition: () => MarlenBrando.adminMode
+            condition: currentGame => currentGame.SLPPEMirrorUnlocked
         }],
         clickZones: [{
             'toStep': null,
@@ -107,10 +107,10 @@ MarlenBrando.GamePaths.SLPPE = [
                 'height': 23
             }
         }, {
-            'toStep': "HEPETT-corridor",
-            'path': 'HEPETT',
-            'type': 'oval',
-            'spriteId': 'miroir'
+            toStep: "SLPPE-miroir",
+            type: "oval",
+            spriteId: "miroir",
+            condition: currentGame => currentGame.SLPPEMirrorUnlocked
         }]
     }, {
         id: "oeuvres",
@@ -439,6 +439,7 @@ MarlenBrando.GamePaths.SLPPE = [
             }
         }, {
             'toStep': "SLPPE-premium-cine",
+            'setFlag': "SLPPEMirrorUnlocked",
             'type': 'door',
             'pos': {
                 'left': 48,
@@ -516,7 +517,9 @@ MarlenBrando.GamePaths.SLPPE = [
         loopVideo: true,
         atEndStep: "SLPPE-premium-corridor",
         clickZones: [{
-            'toStep': "SLPPE-premium-corridor",
+            toStep: null,
+            toStepCondition: currentGame => !currentGame.miroirWarningViewed ? "SLPPE-miroir-apparu" : "SLPPE-premium-corridor",
+            setFlag: "miroirWarningViewed",
             'type': 'arrow',
             'pos': {
                 'left': 82,
@@ -563,6 +566,44 @@ MarlenBrando.GamePaths.SLPPE = [
                 'width': 29.5,
                 'height': 11,
                 'rotate': 180
+            }
+        }]
+    }, {
+        id: "SLPPE-miroir",
+        img: "histoire1/SLPPE miroir avertissement.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "SLPPE-corridor",
+            'type': 'oval',
+            'pos': {
+                'left': 11,
+                'top': 81,
+                'width': 28.5,
+                'height': 10
+            }
+        }, {
+            'toStep': "transition-histoires",
+            'path': 'Transition',
+            'type': 'oval',
+            'pos': {
+                'left': 60.5,
+                'top': 80.5,
+                'width': 24.5,
+                'height': 11
+            }
+        }]
+    }, {
+        id: "SLPPE-miroir-apparu",
+        img: "histoire1/SLPPE miroir apparu.png",
+        ambiance: "SLPPE.mp3",
+        clickZones: [{
+            'toStep': "SLPPE-premium-corridor",
+            'type': 'arrow',
+            'pos': {
+                'left': 72,
+                'top': 89,
+                'width': 23.5,
+                'height': 9
             }
         }]
     }

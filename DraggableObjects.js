@@ -141,7 +141,7 @@ MarlenBrando.Objects = {
             if (this.currentGame.bagContent?.id === id) continue;
 
             // Afficher uniquement les objets de l'étape actuelle
-            if (data.stepId !== this.currentGame.stepId) continue;
+            if (!this.isObjectInLocation(data)) continue;
 
             // Empêcher les doublons dans le DOM
             if (document.getElementById(id)) continue;
@@ -1057,9 +1057,12 @@ MarlenBrando.Objects = {
 
             // Vérifier si tous les réceptacles sont complétés
             if (this.checkReceptaclesComplete(currentStep)) {
-                await MarlenBrando.applyStep(
-                    currentStep.onReceptaclesComplete.toStep
-                );
+                const config = currentStep.onReceptaclesComplete;
+                if (config.setFlag) {
+                    this.currentGame[config.setFlag] = true;
+                    MarlenBrando.saveGameInLS();
+                }
+                await MarlenBrando.applyStep(config.toStep);
                 return;
             }
 
@@ -1468,8 +1471,26 @@ MarlenBrando.Objects = {
         const objects = this.currentGame.draggableObjects;
         const previousId = this.currentGame.bagContent?.id;
 
-        // Créer le nouvel objet
-        const id = this.createDraggableObject(
+        // Ne rien faire si le bon objet est déjà dans le sac
+        if (
+            config.reuseExisting &&
+            objects[previousId]?.type === config.type &&
+            !objects[previousId].consumed
+        ) {
+            return true;
+        }
+
+        // Réutiliser un objet existant si possible
+        const existingId = config.reuseExisting
+            ? Object.entries(objects).find(([id, data]) =>
+                data.type === config.type &&
+                !data.consumed &&
+                !data.inBag
+            )?.[0]
+            : null;
+
+        // Créer l'objet si nécessaire
+        const id = existingId || this.createDraggableObject(
             config.type,
             this.currentGame.stepId,
             60,
@@ -1480,15 +1501,17 @@ MarlenBrando.Objects = {
 
         if (!id) return false;
 
-        // Déposer l'ancien contenu du sac dans une autre scène
+        // Déposer l'ancien contenu du sac
         if (previousId && objects[previousId]) {
 
             const previous = objects[previousId];
 
             previous.inBag = false;
-            previous.stepId = config.dropPrevious.stepId;
-            previous.left = config.dropPrevious.left;
-            previous.top = config.dropPrevious.top;
+            previous.stepId =
+                config.dropPrevious?.stepId ?? this.currentGame.stepId;
+
+            previous.left = config.dropPrevious?.left ?? 40;
+            previous.top = config.dropPrevious?.top ?? 65;
             previous.rotation = 0;
 
             delete previous.receptacleId;
@@ -1498,6 +1521,12 @@ MarlenBrando.Objects = {
 
         // Placer le nouvel objet dans le sac
         objects[id].inBag = true;
+
+        delete objects[id].receptacleId;
+
+        if (config.width != null) {
+            objects[id].width = config.width;
+        }
 
         this.currentGame.bagContent = { id };
 
@@ -1511,6 +1540,38 @@ MarlenBrando.Objects = {
         MarlenBrando.saveGameInLS();
 
         return true;
+    },
+    restoreKristen: function () {
+
+        const objects = this.currentGame.draggableObjects ?? {};
+
+        for (const [id, data] of Object.entries(objects)) {
+
+            if (data.type !== "kristen") continue;
+
+            // Retirer Kristina du sac si elle s'y trouve
+            if (this.currentGame.bagContent?.id === id) {
+                this.currentGame.bagContent = {};
+            }
+
+            // Restaurer sa position initiale
+            Object.assign(data, {
+                stepId: "reu2-252",
+                left: 63,
+                top: 50,
+                width: 20,
+                rotation: 0,
+                inBag: false,
+                consumed: false
+            });
+
+            delete data.receptacleId;
+            delete data.pendingPlacement;
+
+            document.getElementById(id)?.remove();
+        }
+
+        MarlenBrando.saveGameInLS();
     },
     animateSpriteMove: async function (config) {
 
@@ -1712,6 +1773,15 @@ MarlenBrando.Objects = {
         const objects = this.currentGame.draggableObjects;
         const bagId = this.currentGame.bagContent?.id;
 
+        if (
+            config.preventSpawnIfInBag &&
+            bagId &&
+            objects[bagId]?.type === config.type &&
+            !objects[bagId].consumed
+        ) {
+            return;
+        }
+
         // Vérifier l'étape de provenance
         if (config.fromStep && config.fromStep !== this.currentGame.stepId) {
             return;
@@ -1726,7 +1796,11 @@ MarlenBrando.Objects = {
         }
 
         // Gestion des objets uniques
-        if (config.unique) {
+        const isUnique = typeof config.unique === "function"
+            ? config.unique(this.currentGame)
+            : config.unique;
+
+        if (isUnique) {
 
             const entry = Object.entries(objects).find(
                 ([id, data]) => data.type === config.type
@@ -1735,6 +1809,12 @@ MarlenBrando.Objects = {
             if (entry) {
 
                 const [id, data] = entry;
+
+                // Restaurer Kristina si elle a été consommée
+                if (config.type === "kristen" && data.consumed) {
+                    this.restoreKristen();
+                    return;
+                }
 
                 // Récupérer un objet unique abandonné dans une autre scène
                 if (
@@ -1829,6 +1909,11 @@ MarlenBrando.Objects = {
             this.currentGame.bagContent = {};
 
             document.getElementById(bagId)?.remove();
+
+            // Kristina retourne à son emplacement après utilisation
+            if (typeToConsume === "kristen") {
+                this.restoreKristen();
+            }
         }
 
         const consumeFrom =
@@ -2165,8 +2250,13 @@ MarlenBrando.Objects = {
             .some(step => {
                 const config = step?.draggableObjects?.spawnOnEnter;
 
-                return config?.unique === true &&
-                    config.type === type;
+                if (!config || config.type !== type) {
+                    return false;
+                }
+
+                return typeof config.unique === "function"
+                    ? config.unique(this.currentGame)
+                    : config.unique === true;
             });
     },
     restoreRiverState: function (state) {
@@ -2757,6 +2847,23 @@ MarlenBrando.Objects = {
         }
 
         return value;
+    },
+    getLocationId: function (stepId) {
+
+        const step = Object.values(MarlenBrando.GamePaths)
+            .flat()
+            .find(step => step.id === stepId);
+
+        return step?.locationId ?? stepId;
+    },
+
+    isObjectInLocation: function (
+        data,
+        stepId = this.currentGame.stepId
+    ) {
+
+        return this.getLocationId(data.stepId) ===
+            this.getLocationId(stepId);
     },
 };
 

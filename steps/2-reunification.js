@@ -2,6 +2,19 @@ MarlenBrando.GamePaths.reunification2 = [
     {
         id: "reu2-227",
         img: "histoire2/227.png",
+        locationId: "la-plaine",
+        giveBagObjectOnEnter: {
+            type: 'millenium-droit',
+            width: 47,
+            condition: currentGame =>
+                currentGame.milleniumReady &&
+                !Object.values(currentGame.draggableObjects ?? {}).some(obj =>
+                    obj.type === 'millenium-droit' &&
+                    !obj.consumed &&
+                    !obj.inBag &&
+                    MarlenBrando.Objects.getLocationId(obj.stepId) === 'la-plaine'
+                )
+        },
         clickZones: [{
             'toStep': "reu2-228",
             'type': 'arrow',
@@ -15,6 +28,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-228",
         img: "histoire2/228.png",
+        locationId: "la-plaine",
         clickZones: [{
             'toStepCondition': (currentGame) => {
                 const bagId = currentGame.bagContent?.id;
@@ -33,6 +47,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-229",
         img: "histoire2/229.png",
+        locationId: "la-plaine",
         clickZones: [{
             'toStep': "m2-230",
             'path': 'marlene2',
@@ -47,6 +62,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-231",
         img: "histoire2/231.png",
+        locationId: "la-plaine",
         clickZones: [{
             'toStep': "reu2-232",
             'type': 'oval',
@@ -60,6 +76,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-232",
         img: "histoire2/232.png",
+        locationId: "la-plaine",
         receptacles: [{
             id: 'millenium',
             pos: {
@@ -72,7 +89,8 @@ MarlenBrando.GamePaths.reunification2 = [
         onReceptaclesComplete: {
             receptacles: ['millenium'],
             types: ['millenium-droit'],
-            toStep: 'reu2-233'
+            toStep: 'reu2-233',
+            setFlag: 'milleniumReady'
         },
         clickZones: [{
             'toStep': "reu2-231",
@@ -89,6 +107,7 @@ MarlenBrando.GamePaths.reunification2 = [
         id: "reu2-233",
         img: "histoire2/233.png",
         sound: "epiphanie.mp3",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-234",
             'type': 'arrow',
@@ -97,12 +116,12 @@ MarlenBrando.GamePaths.reunification2 = [
                 'top': 88,
                 'width': 23.5,
                 'height': 9
-            },
-            setFlag: 'milleniumReady'
+            }
         }]
     }, {
         id: "reu2-234",
         img: "histoire2/234.png",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-235",
             'type': 'arrow',
@@ -116,6 +135,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-235",
         img: "histoire2/235.png",
+        hideBag: true,
         clickZones: [{
             'toStep': "m2-230",
             'path': 'marlene2',
@@ -130,6 +150,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-237",
         img: "histoire2/237.png",
+        locationId: "la-plaine",
         receptacles: [{
             request: 'essuie-glace',
             toStep: 'reu2-238'
@@ -150,6 +171,7 @@ MarlenBrando.GamePaths.reunification2 = [
         id: "reu2-238",
         img: "histoire2/238.png",
         sound: "epiphanie.mp3",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-239",
             'type': 'arrow',
@@ -184,9 +206,6 @@ MarlenBrando.GamePaths.reunification2 = [
         sound: "rocket.wav",
         spriteMove: {
             id: "faucon-feu-gauche",
-            // from: [91, 39],
-            // via: [50, 70],
-            // to: [-40, 70],
             from: [91, 39],
             via: [45, 63],
             to: [-62, 63],
@@ -201,6 +220,7 @@ MarlenBrando.GamePaths.reunification2 = [
         id: "reu2-241",
         img: "histoire2/241.png",
         ambiance: "Space Jazz.mp3",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-242",
             'type': 'arrow',
@@ -215,6 +235,7 @@ MarlenBrando.GamePaths.reunification2 = [
         id: "reu2-242",
         img: "histoire2/242.png",
         ambiance: "Space Jazz.mp3",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-243",
             'type': 'arrow',
@@ -229,6 +250,7 @@ MarlenBrando.GamePaths.reunification2 = [
         id: "reu2-243",
         img: "histoire2/243.png",
         ambiance: "Space Jazz.mp3",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-244",
             'type': 'arrow',
@@ -243,6 +265,7 @@ MarlenBrando.GamePaths.reunification2 = [
         id: "reu2-244",
         img: "histoire2/244.png",
         ambiance: "Space Jazz.mp3",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-245",
             'type': 'arrow',
@@ -258,6 +281,7 @@ MarlenBrando.GamePaths.reunification2 = [
         img: "histoire2/245.png",
         ambiance: "Space Jazz.mp3",
         sound: "terreur.mp3",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-246",
             'type': 'arrow',
@@ -272,6 +296,7 @@ MarlenBrando.GamePaths.reunification2 = [
         id: "reu2-246",
         img: "histoire2/246.png",
         ambiance: "Space Jazz.mp3",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-247",
             'type': 'arrow',
@@ -286,6 +311,7 @@ MarlenBrando.GamePaths.reunification2 = [
         id: "reu2-247",
         img: "histoire2/247.png",
         ambiance: "Space Jazz.mp3",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-248",
             'type': 'arrow',
@@ -300,6 +326,7 @@ MarlenBrando.GamePaths.reunification2 = [
         id: "reu2-248",
         img: "histoire2/248.png",
         ambiance: "Space Jazz.mp3",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-249",
             'type': 'arrow',
@@ -314,6 +341,7 @@ MarlenBrando.GamePaths.reunification2 = [
         id: "reu2-249",
         img: "histoire2/249.png",
         ambiance: "Space Jazz.mp3",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-250",
             'type': 'arrow',
@@ -328,6 +356,7 @@ MarlenBrando.GamePaths.reunification2 = [
         id: "reu2-250",
         img: "histoire2/250.png",
         ambiance: "Space Jazz.mp3",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-253",
             'type': 'oval',
@@ -436,6 +465,7 @@ MarlenBrando.GamePaths.reunification2 = [
         id: "reu2-256",
         img: "histoire2/256.png",
         ambiance: "Space Jazz.mp3",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-240-droit",
             'type': 'arrow',
@@ -480,6 +510,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-258",
         img: "histoire2/258.png",
+        hideBag: true,
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'path': 'HEPETT',
@@ -503,6 +534,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-259",
         img: "histoire2/259.png",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-260",
             'type': 'arrow',
@@ -516,6 +548,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-260",
         img: "histoire2/260.png",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-261",
             'type': 'arrow',
@@ -529,6 +562,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-261",
         img: "histoire2/261.png",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-262",
             'type': 'arrow',
@@ -542,6 +576,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-262",
         img: "histoire2/262.png",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-263",
             'type': 'oval',
@@ -562,8 +597,8 @@ MarlenBrando.GamePaths.reunification2 = [
                 type: 'erable',
                 fromStep: 'reu2-264',
                 repositionOnEnter: true,
-                left: 47,
-                top: 78,
+                left: 45,
+                top: 81,
                 width: 30,
                 rotation: 0
             }
@@ -618,6 +653,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-265",
         img: "histoire2/265.png",
+        hideBag: true,
         clickZones: [{
             'toStepCondition': (currentGame) => {
                 const bagId = currentGame.bagContent?.id;
@@ -650,6 +686,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-268",
         img: "histoire2/268.png",
+        hideBag: true,
         hideBag: true,
         draggableObjects: {
             consumeBagObject: 'kristen'
@@ -699,6 +736,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-264",
         img: "histoire2/264.png",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-263",
             'type': 'arrow',
@@ -712,6 +750,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-266",
         img: "histoire2/266.png",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-270",
             'type': 'arrow',
@@ -739,6 +778,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-271",
         img: "histoire2/271.png",
+        hideBag: true,
         clickZones: [{
             toStep: "HEPETT",
             path: "HEPETT",
@@ -753,6 +793,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-267",
         img: "histoire2/267.png",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-272",
             'type': 'arrow',
@@ -766,6 +807,8 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-269",
         img: "histoire2/269.png",
+        sound: "fail.mp3",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-263",
             'type': 'arrow',
@@ -780,6 +823,7 @@ MarlenBrando.GamePaths.reunification2 = [
         id: "reu2-272",
         img: "histoire2/272.png",
         ambiance: "dnb_club_marlene.mp3",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-273",
             'type': 'oval',
@@ -794,6 +838,7 @@ MarlenBrando.GamePaths.reunification2 = [
         id: "reu2-273",
         img: "histoire2/273.png",
         ambiance: "dnb_club_marlene.mp3",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-274",
             'type': 'arrow',
@@ -808,6 +853,7 @@ MarlenBrando.GamePaths.reunification2 = [
         id: "reu2-274",
         img: "histoire2/274.png",
         ambiance: "dnb_club_marlene.mp3",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-275",
             'type': 'arrow',
@@ -822,6 +868,7 @@ MarlenBrando.GamePaths.reunification2 = [
         id: "reu2-275",
         img: "histoire2/275.png",
         ambiance: "dnb_club_marlene.mp3",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-276",
             'type': 'arrow',
@@ -836,6 +883,7 @@ MarlenBrando.GamePaths.reunification2 = [
         id: "reu2-276",
         img: "histoire2/276.png",
         ambiance: "dnb_club_marlene.mp3",
+        hideBag: true,
         clickZones: [{
             'toStep': "reu2-277",
             'type': 'arrow',
@@ -850,15 +898,31 @@ MarlenBrando.GamePaths.reunification2 = [
         id: "reu2-277",
         img: "histoire2/277.png",
         ambiance: "dnb_club_marlene.mp3",
+        hideBag: true,
         clickZones: [{
-            toStep: "HEPETT-victoire",
-            path: "HEPETT",
+            'toStep': "reu2-278",
             'type': 'arrow',
             'pos': {
                 'left': 73,
                 'top': 89,
                 'width': 24,
                 'height': 9
+            },
+        }]
+    }, {
+        id: "reu2-278",
+        img: "histoire2/278.png",
+        ambiance: "dnb_club_marlene.mp3",
+        hideBag: true,
+        clickZones: [{
+            'toStep': "HEPETT-victoire",
+            'path': "HEPETT",
+            'type': 'oval',
+            'pos': {
+                'left': 25,
+                'top': 38,
+                'width': 52,
+                'height': 18
             },
         }]
     }
