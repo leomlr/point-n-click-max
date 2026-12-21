@@ -1828,7 +1828,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-172",
         img: "histoire2/172.png",
-        sound: "Reflexion1.mp3",
+        ambiance: "Reflexion1.mp3",
         clickZones: [{
             'toStep': "m2-168",
             'type': 'arrow',
@@ -2499,7 +2499,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-202",
         img: "histoire2/202.png",
-        sound: "Reflexion1.mp3",
+        ambiance: "Reflexion1.mp3",
         clickZones: [{
             'toStep': "m2-172",
             'type': 'arrow',
@@ -2523,7 +2523,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-203",
         img: "histoire2/203.png",
-        sound: "Reflexion1.mp3",
+        ambiance: "Reflexion1.mp3",
         clickZones: [{
             'toStep': "m2-202",
             'type': 'arrow',
@@ -2547,7 +2547,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-204",
         img: "histoire2/204.png",
-        sound: "Reflexion1.mp3",
+        ambiance: "Reflexion1.mp3",
         draggableObjects: {
             resetOnEnter: true,
             groups: [{
@@ -2588,12 +2588,14 @@ MarlenBrando.GamePaths.marlene2 = [
                 width: 20
             }]
         },
-        onBagDrop: {
-            types: ['oeuf-rigolo'],
-            toStep: 'm2-205'
-        },
         clickZones: [{
-            'toStep': "m2-203",
+            'toStepCondition': (currentGame) => {
+                const bagId = currentGame.bagContent?.id;
+                const bagObject = currentGame.draggableObjects?.[bagId];
+
+                return bagObject?.type === 'oeuf-rigolo' &&
+                    bagObject.inBag && !bagObject.consumed ? "m2-205" : "m2-203";
+            },
             'type': 'arrow',
             'pos': {
                 'left': 39,
@@ -2606,7 +2608,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-205",
         img: "histoire2/205.png",
-        sound: "Reflexion2.mp3",
+        ambiance: "Reflexion2.mp3",
         clickZones: [{
             'toStep': "m2-206",
             'type': 'square',
@@ -2620,7 +2622,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-206",
         img: "histoire2/206.png",
-        sound: "Reflexion2.mp3",
+        ambiance: "Reflexion2.mp3",
         clickZones: [{
             'toStep': "m2-207",
             'type': 'square',
@@ -2634,7 +2636,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-207",
         img: "histoire2/207.png",
-        sound: "Reflexion2.mp3",
+        ambiance: "Reflexion2.mp3",
         clickZones: [{
             'toStep': "m2-208",
             'type': 'oval',
@@ -2648,7 +2650,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-208",
         img: "histoire2/208.png",
-        sound: "Reflexion2.mp3",
+        ambiance: "Reflexion2.mp3",
         clickZones: [{
             'toStep': "m2-172",
             'type': 'arrow',

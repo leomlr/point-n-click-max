@@ -656,10 +656,10 @@ MarlenBrando.GamePaths.zblugzor2 = [
             'toStep': "zz2-113",
             'type': 'square',
             'pos': {
-                'left': 46,
-                'top': 73,
-                'width': 18,
-                'height': 10
+                'left': 32,
+                'top': 62,
+                'width': 62,
+                'height': 23
             }
         }, {
             'toStep': "zz2-309",

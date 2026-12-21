@@ -537,12 +537,12 @@ MarlenBrando.GamePaths.reunification2 = [
         hideBag: true,
         clickZones: [{
             'toStep': "reu2-260",
-            'type': 'arrow',
+            'type': 'square',
             'pos': {
-                'left': 72.5,
-                'top': 90,
-                'width': 23,
-                'height': 9
+                'left': 0,
+                'top': 13,
+                'width': 100,
+                'height': 87
             },
         }]
     }, {
