@@ -211,12 +211,12 @@ MarlenBrando.GamePaths.marlene2 = [
         },
         clickZones: [{
             'toStep': "m2-35",
-            'type': 'square',
+            'type': 'door',
             'pos': {
-                'left': 6,
-                'top': 39,
-                'width': 25,
-                'height': 10
+                'left': 0,
+                'top': 35,
+                'width': 35,
+                'height': 53
             }
         }, {
             'toStep': "m2-29",
@@ -3099,7 +3099,7 @@ MarlenBrando.GamePaths.marlene2 = [
         hideBag: true,
         spriteMove: {
             id: 'marlene-tyrolienne',
-            width: 30,
+            width: 40,
             from: [-5, 15],
             to: [90, 65],
             duration: 3000,
@@ -3225,11 +3225,11 @@ MarlenBrando.GamePaths.marlene2 = [
         }],
         clickMove: {
             id: "marlene-tyrolienne",
-            width: 50,
-            from: [90, 72],
-            to: [5, 25],
+            width: 40,
+            from: [90, 67],
+            to: [10, 25],
             clicks: () => MarlenBrando.adminMode ? 10 : 100,
-            decaySpeed: 3,
+            decaySpeed: MarlenBrando.adminMode ? 10 / 3 : 100 / 3,
             decayDelay: 400,
             toStep: "m2-218"
         }
