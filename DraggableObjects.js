@@ -4,6 +4,9 @@ MarlenBrando.Objects = {
         'millenium-droit',
         'kristen'
     ],
+    BAG_OBJECT_MEDIAS: {
+        'essuie-glace': 'essuie-glace + lumière.png',
+    },
     init: function (currentGame, adminMode) {
         this.currentGame = currentGame;
         this.adminMode = adminMode;
@@ -321,7 +324,7 @@ MarlenBrando.Objects = {
             this.enableDrag(canvas);
         }
 
-        if (this.snapToBag(canvas)) {
+        if (await this.snapToBag(canvas)) {
             data.inBag = true;
         }
 
@@ -375,7 +378,38 @@ MarlenBrando.Objects = {
             }
         };
     },
-    snapToBag: function (element) {
+    updateObjectImage: async function (element, inBag) {
+
+        const data = this.currentGame.draggableObjects[element.id];
+
+        if (!data) return;
+
+        const type = data.type;
+        const bagMedia = this.BAG_OBJECT_MEDIAS[type];
+
+        // Ne rien modifier pour les objets sans variante
+        if (!bagMedia) return;
+
+        const src = inBag
+            ? `media/objets/${bagMedia}`
+            : `media/objets/${ObjectMedias[type]}`;
+
+        try {
+
+            const image = await this.createSpriteCanvas(src);
+
+            element.width = image.width;
+            element.height = image.height;
+
+            const ctx = element.getContext("2d");
+            ctx.drawImage(image, 0, 0);
+
+        } catch (error) {
+            console.error("Erreur de changement d'image :", error);
+        }
+    },
+    snapToBag: async function (element) {
+
         const zone = this.getBagDropZone();
 
         if (!zone) return false;
@@ -388,6 +422,9 @@ MarlenBrando.Objects = {
         element.style.transform = "none";
 
         element.classList.add("in-bag");
+
+        // Afficher la variante de l'objet dans le sac
+        await this.updateObjectImage(element, true);
 
         return true;
     },
@@ -845,7 +882,7 @@ MarlenBrando.Objects = {
 
             if (getCollision(zone) && canDropInBag()) {
 
-                if (this.snapToBag(element)) {
+                if (await this.snapToBag(element)) {
 
                     this.currentGame.bagContent = {
                         id: element.id
@@ -967,6 +1004,11 @@ MarlenBrando.Objects = {
 
             if (element.parentElement !== container) {
                 this.moveToContainer(element, container);
+            }
+
+            // Restaurer l'image originale de l'objet
+            if (startedInBag) {
+                await this.updateObjectImage(element, false);
             }
 
             // Restaurer la taille originale de l'objet
