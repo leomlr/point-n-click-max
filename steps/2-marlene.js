@@ -202,6 +202,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-28",
         img: "histoire2/28.png",
+        ambiance: "donjon 22.12.2026.mp3",
         sprite: {
             id: 'electricien',
             left: 62,
@@ -209,6 +210,17 @@ MarlenBrando.GamePaths.marlene2 = [
             width: 33,
             condition: (currentGame) =>
                 currentGame.electricianUnlocked === true
+        },
+        draggableObjects: {
+            spawnOnEnter: {
+                type: 'glace-seule',
+                unique: true,
+                recoverOnEnter: true,
+                left: 84,
+                top: 73,
+                width: 20,
+                rotation: 90
+            }
         },
         clickZones: [{
             'toStep': "m2-35",
@@ -241,6 +253,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-29",
         img: "histoire2/29.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-28",
             'type': 'arrow',
@@ -264,15 +277,15 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-30",
         img: "histoire2/30.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-28",
             'type': 'arrow',
             'pos': {
                 'left': 76.5,
-                'top': 87,
-                'width': 19,
-                'height': 8,
-                'rotate': 90
+                'top': 90.5,
+                'width': 18.5,
+                'height': 8
             }
         }, {
             'toStep': null,
@@ -292,6 +305,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-32",
         img: "histoire2/32.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "piece-andre",
         clickZones: [{
             'toStep': "m2-30",
@@ -316,6 +330,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-32.2",
         img: "histoire2/32.2.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "piece-andre",
         clickZones: [{
             'toStep': "m2-30",
@@ -331,6 +346,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-97",
         img: "histoire2/97.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "piece-andre",
         clickZones: [{
             'toStep': "m2-98",
@@ -345,6 +361,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-98",
         img: "histoire2/98.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "piece-andre",
         clickZones: [{
             'toStep': "m2-30",
@@ -362,10 +379,30 @@ MarlenBrando.GamePaths.marlene2 = [
             exchange: null,
             toStep: "m2-99",
             setFlag: "electricianUnlocked"
+        }, {
+            request: "pinte",
+            exchange: null,
+            toStep: "m2-311"
+        }]
+    }, {
+        id: "m2-311",
+        img: "histoire2/311.png",
+        sound: "fail.mp3",
+        hideBag: true,
+        clickZones: [{
+            'toStep': "m2-97",
+            'type': 'arrow',
+            'pos': {
+                'left': 72.5,
+                'top': 89,
+                'width': 24,
+                'height': 9
+            }
         }]
     }, {
         id: "m2-99",
         img: "histoire2/99.png",
+        ambiance: "donjon 22.12.2026.mp3",
         sound: "Bravo.mp3",
         locationId: "piece-andre",
         clickZones: [{
@@ -397,6 +434,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-33",
         img: "histoire2/33.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "ascenseur",
         clickZones: [{
             'toStep': "m2-28",
@@ -421,6 +459,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-34",
         img: "histoire2/34.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "ascenseur",
         sound: "alarm.mp3",
         sprite: {
@@ -456,6 +495,7 @@ MarlenBrando.GamePaths.marlene2 = [
     {
         id: "m2-35",
         img: "histoire2/35.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-36",
             'type': 'arrow',
@@ -534,6 +574,7 @@ MarlenBrando.GamePaths.marlene2 = [
     {
         id: "m2-36",
         img: "histoire2/36.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-37",
             'type': 'arrow',
@@ -550,6 +591,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-53",
         img: "histoire2/53.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-2",
         clickZones: [{
             'toStep': "m2-36",
@@ -574,6 +616,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-54",
         img: "histoire2/54.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-2",
         clickZones: [{
             'toStep': "m2-36",
@@ -594,6 +637,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-84",
         img: "histoire2/84.png",
+        ambiance: "donjon 22.12.2026.mp3",
         sound: "Bravo.mp3",
         locationId: "sous-sol-2",
         clickZones: [{
@@ -612,6 +656,7 @@ MarlenBrando.GamePaths.marlene2 = [
     {
         id: "m2-37",
         img: "histoire2/37.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-38",
             'type': 'arrow',
@@ -629,6 +674,7 @@ MarlenBrando.GamePaths.marlene2 = [
     {
         id: "m2-55",
         img: "histoire2/55.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-3",
         clickZones: [{
             'toStep': "m2-37",
@@ -653,6 +699,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-56",
         img: "histoire2/56.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-3",
         clickZones: [{
             'toStep': "m2-37",
@@ -673,6 +720,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-85",
         img: "histoire2/85.png",
+        ambiance: "donjon 22.12.2026.mp3",
         sound: "Bravo.mp3",
         locationId: "sous-sol-3",
         clickZones: [{
@@ -691,6 +739,7 @@ MarlenBrando.GamePaths.marlene2 = [
     {
         id: "m2-38",
         img: "histoire2/38.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-39",
             'type': 'arrow',
@@ -707,6 +756,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-57",
         img: "histoire2/57.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-4",
         clickZones: [{
             'toStep': "m2-38",
@@ -731,6 +781,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-58",
         img: "histoire2/58.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-4",
         clickZones: [{
             'toStep': "m2-38",
@@ -751,7 +802,27 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-86",
         img: "histoire2/86.png",
+        ambiance: "donjon 22.12.2026.mp3",
         sound: "Bravo.mp3",
+        locationId: "sous-sol-4",
+        onBagDrop: {
+            types: ['gwindules'],
+            toStep: 'm2-312'
+        },
+        clickZones: [{
+            'toStep': "m2-38",
+            'type': 'arrow',
+            'pos': {
+                'left': 39,
+                'top': 86.5,
+                'width': 19,
+                'height': 9,
+                'rotate': 90
+            }
+        }]
+    }, {
+        id: "m2-86.2",
+        img: "histoire2/86.png",
         locationId: "sous-sol-4",
         clickZones: [{
             'toStep': "m2-38",
@@ -764,11 +835,30 @@ MarlenBrando.GamePaths.marlene2 = [
                 'rotate': 90
             }
         }]
+    }, {
+        id: "m2-312",
+        img: "histoire2/312.png",
+        sound: "epiphanie.mp3",
+        hideBag: true,
+        clickZones: [{
+            'toStepCondition': (currentGame) =>
+                currentGame.lastBagDropStep === "m2-168"
+                    ? "m2-168"
+                    : "m2-86.2",
+            'type': 'arrow',
+            'pos': {
+                'left': 72,
+                'top': 88,
+                'width': 24,
+                'height': 9
+            }
+        }]
     },
     // ****** ETAGE -5 *******
     {
         id: "m2-39",
         img: "histoire2/39.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-40",
             'type': 'arrow',
@@ -785,6 +875,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-59",
         img: "histoire2/59.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-5",
         clickZones: [{
             'toStep': "m2-39",
@@ -809,6 +900,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-60",
         img: "histoire2/60.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-5",
         clickZones: [{
             'toStep': "m2-39",
@@ -829,6 +921,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-87",
         img: "histoire2/87.png",
+        ambiance: "donjon 22.12.2026.mp3",
         sound: "Bravo.mp3",
         locationId: "sous-sol-5",
         clickZones: [{
@@ -847,6 +940,7 @@ MarlenBrando.GamePaths.marlene2 = [
     {
         id: "m2-40",
         img: "histoire2/40.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-41",
             'type': 'arrow',
@@ -925,6 +1019,7 @@ MarlenBrando.GamePaths.marlene2 = [
     {
         id: "m2-41",
         img: "histoire2/41.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-42",
             'type': 'arrow',
@@ -941,6 +1036,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-63",
         img: "histoire2/63.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-7",
         clickZones: [{
             'toStep': "m2-41",
@@ -965,6 +1061,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-64",
         img: "histoire2/64.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-7",
         clickZones: [{
             'toStep': "m2-41",
@@ -985,6 +1082,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-89",
         img: "histoire2/89.png",
+        ambiance: "donjon 22.12.2026.mp3",
         sound: "Bravo.mp3",
         locationId: "sous-sol-7",
         clickZones: [{
@@ -1003,6 +1101,7 @@ MarlenBrando.GamePaths.marlene2 = [
     {
         id: "m2-42",
         img: "histoire2/42.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-43",
             'type': 'arrow',
@@ -1085,6 +1184,7 @@ MarlenBrando.GamePaths.marlene2 = [
     {
         id: "m2-43",
         img: "histoire2/43.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-44",
             'type': 'arrow',
@@ -1101,6 +1201,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-67",
         img: "histoire2/67.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-9",
         clickZones: [{
             'toStep': "m2-43",
@@ -1125,6 +1226,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-68",
         img: "histoire2/68.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-9",
         clickZones: [{
             'toStep': "m2-43",
@@ -1145,6 +1247,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-91",
         img: "histoire2/91.png",
+        ambiance: "donjon 22.12.2026.mp3",
         sound: "Bravo.mp3",
         locationId: "sous-sol-9",
         clickZones: [{
@@ -1163,6 +1266,7 @@ MarlenBrando.GamePaths.marlene2 = [
     {
         id: "m2-44",
         img: "histoire2/44.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-45",
             'type': 'arrow',
@@ -1179,6 +1283,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-69",
         img: "histoire2/69.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-10",
         clickZones: [{
             'toStep': "m2-44",
@@ -1243,6 +1348,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-70",
         img: "histoire2/70.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-10",
         clickZones: [{
             'toStep': "m2-44",
@@ -1263,6 +1369,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-92",
         img: "histoire2/92.png",
+        ambiance: "donjon 22.12.2026.mp3",
         sound: "Bravo.mp3",
         locationId: "sous-sol-10",
         clickZones: [{
@@ -1281,6 +1388,7 @@ MarlenBrando.GamePaths.marlene2 = [
     {
         id: "m2-45",
         img: "histoire2/45.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-46",
             'type': 'arrow',
@@ -1297,6 +1405,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-71",
         img: "histoire2/71.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-45",
             'type': 'arrow',
@@ -1328,6 +1437,7 @@ MarlenBrando.GamePaths.marlene2 = [
     {
         id: "m2-46",
         img: "histoire2/46.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-47",
             'type': 'arrow',
@@ -1344,6 +1454,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-72",
         img: "histoire2/72.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-46",
             'type': 'arrow',
@@ -1376,6 +1487,16 @@ MarlenBrando.GamePaths.marlene2 = [
                 'width': 29,
                 'height': 12
             }
+        }, {
+            'toStep': "m2-72",
+            'type': 'arrow',
+            'pos': {
+                'left': 71.5,
+                'top': 85.5,
+                'width': 24.5,
+                'height': 9,
+                'rotate': 90
+            }
         }]
     }, {
         id: "m2-288",
@@ -1398,6 +1519,7 @@ MarlenBrando.GamePaths.marlene2 = [
     {
         id: "m2-47",
         img: "histoire2/47.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-48",
             'type': 'arrow',
@@ -1414,6 +1536,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-73",
         img: "histoire2/73.png",
+        ambiance: "ambiance-clairière.mp3",
         locationId: "sous-sol-13",
         clickZones: [{
             'toStep': "m2-47",
@@ -1438,6 +1561,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-74",
         img: "histoire2/74.png",
+        ambiance: "ambiance-clairière.mp3",
         locationId: "sous-sol-13",
         clickZones: [{
             'toStep': "m2-75",
@@ -1452,6 +1576,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-75",
         img: "histoire2/75.png",
+        ambiance: "ambiance-clairière.mp3",
         locationId: "sous-sol-13",
         clickZones: [{
             'toStep': "m2-76",
@@ -1466,6 +1591,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-76",
         img: "histoire2/76.png",
+        ambiance: "ambiance-clairière.mp3",
         locationId: "sous-sol-13",
         clickZones: [{
             'toStep': "m2-47",
@@ -1486,6 +1612,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-93",
         img: "histoire2/93.png",
+        ambiance: "ambiance-clairière.mp3",
         sound: "Bravo.mp3",
         locationId: "sous-sol-13",
         clickZones: [{
@@ -1504,6 +1631,7 @@ MarlenBrando.GamePaths.marlene2 = [
     {
         id: "m2-48",
         img: "histoire2/48.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-49",
             'type': 'arrow',
@@ -1520,6 +1648,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-77",
         img: "histoire2/77.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-14",
         clickZones: [{
             'toStep': "m2-48",
@@ -1544,6 +1673,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-78",
         img: "histoire2/78.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-14",
         clickZones: [{
             'toStep': "m2-48",
@@ -1564,6 +1694,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-94",
         img: "histoire2/94.png",
+        ambiance: "donjon 22.12.2026.mp3",
         sound: "Bravo.mp3",
         locationId: "sous-sol-14",
         clickZones: [{
@@ -1582,6 +1713,7 @@ MarlenBrando.GamePaths.marlene2 = [
     {
         id: "m2-49",
         img: "histoire2/49.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-50",
             'type': 'arrow',
@@ -1598,6 +1730,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-79",
         img: "histoire2/79.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-15",
         clickZones: [{
             'toStep': "m2-49",
@@ -1622,6 +1755,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-80",
         img: "histoire2/80.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-15",
         clickZones: [{
             'toStep': "m2-49",
@@ -1642,6 +1776,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-95",
         img: "histoire2/95.png",
+        ambiance: "donjon 22.12.2026.mp3",
         sound: "Bravo.mp3",
         locationId: "sous-sol-15",
         clickZones: [{
@@ -1660,6 +1795,7 @@ MarlenBrando.GamePaths.marlene2 = [
     {
         id: "m2-50",
         img: "histoire2/50.png",
+        ambiance: "donjon 22.12.2026.mp3",
         clickZones: [{
             'toStep': "m2-49",
             'type': 'arrow',
@@ -1672,6 +1808,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-81",
         img: "histoire2/81.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-16",
         clickZones: [{
             'toStep': "m2-50",
@@ -1696,6 +1833,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-82",
         img: "histoire2/82.png",
+        ambiance: "donjon 22.12.2026.mp3",
         locationId: "sous-sol-16",
         clickZones: [{
             'toStep': "m2-50",
@@ -1716,6 +1854,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-96",
         img: "histoire2/96.png",
+        ambiance: "donjon 22.12.2026.mp3",
         sound: "Bravo.mp3",
         locationId: "sous-sol-16",
         clickZones: [{
@@ -1757,6 +1896,10 @@ MarlenBrando.GamePaths.marlene2 = [
         id: "m2-168",
         img: "histoire2/168.png",
         ambiance: "Attente.mp3",
+        onBagDrop: {
+            types: ['gwindules'],
+            toStep: 'm2-312'
+        },
         clickZones: [{
             'toStep': "m2-169",
             'type': 'door',
@@ -1787,6 +1930,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-169",
         img: "histoire2/169.png",
+        ambiance: "Attente.mp3",
         hideBag: true,
         clickZones: [{
             'toStep': "m2-174",
@@ -1927,6 +2071,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-175",
         img: "histoire2/175.png",
+        ambiance: "i'm yours boum boum.mp3",
         clickZones: [{
             'toStep': "m2-170",
             'type': 'arrow',
@@ -2121,6 +2266,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-180",
         img: "histoire2/180.png",
+        ambiance: "i'm yours boum boum.mp3",
         clickZones: [{
             'toStep': "m2-181",
             'type': 'oval',
@@ -2161,6 +2307,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-185",
         img: "histoire2/185.png",
+        ambiance: "i'm yours boum boum.mp3",
         clickZones: [{
             'toStep': "m2-186",
             'type': 'oval',
@@ -2861,6 +3008,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-211",
         img: "histoire2/211.png",
+        ambiance: "imyoursperecastor.mp3",
         hideBag: true,
         clickZones: [{
             'toStep': "m2-212",
@@ -2875,6 +3023,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-212",
         img: "histoire2/212.png",
+        ambiance: "imyoursperecastor.mp3",
         hideBag: true,
         clickZones: [{
             'toStep': "m2-215",
@@ -2907,6 +3056,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-213",
         img: "histoire2/213.png",
+        ambiance: "imyoursperecastor.mp3",
         hideBag: true,
         clickZones: [{
             'toStep': "m2-212",
@@ -2921,6 +3071,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-214",
         img: "histoire2/214.png",
+        ambiance: "imyoursperecastor.mp3",
         hideBag: true,
         clickZones: [{
             'toStep': "m2-212",
@@ -2949,6 +3100,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-216",
         img: "histoire2/216.png",
+        sound: "hyper_suspens.mp3",
         hideBag: true,
         clickZones: [{
             'toStep': "m2-217",
@@ -2963,6 +3115,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-217",
         img: "histoire2/217.png",
+        sound: "epiphanie.mp3",
         draggableObjects: {
             consumeReceptaclesFrom: "m2-173",
             spawnOnEnter: {
@@ -3064,7 +3217,8 @@ MarlenBrando.GamePaths.marlene2 = [
         draggableObjects: {
             spawnOnEnter: {
                 type: 'millenium-droit',
-                unique: currentGame => !currentGame.milleniumReady,
+                unique: true,
+                condition: currentGame => !currentGame.milleniumReady,
                 recoverOnEnter: true,
                 preventSpawnIfInBag: true,
                 left: 52,
@@ -3115,14 +3269,14 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-220",
         img: "histoire2/220.png",
+        sound: "youhou.mp3",
         hideBag: true,
         spriteMove: {
             id: 'marlene-tyrolienne',
             width: 40,
             from: [-5, 15],
             to: [90, 65],
-            duration: 3000,
-            duration: 2300,
+            duration: 2600,
             toStepCondition: (currentGame) => currentGame.milleniumReady ? 'm2-236' : 'm2-221'
         },
         clickZones: []
@@ -3145,6 +3299,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-222",
         img: "histoire2/222.png",
+        ambiance: "ambiance-clairière.mp3",
         clickZones: [{
             'toStep': "m2-223",
             'type': 'arrow',
@@ -3159,6 +3314,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-223",
         img: "histoire2/223.png",
+        ambiance: "ambiance-clairière.mp3",
         clickZones: [{
             'toStep': "m2-224",
             'type': 'arrow',
@@ -3172,6 +3328,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-224",
         img: "histoire2/224.png",
+        ambiance: "ambiance-clairière.mp3",
         clickZones: [{
             'toStep': "m2-225",
             'type': 'arrow',
@@ -3195,6 +3352,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-225",
         img: "histoire2/225.png",
+        ambiance: "ambiance-clairière.mp3",
         clickZones: [{
             'toStep': "m2-226",
             'type': 'arrow',
@@ -3208,6 +3366,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-226",
         img: "histoire2/226.png",
+        ambiance: "ambiance-clairière.mp3",
         clickZones: [{
             'toStep': null,
             'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",

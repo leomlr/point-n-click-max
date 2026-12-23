@@ -24,6 +24,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-17",
         img: "histoire2/17.png",
+        sound: "fail.mp3",
         clickZones: [{
             'toStep': "game-over",
             'path': 'game-over',
@@ -38,6 +39,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-16",
         img: "histoire2/16.png",
+        sound: "Bravo.mp3",
         clickZones: [{
             'toStep': "zz2-18",
             'type': 'arrow',
@@ -121,6 +123,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-100",
         img: "histoire2/100.png",
+        ambiance: "Jungle_sournoise.mp3",
         clickZones: [{
             'toStep': "zz2-101",
             'type': 'arrow',
@@ -134,6 +137,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-101",
         img: "histoire2/101.png",
+        ambiance: "Jungle_sournoise.mp3",
         clickZones: [{
             'toStep': "zz2-102",
             'type': 'oval',
@@ -156,6 +160,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-102",
         img: "histoire2/102.png",
+        ambiance: "Jungle_sournoise.mp3",
         clickZones: [{
             'toStep': "zz2-103",
             'type': 'oval',
@@ -180,6 +185,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-103",
         img: "histoire2/103.png",
+        ambiance: "Jungle_sournoise.mp3",
         clickZones: [{
             'toStep': "zz2-104",
             'type': 'oval',
@@ -483,6 +489,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-107",
         img: "histoire2/107.png",
+        ambiance: "Jungle_sournoise.mp3",
         sprite: {
             id: 'zblugzor',
             left: 2,
@@ -530,6 +537,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-108",
         img: "histoire2/108.png",
+        ambiance: "Jungle_sournoise.mp3",
         sprite: {
             id: 'zblugzor',
             left: 2,
@@ -552,6 +560,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-109",
         img: "histoire2/109.png",
+        ambiance: "Jungle_sournoise.mp3",
         draggableObjects: {
             resetOnEnter: true,
             clearOnExit: true,
@@ -593,6 +602,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-110",
         img: "histoire2/110.png",
+        ambiance: "Jungle_sournoise.mp3",
         clickZones: [{
             'toStep': "zz2-111",
             'type': 'arrow',
@@ -606,6 +616,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-111",
         img: "histoire2/111.png",
+        ambiance: "Jungle_sournoise.mp3",
         sprite: {
             id: 'zblugzor',
             left: 2,
@@ -652,6 +663,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-112",
         img: "histoire2/112.png",
+        ambiance: "Jungle_sournoise.mp3",
         clickZones: [{
             'toStep': "zz2-113",
             'type': 'square',
@@ -698,6 +710,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-310",
         img: "histoire2/310.png",
+        sound: "fail.mp3",
         clickZones: [{
             'toStep': "game-over",
             'path': 'game-over',
@@ -712,6 +725,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-113",
         img: "histoire2/113.png",
+        ambiance: "Jungle_sournoise.mp3",
         clickZones: [{
             'toStep': "zz2-114",
             'throwSteps': ['page-suspens-bis'],
@@ -811,6 +825,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-118",
         img: "histoire2/118.png",
+        sound: "terreur.mp3",
         clickZones: [{
             'toStep': "zz2-119",
             'type': 'arrow',
@@ -971,6 +986,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-121",
         img: "histoire2/121.png",
+        sound: "fail.mp3",
         clickZones: [{
             'toStep': "game-over",
             'path': 'game-over',
@@ -1178,6 +1194,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-130",
         img: "histoire2/130.png",
+        sound: "Bravo.mp3",
         clickZones: [{
             'toStep': "zz2-128",
             'type': 'arrow',
@@ -1262,7 +1279,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-136",
         img: "histoire2/136.png",
-        ambiance: "Sous_l'eau.mp3",
+        ambiance: "Jungle_sournoise.mp3",
         clickZones: [{
             'toStep': 'zz2-141',
             'type': 'arrow',
@@ -1276,7 +1293,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-141",
         img: "histoire2/141.png",
-        ambiance: "Sous_l'eau.mp3",
+        ambiance: "Jungle_sournoise.mp3",
         clickZones: [{
             'toStep': 'zz2-142',
             'type': 'arrow',
@@ -1290,7 +1307,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-142",
         img: "histoire2/142.png",
-        ambiance: "Sous_l'eau.mp3",
+        ambiance: "Jungle_sournoise.mp3",
         clickZones: [{
             'toStep': 'zz2-143',
             'type': 'arrow',
@@ -1304,7 +1321,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-143",
         img: "histoire2/143.png",
-        ambiance: "Sous_l'eau.mp3",
+        ambiance: "Jungle_sournoise.mp3",
         clickZones: [{
             'toStep': 'zz2-144',
             'type': 'arrow',
@@ -1318,7 +1335,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-144",
         img: "histoire2/144.png",
-        ambiance: "Sous_l'eau.mp3",
+        ambiance: "Jungle_sournoise.mp3",
         clickZones: [{
             'toStep': 'zz2-145',
             'type': 'arrow',
@@ -1332,7 +1349,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-145",
         img: "histoire2/145.png",
-        ambiance: "Sous_l'eau.mp3",
+        ambiance: "Jungle_sournoise.mp3",
         clickZones: [{
             'toStep': 'zz2-146',
             'type': 'arrow',
@@ -1346,7 +1363,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-146",
         img: "histoire2/146.png",
-        ambiance: "Sous_l'eau.mp3",
+        ambiance: "Jungle_sournoise.mp3",
         clickZones: [{
             'toStep': null,
             'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",
@@ -1371,7 +1388,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-147",
         img: "histoire2/147.png",
-        ambiance: "Sous_l'eau.mp3",
+        ambiance: "Jungle_sournoise.mp3",
         clickZones: [{
             'toStep': 'zz2-148',
             'type': 'square',
@@ -1385,7 +1402,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-148",
         img: "histoire2/148.png",
-        ambiance: "Sous_l'eau.mp3",
+        ambiance: "Jungle_sournoise.mp3",
         sprite: {
             id: 'bouton-hacker-riviere',
             left: 60,
@@ -1400,7 +1417,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
             groups: [{
                 type: 'zblugzor',
                 count: 1,
-                left: 8,
+                left: 10,
                 top: 75,
                 width: 50,
                 rotation: 0
@@ -1422,7 +1439,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
                 type: 'tarte',
                 count: 1,
                 left: -1,
-                top: 75,
+                top: 73,
                 width: 30,
                 rotation: 0
             }]
@@ -1524,7 +1541,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-156",
         img: "histoire2/156.png",
-        sound: "fail.mp3",
+        sound: "alarm.mp3",
         clickZones: [{
             'toStep': null,
             'toStepCondition': (currentGame) =>
@@ -1540,7 +1557,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-149",
         img: "histoire2/149.png",
-        ambiance: "Sous_l'eau.mp3",
+        ambiance: "Jungle_sournoise.mp3",
         draggableObjects: {
             resetOnEnter: false,
             clearOnExit: true,
@@ -1609,7 +1626,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-150",
         img: "histoire2/150.png",
-        ambiance: "Sous_l'eau.mp3",
+        ambiance: "Jungle_sournoise.mp3",
         draggableObjects: {
             resetOnEnter: false,
             clearOnExit: true
@@ -1717,7 +1734,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-151",
         img: "histoire2/151.png",
-        ambiance: "Sous_l'eau.mp3",
+        ambiance: "Jungle_sournoise.mp3",
         draggableObjects: {
             resetOnEnter: false,
             clearOnExit: true,
@@ -1831,6 +1848,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-137",
         img: "histoire2/137.png",
+        ambiance: "ambiance-clairière.mp3",
         clickZones: [{
             'toStep': 'zz2-138',
             'type': 'oval',
@@ -1867,6 +1885,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-138",
         img: "histoire2/138.png",
+        ambiance: "ambiance-clairière.mp3",
         clickZones: [{
             'toStep': "zz2-139",
             'type': 'arrow',
@@ -1880,6 +1899,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-139",
         img: "histoire2/139.png",
+        ambiance: "ambiance-clairière.mp3",
         clickZones: [{
             'toStep': "zz2-159",
             'type': 'arrow',
@@ -1893,6 +1913,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-159",
         img: "histoire2/159.png",
+        ambiance: "ambiance-clairière.mp3",
         clickZones: [{
             'toStep': "zz2-140",
             'type': 'arrow',
@@ -1906,6 +1927,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-140",
         img: "histoire2/140.png",
+        ambiance: "ambiance-clairière.mp3",
         draggableObjects: {
             resetOnEnter: false,
             clearOnExit: false,
@@ -1949,6 +1971,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-161",
         img: "histoire2/161.png",
+        ambiance: "ambiance-clairière.mp3",
         sprite: {
             id: 'millenium-gauche',
             left: 48,
@@ -1970,6 +1993,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-162",
         img: "histoire2/162.png",
+        ambiance: "ambiance-clairière.mp3",
         sprite: {
             id: 'millenium-gauche',
             left: 60,
@@ -1989,6 +2013,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-163",
         img: "histoire2/163.png",
+        ambiance: "ambiance-clairière.mp3",
         sprite: {
             id: 'millenium-gauche',
             left: 13,
@@ -2008,6 +2033,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-164",
         img: "histoire2/164.png",
+        ambiance: "ambiance-clairière.mp3",
         sprite: {
             id: 'millenium-gauche',
             left: 55,
@@ -2037,6 +2063,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-165",
         img: "histoire2/165.png",
+        ambiance: "ambiance-clairière.mp3",
         sprite: {
             id: 'millenium-gauche',
             left: 3,
@@ -2067,6 +2094,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-166",
         img: "histoire2/166.png",
+        ambiance: "ambiance-clairière.mp3",
         sprite: {
             id: 'millenium-gauche',
             left: 54,

@@ -2,7 +2,7 @@ MarlenBrando.GamePaths.HEPETT = [
     {
         id: "HEPETT",
         img: "histoire2/HEPETT.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT2",
             'type': 'arrow',
@@ -25,7 +25,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT2",
         img: "histoire2/HEPETT2.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "game-over",
             'path': "game-over",
@@ -40,7 +40,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-victoire",
         img: "histoire2/HEPETT-victoire.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "village-1",
             'path': 'VDN2',
@@ -64,7 +64,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-losers",
         img: "histoire2/HEPETT-losers.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "game-over",
             'path': 'game-over',
@@ -167,7 +167,7 @@ MarlenBrando.GamePaths.HEPETT = [
             width: 100,
             condition: currentGame => currentGame.YglorgWin
         }],
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         level: 2,
         clickZones: [{
             'toStep': null,
@@ -259,7 +259,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "sudoku",
         img: "histoire2/mur-sudoku.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         hideBag: true,
         sprite: [{
             id: "sudoku-continuer",
@@ -355,7 +355,7 @@ MarlenBrando.GamePaths.HEPETT = [
         id: "snakeBrandon",
         img: "histoire2/fond-snake.png",
         hideBag: true,
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "salle-de-jeux",
             'type': 'arrow',
@@ -377,7 +377,7 @@ MarlenBrando.GamePaths.HEPETT = [
         id: "snakeMarlene",
         img: "histoire2/fond-snake.png",
         hideBag: true,
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "salle-de-jeux",
             'type': 'arrow',
@@ -398,7 +398,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "statistiques",
         img: "histoire1/Statistiques.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'arrow',
@@ -413,7 +413,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "credits",
         img: "histoire2/Crédits 2026.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'arrow',
@@ -437,7 +437,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "credits-2",
         img: "histoire2/Crédits2 2026.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "credits",
             'type': 'arrow',
@@ -463,7 +463,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "salle-de-jeux",
         img: "histoire2/salledejeux.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "snake-choisir-joueur",
             'type': 'square',
@@ -496,7 +496,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-jeu-en-construction",
         img: "histoire2/HEPETT-jeu-en-construction.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         sprite: {
             id: 'bouton-cool',
             'left': 27,
@@ -516,7 +516,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "snake-choisir-joueur",
         img: "histoire2/snake-choisir-joueur.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "snakeMarlene",
             'type': 'oval',
@@ -549,7 +549,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "snake-score",
         img: "histoire2/snake-score.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "snake-choisir-joueur",
             'type': 'oval',
@@ -573,7 +573,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-tigre-ascenseur-0-gagné",
         img: "histoire2/HEPETT-tigre-ascenseur-0-gagné.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'oval',
@@ -587,7 +587,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-tigre-ascenseur-0",
         img: "histoire2/HEPETT-tigre-ascenseur-0.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-tigre-ascenseur-0-question",
             'type': 'oval',
@@ -601,7 +601,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-tigre-ascenseur-0-question",
         img: "histoire2/HEPETT-tigre-ascenseur-0-question.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-tigre-ascenseur-0-enigme",
             'type': 'oval',
@@ -624,7 +624,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-tigre-ascenseur-0-enigme",
         img: "histoire2/HEPETT-tigre-ascenseur-0-enigme.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         onInput: {
             placeholder: "Écris le nom du tableau ici ...",
             wrapPlaceholder: true,
@@ -669,7 +669,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-tigre-ascenseur-0-echec",
         img: "histoire2/HEPETT-tigre-ascenseur-0-echec.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'arrow',
@@ -684,7 +684,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-tigre-ascenseur-0-victoire",
         img: "histoire2/HEPETT-tigre-ascenseur-0-victoire.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'arrow',
@@ -698,7 +698,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-lave-linge-demande-jeton",
         img: "histoire2/HEPETT-lave-linge-demande-jeton.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'arrow',
@@ -713,7 +713,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-lave-linge-insérer-jeton",
         img: "histoire2/HEPETT-lave-linge-insérer-jeton.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'arrow',
@@ -738,7 +738,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-lave-linge",
         img: "histoire2/HEPETT-lave-linge.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         draggableObjects: {
             resetOnEnter: false,
             clearOnExit: false,
@@ -844,7 +844,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-lave-linge-choisir-programme",
         img: "histoire2/HEPETT-lave-linge-choisir-programme.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-lave-linge-en-marche",
             'timer': 60,
@@ -869,7 +869,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-lave-linge-en-marche",
         img: "histoire2/HEPETT-lave-linge-en-marche.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         sprite: [{
             id: "bouton-fin-lavage",
             left: 78,
@@ -916,7 +916,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-lave-linge-trop-rapide",
         img: "histoire2/HEPETT-lave-linge-trop-rapide.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         sprite: [{
             id: "lavelingeContent",
             left: 38,
@@ -937,7 +937,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-lave-linge-fin-programme",
         img: "histoire2/HEPETT-lave-linge-fin-programme.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         sprite: [{
             id: "lavelingeContent",
             left: 38,
@@ -968,7 +968,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-lave-linge-fin-programme-une-heure",
         img: "histoire2/HEPETT-lave-linge-fin-programme-une-heure.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         sprite: [{
             id: "lavelingeContent",
             left: 38,
@@ -999,7 +999,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-serveur-ascenseur-1-gagné",
         img: "histoire2/HEPETT-serveur-ascenseur-1-gagné.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'oval',
@@ -1013,7 +1013,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-serveur-ascenseur-1",
         img: "histoire2/HEPETT-serveur-ascenseur-1.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-serveur-ascenseur-1-non",
             'type': 'oval',
@@ -1036,7 +1036,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-serveur-ascenseur-1-non",
         img: "histoire2/HEPETT-serveur-ascenseur-1-non.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'arrow',
@@ -1051,7 +1051,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-serveur-ascenseur-1-oui",
         img: "histoire2/HEPETT-serveur-ascenseur-1-oui.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         onInput: {
             placeholder: "Écris le nom ici ...",
             fontSize: 18,
@@ -1096,7 +1096,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-serveur-ascenseur-1-retente",
         img: "histoire2/HEPETT-serveur-ascenseur-1-retente.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         onInput: {
             placeholder: "Écris le nom ici ...",
             wrapPlaceholder: true,
@@ -1141,7 +1141,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-serveur-ascenseur-1-victoire",
         img: "histoire2/HEPETT-serveur-ascenseur-1-victoire.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'arrow',
@@ -1156,7 +1156,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-porte-HEPETT-premium",
         img: "histoire2/Porte-HEPETT-premium.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'arrow',
@@ -1193,7 +1193,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-premium-oui-sincere",
         img: "histoire2/HEPETT-premium-oui-sincère.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-premium-corridor",
             'type': 'oval',
@@ -1222,7 +1222,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-premium-non-sincere",
         img: "histoire2/HEPETT-premium-non-sincère-1.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-premium-non-sincere-2",
             'type': 'oval',
@@ -1251,7 +1251,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-premium-non-menteur",
         img: "histoire2/HEPETT-premium-non-menteur.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "game-over",
             'path': 'game-over',
@@ -1266,7 +1266,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-premium-corridor",
         img: "histoire2/HEPETT-premium-corridor.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'arrow',
@@ -1317,6 +1317,10 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-premium-cinéma",
         img: "histoire2/HEPETT-premium-cinéma.png",
+        video: "ciné hepett premium compressed.mp4",
+        playbackRate: 1,
+        loopVideo: true,
+        atEndStep: "HEPETT-premium-corridor",
         clickZones: [{
             'toStep': "HEPETT-premium-corridor",
             'type': 'arrow',
@@ -1331,7 +1335,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-premium-sudoku",
         img: "histoire2/HEPETT-premium-sudoku.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-premium-corridor",
             'type': 'arrow',
@@ -1355,7 +1359,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-sudoku-marre-électroménagers",
         img: "histoire2/HEPETT-sudoku-marre-électroménagers.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "sudoku",
             'type': 'arrow',
@@ -1370,7 +1374,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-premium-distributeur",
         img: "histoire2/HEPETT-premium-distributeur.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-premium-corridor",
             'type': 'arrow',
@@ -1541,7 +1545,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-miroir",
         img: "histoire2/HEPETT miroir avertissement.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'oval',
@@ -1566,7 +1570,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "oeuvres",
         img: "histoire2/Oeuvres 2026.png",
-        ambiance: "SLPPE.mp3",
+        ambiance: "hepett.mp3",
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'arrow',

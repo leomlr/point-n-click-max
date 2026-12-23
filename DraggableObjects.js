@@ -267,7 +267,7 @@ MarlenBrando.Objects = {
         );
 
         if (!bag) {
-            bag = await this.showSprite("attached-bag", 5, 70, 25);
+            bag = await this.showSprite("attached-bag", 3, 83, 25);
 
             // Restaurer la position sauvegardée
             const position = this.currentGame.bagPosition;
@@ -906,6 +906,9 @@ MarlenBrando.Objects = {
                         }
 
                         if (config.toStep) {
+                            this.currentGame.lastBagDropStep = this.currentGame.stepId;
+                            MarlenBrando.saveGameInLS();
+
                             await MarlenBrando.applyStep(config.toStep);
                         }
                     }
@@ -2918,6 +2921,7 @@ const ObjectMedias = {
     'beerBottle': 'bouteille bière.png',
     'fourchette': 'fourchette.png',
     'glaces': 'glaces x 3.png',
+    'glace-seule': 'glace.png',
     'gwindules': 'gwindules x 2.png',
     'microscope': 'microscope.png',
     'pinte': 'pinte.png',
