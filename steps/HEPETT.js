@@ -698,6 +698,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-lave-linge-demande-jeton",
         img: "histoire2/HEPETT-lave-linge-demande-jeton.png",
+        ambiance: "SLPPE.mp3",
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'arrow',
@@ -712,6 +713,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-lave-linge-insérer-jeton",
         img: "histoire2/HEPETT-lave-linge-insérer-jeton.png",
+        ambiance: "SLPPE.mp3",
         clickZones: [{
             'toStep': "HEPETT-corridor",
             'type': 'arrow',
@@ -736,6 +738,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-lave-linge",
         img: "histoire2/HEPETT-lave-linge.png",
+        ambiance: "SLPPE.mp3",
         draggableObjects: {
             resetOnEnter: false,
             clearOnExit: false,
@@ -866,6 +869,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-lave-linge-en-marche",
         img: "histoire2/HEPETT-lave-linge-en-marche.png",
+        ambiance: "SLPPE.mp3",
         sprite: [{
             id: "bouton-fin-lavage",
             left: 78,
@@ -912,6 +916,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-lave-linge-trop-rapide",
         img: "histoire2/HEPETT-lave-linge-trop-rapide.png",
+        ambiance: "SLPPE.mp3",
         sprite: [{
             id: "lavelingeContent",
             left: 38,
@@ -932,6 +937,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-lave-linge-fin-programme",
         img: "histoire2/HEPETT-lave-linge-fin-programme.png",
+        ambiance: "SLPPE.mp3",
         sprite: [{
             id: "lavelingeContent",
             left: 38,
@@ -962,6 +968,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-lave-linge-fin-programme-une-heure",
         img: "histoire2/HEPETT-lave-linge-fin-programme-une-heure.png",
+        ambiance: "SLPPE.mp3",
         sprite: [{
             id: "lavelingeContent",
             left: 38,

@@ -2,6 +2,7 @@ MarlenBrando.GamePaths.reunification2 = [
     {
         id: "reu2-227",
         img: "histoire2/227.png",
+        ambiance: "ambiance-clairière.mp3",
         locationId: "la-plaine",
         giveBagObjectOnEnter: {
             type: 'millenium-droit',
@@ -27,6 +28,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-228",
         img: "histoire2/228.png",
+        ambiance: "ambiance-clairière.mp3",
         locationId: "la-plaine",
         clickZones: [{
             'toStepCondition': (currentGame) => {
@@ -46,6 +48,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-229",
         img: "histoire2/229.png",
+        ambiance: "ambiance-clairière.mp3",
         locationId: "la-plaine",
         clickZones: [{
             'toStep': "m2-230",
@@ -61,6 +64,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-231",
         img: "histoire2/231.png",
+        ambiance: "ambiance-clairière.mp3",
         locationId: "la-plaine",
         clickZones: [{
             'toStep': "reu2-232",
@@ -75,6 +79,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-232",
         img: "histoire2/232.png",
+        ambiance: "ambiance-clairière.mp3",
         locationId: "la-plaine",
         receptacles: [{
             id: 'millenium',
@@ -149,6 +154,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-237",
         img: "histoire2/237.png",
+        ambiance: "ambiance-clairière.mp3",
         locationId: "la-plaine",
         receptacles: [{
             request: 'essuie-glace',
