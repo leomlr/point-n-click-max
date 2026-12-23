@@ -167,7 +167,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
             }
         }, {
             'toStep': null,
-            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : currentGame.YglorgWin ? "HEPETT-losers" : "HEPETT",
             'path': 'HEPETT',
             'type': 'oval',
             'pos': {
@@ -571,7 +571,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
         },
         clickZones: [{
             'toStep': null,
-            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : currentGame.YglorgWin ? "HEPETT-losers" : "HEPETT",
             'path': 'HEPETT',
             'type': 'oval',
             'pos': {
@@ -724,7 +724,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
             }
         }, {
             'toStep': null,
-            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : currentGame.YglorgWin ? "HEPETT-losers" : "HEPETT",
             'path': 'HEPETT',
             'type': 'oval',
             'pos': {
@@ -1102,7 +1102,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
             }
         }, {
             'toStep': null,
-            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : currentGame.YglorgWin ? "HEPETT-losers" : "HEPETT",
             'path': 'HEPETT',
             'type': 'oval',
             'pos': {
@@ -1349,7 +1349,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
         ambiance: "Sous_l'eau.mp3",
         clickZones: [{
             'toStep': null,
-            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : currentGame.YglorgWin ? "HEPETT-losers" : "HEPETT",
             'path': 'HEPETT',
             'type': 'oval',
             'pos': {
@@ -2054,7 +2054,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
             }
         }, {
             'toStep': null,
-            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : currentGame.YglorgWin ? "HEPETT-losers" : "HEPETT",
             'path': 'HEPETT',
             'type': 'oval',
             'pos': {
