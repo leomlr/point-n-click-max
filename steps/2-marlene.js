@@ -215,7 +215,6 @@ MarlenBrando.GamePaths.marlene2 = [
             spawnOnEnter: {
                 type: 'glace-seule',
                 unique: true,
-                recoverOnEnter: true,
                 left: 84,
                 top: 73,
                 width: 20,
