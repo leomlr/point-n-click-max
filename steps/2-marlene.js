@@ -3369,7 +3369,7 @@ MarlenBrando.GamePaths.marlene2 = [
         ambiance: "ambiance-clairière.mp3",
         clickZones: [{
             'toStep': null,
-            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : "HEPETT",
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : currentGame.YglorgWin ? "HEPETT-losers" : "HEPETT",
             'path': 'HEPETT',
             'type': 'oval',
             'pos': {

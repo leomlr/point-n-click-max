@@ -528,7 +528,8 @@ MarlenBrando.GamePaths.reunification2 = [
         img: "histoire2/258.png",
         hideBag: true,
         clickZones: [{
-            'toStep': "HEPETT-corridor",
+            'toStep': null,
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : currentGame.YglorgWin ? "HEPETT-losers" : "HEPETT",
             'path': 'HEPETT',
             'type': 'oval',
             'pos': {
@@ -812,8 +813,9 @@ MarlenBrando.GamePaths.reunification2 = [
         img: "histoire2/271.png",
         hideBag: true,
         clickZones: [{
-            toStep: "HEPETT",
-            path: "HEPETT",
+            'toStep': null,
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : currentGame.YglorgWin ? "HEPETT-losers" : "HEPETT",
+            'path': "HEPETT",
             'type': 'oval',
             'pos': {
                 'left': 34.5,

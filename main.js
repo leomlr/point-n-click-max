@@ -3765,7 +3765,8 @@ const MarlenBrando = {
             id: "village-279",
             img: "histoire2/279.png",
             clickZones: [{
-                'toStep': "HEPETT",
+                'toStep': null,
+                'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : currentGame.YglorgWin ? "HEPETT-losers" : "HEPETT",
                 'path': 'HEPETT',
                 'type': 'oval',
                 'pos': {
