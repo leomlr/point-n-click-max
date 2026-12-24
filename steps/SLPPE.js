@@ -595,6 +595,7 @@ MarlenBrando.GamePaths.SLPPE = [
     }, {
         id: "SLPPE-miroir-apparu",
         img: "histoire1/SLPPE miroir apparu.png",
+        sound: "hyper_suspens.mp3",
         ambiance: "SLPPE.mp3",
         clickZones: [{
             'toStep': "SLPPE-premium-corridor",

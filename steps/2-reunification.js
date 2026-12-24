@@ -607,6 +607,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-263",
         img: "histoire2/263.png",
+        ambiance: "vote.mp3",
         hideBag: true,
         draggableObjects: {
             clearOnExit: true,
@@ -684,6 +685,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-265",
         img: "histoire2/265.png",
+        ambiance: "vote.mp3",
         hideBag: true,
         clickZones: [{
             'toStepCondition': (currentGame) => {
@@ -717,7 +719,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-268",
         img: "histoire2/268.png",
-        hideBag: true,
+        ambiance: "vote.mp3",
         hideBag: true,
         draggableObjects: {
             consumeBagObject: 'kristen'
@@ -768,6 +770,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-264",
         img: "histoire2/264.png",
+        ambiance: "vote.mp3",
         hideBag: true,
         clickZones: [{
             'toStep': "reu2-263",
@@ -797,6 +800,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-270",
         img: "histoire2/270.png",
+        ambiance: "neodep.mp3",
         hideBag: true,
         clickZones: [{
             'toStep': "reu2-271",
@@ -811,6 +815,7 @@ MarlenBrando.GamePaths.reunification2 = [
     }, {
         id: "reu2-271",
         img: "histoire2/271.png",
+        ambiance: "neodep.mp3",
         hideBag: true,
         clickZones: [{
             'toStep': null,

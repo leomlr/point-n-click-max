@@ -1541,6 +1541,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-156",
         img: "histoire2/156.png",
+        ambiance: "Jungle_sournoise.mp3",
         sound: "alarm.mp3",
         clickZones: [{
             'toStep': null,

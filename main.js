@@ -3136,6 +3136,7 @@ const MarlenBrando = {
         Transition: [{
             id: "transition-histoires",
             img: "common/Transition jeux 1-2.png",
+            sound: "youhou.mp3",
             clickZones: [{
                 toStep: null,
                 toStepCondition: (currentGame) =>
@@ -3648,6 +3649,7 @@ const MarlenBrando = {
         }, {
             id: "village-8",
             img: "histoire2/8.png",
+            ambiance: "hyper_suspens.mp3",
             clickZones: [{
                 'toStep': "village-9",
                 'type': 'arrow',
@@ -3661,6 +3663,7 @@ const MarlenBrando = {
         }, {
             id: "village-9",
             img: "histoire2/9.png",
+            ambiance: "hyper_suspens.mp3",
             clickZones: [{
                 'toStep': "village-10",
                 'type': 'arrow',
@@ -3770,19 +3773,19 @@ const MarlenBrando = {
                 'path': 'HEPETT',
                 'type': 'oval',
                 'pos': {
-                    'left': 10,
-                    'top': 70,
-                    'width': 33,
-                    'height': 16
+                    'left': 4,
+                    'top': 68,
+                    'width': 46,
+                    'height': 21
                 }
             }, {
                 'toStep': "village-280",
                 'type': 'oval',
                 'pos': {
-                    'left': 55,
-                    'top': 73,
+                    'left': 61,
+                    'top': 75,
                     'width': 35,
-                    'height': 13
+                    'height': 12
                 }
             }]
         }, {

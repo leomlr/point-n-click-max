@@ -103,6 +103,16 @@ MarlenBrando.GamePaths.marlene2 = [
                 'width': 24,
                 'height': 9
             }
+        }, {
+            'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : currentGame.YglorgWin ? "HEPETT-losers" : "HEPETT",
+            'path': 'HEPETT',
+            'type': 'oval',
+            'pos': {
+                'left': 9,
+                'top': 72.5,
+                'width': 38,
+                'height': 18
+            }
         }]
     }, {
         id: "m2-26",
@@ -535,6 +545,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-52",
         img: "histoire2/52.png",
+        ambiance: "brecker_studio.mp3",
         locationId: "sous-sol-1",
         clickZones: [{
             'toStep': "m2-35",
@@ -555,6 +566,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-83",
         img: "histoire2/83.png",
+        ambiance: "brecker_studio.mp3",
         sound: "Bravo.mp3",
         locationId: "sous-sol-1",
         clickZones: [{
@@ -956,6 +968,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-61",
         img: "histoire2/61.png",
+        ambiance: "frigo.mp3",
         locationId: "sous-sol-6",
         clickZones: [{
             'toStep': "m2-40",
@@ -980,6 +993,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-62",
         img: "histoire2/62.png",
+        ambiance: "frigo.mp3",
         locationId: "sous-sol-6",
         clickZones: [{
             'toStep': "m2-40",
@@ -1000,6 +1014,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-88",
         img: "histoire2/88.png",
+        ambiance: "frigo.mp3",
         sound: "Bravo.mp3",
         locationId: "sous-sol-6",
         clickZones: [{
@@ -1117,6 +1132,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-65",
         img: "histoire2/65.png",
+        ambiance: "vent.mp3",
         locationId: "sous-sol-8",
         clickZones: [{
             'toStep': "m2-42",
@@ -1141,6 +1157,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-66",
         img: "histoire2/66.png",
+        ambiance: "vent.mp3",
         locationId: "sous-sol-8",
         clickZones: [{
             'toStep': "m2-42",
@@ -1165,6 +1182,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-90",
         img: "histoire2/90.png",
+        ambiance: "vent.mp3",
         sound: "Bravo.mp3",
         locationId: "sous-sol-8",
         clickZones: [{
@@ -2013,6 +2031,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-171",
         img: "histoire2/171.png",
+        ambiance: "frigo.mp3",
         clickZones: [{
             'toStep': "m2-168",
             'type': 'arrow',
@@ -2334,6 +2353,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-189",
         img: "histoire2/189.png",
+        ambiance: "frigo.mp3",
         locationId: "chambre-zombies",
         clickZones: [{
             'toStep': "m2-171",
@@ -2358,6 +2378,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-190",
         img: "histoire2/190.png",
+        ambiance: "frigo.mp3",
         locationId: "chambre-froide",
         clickZones: [{
             'toStep': "m2-189",
@@ -2405,6 +2426,7 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-191",
         img: "histoire2/191.png",
+        ambiance: "frigo.mp3",
         locationId: "chambre-froide",
         clickZones: [{
             'toStep': "game-over",
@@ -2430,7 +2452,6 @@ MarlenBrando.GamePaths.marlene2 = [
         id: "m2-192",
         img: "histoire2/192.png",
         locationId: "chambre-froide",
-
         clickZones: [{
             'toStep': "m2-195",
             'type': 'arrow',
