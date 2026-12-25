@@ -1092,12 +1092,7 @@ const MarlenBrando = {
                         getRandomValue(sprite.left),
                         getRandomValue(sprite.top),
                         getRandomValue(sprite.width),
-                        getRandomValue(sprite.rotation ?? 0),
-                        {
-                            receptacleRendering: sprite.receptacleRendering ?? false,
-                            containerWidth: sprite.containerWidth,
-                            containerHeight: sprite.containerHeight
-                        }
+                        getRandomValue(sprite.rotation ?? 0)
                     );
                 }
             }

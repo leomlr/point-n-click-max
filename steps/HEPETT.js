@@ -919,12 +919,9 @@ MarlenBrando.GamePaths.HEPETT = [
         ambiance: "hepett.mp3",
         sprite: [{
             id: "lavelingeContent",
-            left: 49,
-            top: 79,
-            containerWidth: 30,
-            containerHeight: 22,
-            rotation: 0,
-            receptacleRendering: true
+            left: 38,
+            top: 69,
+            width: 25
         }],
         clickZones: [{
             'toStep': "oubliettes",
@@ -943,12 +940,9 @@ MarlenBrando.GamePaths.HEPETT = [
         ambiance: "hepett.mp3",
         sprite: [{
             id: "lavelingeContent",
-            left: 49,
-            top: 79,
-            containerWidth: 30,
-            containerHeight: 22,
-            rotation: 0,
-            receptacleRendering: true
+            left: 38,
+            top: 69,
+            width: 25
         }],
         clickZones: [{
             'toStep': "HEPETT-corridor",
@@ -977,12 +971,9 @@ MarlenBrando.GamePaths.HEPETT = [
         ambiance: "hepett.mp3",
         sprite: [{
             id: "lavelingeContent",
-            left: 49,
-            top: 79,
-            containerWidth: 30,
-            containerHeight: 22,
-            rotation: 0,
-            receptacleRendering: true
+            left: 38,
+            top: 69,
+            width: 25
         }],
         clickZones: [{
             'toStep': "HEPETT-corridor",

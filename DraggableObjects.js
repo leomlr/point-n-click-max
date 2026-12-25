@@ -18,14 +18,12 @@ MarlenBrando.Objects = {
         // Initialiser les 10 bottes de paille
         this.createDraggableObjects();
     },
-
     showSprite: async function (
         id,
         left = null,
         top = null,
         width = null,
-        rotation = 0,
-        options = {}
+        rotation = 0
     ) {
         const canvas = await this.createSpriteCanvas(
             `media/objets/${ObjectMedias[id] ?? id + ".png"}`
@@ -36,38 +34,6 @@ MarlenBrando.Objects = {
         const container = document.getElementById(
             id + "-container"
         );
-
-        const parent = container ?? document.querySelector(".img-wrapper");
-
-        if (options.receptacleRendering === true) {
-
-            canvas.id = id;
-
-            const wrapper = document.createElement("div");
-
-            wrapper.classList.add("receptacle-sprite-container");
-
-            wrapper.style.left =
-                `${left - options.containerWidth / 2}%`;
-
-            wrapper.style.top =
-                `${top - options.containerHeight / 2}%`;
-
-            wrapper.style.width =
-                `${options.containerWidth}%`;
-
-            wrapper.style.height =
-                `${options.containerHeight}%`;
-
-            wrapper.style.transform = `rotate(${rotation}deg)`;
-
-            wrapper.appendChild(canvas);
-            parent.appendChild(wrapper);
-
-            return canvas;
-        }
-
-        // Fonctionnement historique inchangé
 
         if (left !== null || top !== null || width !== null) {
 
@@ -94,7 +60,8 @@ MarlenBrando.Objects = {
             canvas.style.left = "70%";
         }
 
-        parent.appendChild(canvas);
+        (container ?? document.querySelector(".img-wrapper"))
+            .appendChild(canvas);
 
         return canvas;
     },
