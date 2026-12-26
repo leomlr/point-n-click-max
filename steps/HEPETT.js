@@ -857,7 +857,7 @@ MarlenBrando.GamePaths.HEPETT = [
             }
         }, {
             'toStep': "HEPETT-lave-linge-en-marche",
-            'timer': 9,
+            'timer': 3599,
             'type': 'oval',
             'pos': {
                 'left': 33.5,

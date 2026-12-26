@@ -220,8 +220,7 @@ const MarlenBrando = {
             trappeUnlocked: false,
             HEPETTAccess1: false,
             HEPETTAccess2: false,
-            marleneInLand: false,
-            lastBagDropStep: null
+            marleneInLand: false
         };
 
         // Remplacer intégralement l'ancienne sauvegarde
@@ -849,7 +848,6 @@ const MarlenBrando = {
         //console.log(id, isBack, followingSteps)
         if (id == 'start-1' || id == 'village-1') {
             this.currentGame.player = null;
-            this.playedMusics = [];
             delete this.currentGame.endTime;
             delete this.currentGame.remainingTime;
             delete this.currentGame.saveStepId;
@@ -911,7 +909,6 @@ const MarlenBrando = {
         this.updateAudio(step);
 
         if (id === "game-over" && !this.isArrivingToGame) {
-            this.playedMusics = [];
             if (this.currentGame.level?.stepId === "start-1") {
                 this.currentGame.deads += 1;
             } else if (this.currentGame.level?.stepId === "village-1") {
@@ -2261,15 +2258,6 @@ const MarlenBrando = {
 
         if (!audio) return;
 
-        const playOnce = prefix === "bg-sound" &&
-            ["VDN1", "VDN2"].includes(this.currentGame.path);
-
-        this.playedMusics ??= [];
-
-        if (playOnce && this.playedMusics.includes(file)) {
-            return;
-        }
-
         // Ne pas relancer une ambiance déjà en cours de lecture
         if (
             prefix === "bg-sound" &&
@@ -2294,10 +2282,6 @@ const MarlenBrando = {
 
         const nextAudio = this.audioEl(nextId);
         nextAudio.src = src;
-        if (prefix === "bg-sound") {
-            nextAudio.loop = !playOnce;
-        }
-
         nextAudio.currentTime = startAt;
 
         this.fadeInAndPlay(nextId);
@@ -2439,20 +2423,7 @@ const MarlenBrando = {
         this.setAudioVolume(id, 0);
 
         if (audio.paused) {
-            const file = decodeURIComponent(audio.src.split("/").pop());
-
-            const playOnce = id.startsWith("bg-sound-") &&
-                ["VDN1", "VDN2"].includes(this.currentGame.path);
-
-            audio.play().then(() => {
-                if (playOnce) {
-                    this.playedMusics ??= [];
-
-                    if (!this.playedMusics.includes(file)) {
-                        this.playedMusics.push(file);
-                    }
-                }
-            }).catch(() => { });
+            audio.play().catch(() => { });
         }
 
         const tick = (now) => {
@@ -3188,7 +3159,6 @@ const MarlenBrando = {
         Transition: [{
             id: "transition-histoires",
             img: "common/Transition jeux 1-2.png",
-            sound: "youhou.mp3",
             clickZones: [{
                 toStep: null,
                 toStepCondition: (currentGame) =>
@@ -3601,7 +3571,7 @@ const MarlenBrando = {
             id: "village-1",
             level: 2,
             img: "histoire2/1.png",
-            ambiance: "village_de_noel_histoire_2.mp3",
+            ambiance: "village_de_noel.mp3",
             clickZones: [{
                 'toStep': "village-2",
                 'type': 'arrow',
@@ -3615,7 +3585,7 @@ const MarlenBrando = {
         }, {
             id: "village-2",
             img: "histoire2/2.png",
-            ambiance: "village_de_noel_histoire_2.mp3",
+            ambiance: "village_de_noel.mp3",
             clickZones: [{
                 'toStep': "village-3",
                 'type': 'arrow',
@@ -3629,7 +3599,7 @@ const MarlenBrando = {
         }, {
             id: "village-3",
             img: "histoire2/3.png",
-            ambiance: "village_de_noel_histoire_2.mp3",
+            ambiance: "village_de_noel.mp3",
             clickZones: [{
                 'toStep': "village-4",
                 'type': 'arrow',
@@ -3643,7 +3613,7 @@ const MarlenBrando = {
         }, {
             id: "village-4",
             img: "histoire2/4.png",
-            ambiance: "village_de_noel_histoire_2.mp3",
+            ambiance: "village_de_noel.mp3",
             clickZones: [{
                 'toStep': "village-5",
                 'type': 'arrow',
@@ -3657,7 +3627,7 @@ const MarlenBrando = {
         }, {
             id: "village-5",
             img: "histoire2/5.png",
-            ambiance: "village_de_noel_histoire_2.mp3",
+            ambiance: "village_de_noel.mp3",
             clickZones: [{
                 'toStep': "village-6",
                 'type': 'arrow',
@@ -3701,7 +3671,6 @@ const MarlenBrando = {
         }, {
             id: "village-8",
             img: "histoire2/8.png",
-            ambiance: "hyper_suspens.mp3",
             clickZones: [{
                 'toStep': "village-9",
                 'type': 'arrow',
@@ -3715,7 +3684,6 @@ const MarlenBrando = {
         }, {
             id: "village-9",
             img: "histoire2/9.png",
-            ambiance: "hyper_suspens.mp3",
             clickZones: [{
                 'toStep': "village-10",
                 'type': 'arrow',
@@ -3729,7 +3697,6 @@ const MarlenBrando = {
         }, {
             id: "village-10",
             img: "histoire2/10.png",
-            sound: "Oubliettes.mp3",
             clickZones: [{
                 'toStep': "village-11",
                 'type': 'arrow',
@@ -3743,7 +3710,6 @@ const MarlenBrando = {
         }, {
             id: "village-11",
             img: "histoire2/11.png",
-            sound: "fail.mp3",
             clickZones: [{
                 'toStep': "village-12",
                 'type': 'arrow',
@@ -3820,24 +3786,23 @@ const MarlenBrando = {
             id: "village-279",
             img: "histoire2/279.png",
             clickZones: [{
-                'toStep': null,
-                'toStepCondition': (currentGame) => currentGame.playerWinGame2 ? "HEPETT-victoire" : currentGame.YglorgWin ? "HEPETT-losers" : "HEPETT",
+                'toStep': "HEPETT",
                 'path': 'HEPETT',
                 'type': 'oval',
                 'pos': {
-                    'left': 4,
-                    'top': 68,
-                    'width': 46,
-                    'height': 21
+                    'left': 10,
+                    'top': 70,
+                    'width': 33,
+                    'height': 16
                 }
             }, {
                 'toStep': "village-280",
                 'type': 'oval',
                 'pos': {
-                    'left': 61,
-                    'top': 75,
+                    'left': 55,
+                    'top': 73,
                     'width': 35,
-                    'height': 12
+                    'height': 13
                 }
             }]
         }, {
