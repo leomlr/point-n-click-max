@@ -687,6 +687,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-309",
         img: "histoire2/309.png",
+        ambiance: "Jungle_sournoise.mp3",
         clickZones: [{
             'toStep': "zz2-112",
             'type': 'arrow',
@@ -1958,6 +1959,7 @@ MarlenBrando.GamePaths.zblugzor2 = [
     }, {
         id: "zz2-160",
         img: "histoire2/160.png",
+        ambiance: "ambiance-clairière.mp3",
         sound: "epiphanie.mp3",
         clickZones: [{
             'toStep': "zz2-161",

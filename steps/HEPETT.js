@@ -1398,6 +1398,7 @@ MarlenBrando.GamePaths.HEPETT = [
     }, {
         id: "HEPETT-premium-jeton",
         img: "histoire2/HEPETT-premium-jeton.png",
+        ambiance: "hepett.mp3",
         sound: "epiphanie.mp3",
         clickZones: [{
             'toStep': "HEPETT-premium-corridor",

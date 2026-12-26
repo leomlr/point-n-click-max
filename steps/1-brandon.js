@@ -886,6 +886,7 @@ const BRANDON_STEPS = [
     }, {
         id: "b-61",
         img: "histoire1/61.png",
+        ambiance: "Hopital.mp3",
         sound: "epiphanie.mp3",
         clickZones: [{
             'toStep': "b-63",
@@ -1223,6 +1224,7 @@ const BRANDON_STEPS = [
     }, {
         id: "b-82",
         img: "histoire1/82.png",
+        ambiance: "Baston.mp3",
         sound: "Bravo.mp3",
         clickZones: [{
             'toStep': "b-83",

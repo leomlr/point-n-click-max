@@ -2304,11 +2304,55 @@ const MarlenBrando = {
     },
 
     updateAudio: function (step) {
+
+        const donjon = "donjon 22.12.2026.mp3";
+        const donjonSrc = new URL(
+            "media/audio/" + donjon, document.baseURI
+        ).href;
+
+        const pauseDonjon = [
+            "sous-sol-1",
+            "sous-sol-6",
+            "sous-sol-8",
+            "sous-sol-13"
+        ].includes(step.locationId);
+
+        let startAt = step.ambianceStart ?? 0;
+
+        if (pauseDonjon) {
+
+            const id = this.nextAmbianceEl;
+            const audio = this.audioEl(id);
+
+            if (audio?.src === donjonSrc) {
+                this._donjonPause = {
+                    id,
+                    src: donjonSrc,
+                    time: audio.currentTime
+                };
+            }
+
+        } else {
+
+            const saved = this._donjonPause;
+
+            if (saved && step.ambiance === donjon) {
+
+                const audio = this.audioEl(saved.id);
+
+                startAt = audio?.src === saved.src
+                    ? audio.currentTime
+                    : saved.time;
+            }
+
+            this._donjonPause = null;
+        }
+
         this.updateAudioChannel(
             step.ambiance,
             "nextAmbianceEl",
             "bg-sound",
-            step.ambianceStart ?? 0,
+            startAt,
             step.instantAudioStop
         );
 
@@ -2319,11 +2363,19 @@ const MarlenBrando = {
             step.instantAudioStop
         );
     },
+
     stopAudio: function (id) {
 
         const audio = this.audioEl(id);
 
         if (!audio) return;
+
+        if (
+            this._donjonPause?.id === id &&
+            audio.src === this._donjonPause.src
+        ) {
+            this._donjonPause.time = audio.currentTime;
+        }
 
         cancelAnimationFrame(this._fadeInRaf[id]);
         cancelAnimationFrame(this._fadeOutRaf[id]);

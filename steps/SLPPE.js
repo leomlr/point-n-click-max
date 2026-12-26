@@ -556,6 +556,7 @@ MarlenBrando.GamePaths.SLPPE = [
     }, {
         id: "SLPPE-premium-ticket",
         img: "histoire1/SLPPE premium ticket.png",
+        ambiance: "SLPPE.mp3",
         sound: "epiphanie.mp3",
         clickZones: [{
             'toStep': "SLPPE-premium-corridor",
