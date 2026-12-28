@@ -345,9 +345,9 @@ MarlenBrando.GamePaths.marlene2 = [
             'toStep': "m2-30",
             'type': 'arrow',
             'pos': {
-                'left': 2.5,
-                'top': 89,
-                'width': 18,
+                'left': 37,
+                'top': 88.5,
+                'width': 17,
                 'height': 6,
                 'rotate': 90
             }
