@@ -3300,6 +3300,7 @@ const MarlenBrando = {
         Transition: [{
             id: "transition-histoires",
             img: "common/Transition jeux 1-2.png",
+            sound: "Youhou.mp3",
             clickZones: [{
                 toStep: null,
                 toStepCondition: (currentGame) =>
