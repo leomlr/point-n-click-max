@@ -919,7 +919,7 @@ const MarlenBrando = {
                 const bagObject =
                     this.currentGame.draggableObjects?.[bagId];
 
-                if (["oeuf", "oeuf-rigolo"].includes(bagObject?.type)) {
+                if (["oeuf", "oeuf-rigolo", "beurre", "farine"].includes(bagObject?.type)) {
 
                     delete this.currentGame.draggableObjects[bagId];
 
