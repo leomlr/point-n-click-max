@@ -2071,12 +2071,30 @@ const MarlenBrando = {
     },
 
     playVideo: async function (step) {
+
+        // Nettoyer un éventuel ancien affichage du game-over
+        if (this._loadingTextHandler) {
+            this.videoEl.removeEventListener(
+                "timeupdate",
+                this._loadingTextHandler
+            );
+
+            this._loadingTextHandler = null;
+
+            document.getElementById("loading-text").style.display = "none";
+        }
+
         if (!step.loopVideo) {
             this.onEndsVideo[step.id] = async () => {
                 await this.onVideoEnd(step);
             };
-            this.videoEl.addEventListener('ended', this.onEndsVideo[step.id]);
+
+            this.videoEl.addEventListener(
+                'ended',
+                this.onEndsVideo[step.id]
+            );
         }
+
         this.videoEl.src = "media/video/" + step.video;
         this.videoEl.style.display = "block";
         this.videoEl.classList.add("video-" + step.id);
@@ -2084,31 +2102,65 @@ const MarlenBrando = {
         this.videoEl.volume = 1;
         this.videoEl.loop = step.loopVideo ? true : false;
         this.videoEl.playbackRate = step.playbackRate ? step.playbackRate : 1;
+
         if (this.adminMode && step.id == "course-poursuite") {
             this.videoEl.playbackRate = 5;
         }
+
         this.readingVideoId = step.id;
+
+        // Affichage des textes uniquement pendant le game-over
+        if (step.id === "game-over") {
+
+            const loadingText = document.getElementById("loading-text");
+
+            loadingText.style.display = "block";
+            loadingText.textContent = this.LOADING_TEXTS[0];
+
+            this._loadingTextHandler = () => {
+
+                const duration = this.videoEl.duration;
+
+                if (!Number.isFinite(duration) || duration <= 0) {
+                    return;
+                }
+
+                const progress = this.videoEl.currentTime / duration;
+
+                const index = Math.min(
+                    this.LOADING_TEXTS.length - 1,
+                    Math.floor(progress * this.LOADING_TEXTS.length)
+                );
+
+                loadingText.textContent = this.LOADING_TEXTS[index];
+            };
+
+            this.videoEl.addEventListener(
+                "timeupdate",
+                this._loadingTextHandler
+            );
+        }
+
         this.videoEl.play().catch(() => {
             // si besoin, gérer l’erreur (rare si muted)
         });
-        if (step.id == 'game-over') {
-            document.getElementById("loading-text").style.display = 'block';
-            document.getElementById("loading-text").textContent = this.LOADING_TEXTS[0];
-            let text_i = 1;
-            const displayLoadingText = async () => {
-                document.getElementById("loading-text").textContent = "";
-                await this.sleep_ms(forcedLoss ? 1500 : 500);
-                if (text_i > 2) {
-                    clearInterval(this.intervalId);
-                } else {
-                    document.getElementById("loading-text").textContent = this.LOADING_TEXTS[text_i];
-                    text_i += 1;
-                }
-            }
-            this.intervalId = setInterval(displayLoadingText, 9000);
-        }
     },
+
     stopVideo() {
+
+        // Nettoyage spécifique aux textes du game-over
+        if (this._loadingTextHandler) {
+
+            this.videoEl.removeEventListener(
+                "timeupdate",
+                this._loadingTextHandler
+            );
+
+            this._loadingTextHandler = null;
+
+            document.getElementById("loading-text").style.display = "none";
+        }
+
         this.videoEl.pause();
         this.videoEl.currentTime = 0;
         this.videoEl.removeAttribute('src');
@@ -2116,6 +2168,7 @@ const MarlenBrando = {
         this.videoEl.style.display = 'none';
         this.videoEl.classList.remove(this.videoEl.classList[1]);
     },
+
     onVideoEnd: async function (step) {
         if (!step?.atEndStep) return;
         this.videoEl.style.display = "none";
