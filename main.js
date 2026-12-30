@@ -3571,7 +3571,7 @@ const MarlenBrando = {
             id: "village-1",
             level: 2,
             img: "histoire2/1.png",
-            ambiance: "village_de_noel.mp3",
+            ambiance: "village_de_noel_histoire_2.mp3",
             clickZones: [{
                 'toStep': "village-2",
                 'type': 'arrow',
@@ -3585,7 +3585,7 @@ const MarlenBrando = {
         }, {
             id: "village-2",
             img: "histoire2/2.png",
-            ambiance: "village_de_noel.mp3",
+            ambiance: "village_de_noel_histoire_2.mp3",
             clickZones: [{
                 'toStep': "village-3",
                 'type': 'arrow',
@@ -3599,7 +3599,7 @@ const MarlenBrando = {
         }, {
             id: "village-3",
             img: "histoire2/3.png",
-            ambiance: "village_de_noel.mp3",
+            ambiance: "village_de_noel_histoire_2.mp3",
             clickZones: [{
                 'toStep': "village-4",
                 'type': 'arrow',
@@ -3613,7 +3613,7 @@ const MarlenBrando = {
         }, {
             id: "village-4",
             img: "histoire2/4.png",
-            ambiance: "village_de_noel.mp3",
+            ambiance: "village_de_noel_histoire_2.mp3",
             clickZones: [{
                 'toStep': "village-5",
                 'type': 'arrow',
@@ -3627,7 +3627,7 @@ const MarlenBrando = {
         }, {
             id: "village-5",
             img: "histoire2/5.png",
-            ambiance: "village_de_noel.mp3",
+            ambiance: "village_de_noel_histoire_2.mp3",
             clickZones: [{
                 'toStep': "village-6",
                 'type': 'arrow',
@@ -3697,6 +3697,7 @@ const MarlenBrando = {
         }, {
             id: "village-10",
             img: "histoire2/10.png",
+            sound: "Oubliettes.mp3",
             clickZones: [{
                 'toStep': "village-11",
                 'type': 'arrow',
