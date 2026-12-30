@@ -842,6 +842,7 @@ const MarlenBrando = {
         this.discoveryPercent2 = this.getAdventureDiscoveryPercent(2);
     },
     applyStep: async function (id, isBack = false, followingSteps = null) {
+        const stepRenderId = this._stepRenderId = (this._stepRenderId ?? 0) + 1;
         this.Coverage.reset();
         this.Sudoku.reset();
         this.Snake.reset();
@@ -909,8 +910,30 @@ const MarlenBrando = {
         this.updateAudio(step);
 
         if (id === "game-over" && !this.isArrivingToGame) {
+
+            // Vider le sac de Marlène s'il contient un œuf
+            if (this.currentGame.player === "marlene") {
+
+                const bagId = this.currentGame.bagContent?.id;
+
+                const bagObject =
+                    this.currentGame.draggableObjects?.[bagId];
+
+                if (["oeuf", "oeuf-rigolo"].includes(bagObject?.type)) {
+
+                    delete this.currentGame.draggableObjects[bagId];
+
+                    this.currentGame.bagContent = {};
+
+                    document.getElementById(bagId)?.remove();
+
+                    this.saveGameInLS();
+                }
+            }
+
             if (this.currentGame.level?.stepId === "start-1") {
                 this.currentGame.deads += 1;
+
             } else if (this.currentGame.level?.stepId === "village-1") {
                 this.currentGame.deads2 += 1;
 
@@ -1062,6 +1085,7 @@ const MarlenBrando = {
                 : step.sprite ? [step.sprite] : [];
 
             for (const sprite of sprites) {
+                if (this._stepRenderId !== stepRenderId) return;
 
                 // Vérifier la condition individuelle
                 if (
@@ -1087,13 +1111,18 @@ const MarlenBrando = {
                         continue;
                     }
 
-                    await this.Objects.showSprite(
+                    const renderedSprite = await this.Objects.showSprite(
                         imageId,
                         getRandomValue(sprite.left),
                         getRandomValue(sprite.top),
                         getRandomValue(sprite.width),
                         getRandomValue(sprite.rotation ?? 0)
                     );
+
+                    if (this._stepRenderId !== stepRenderId) {
+                        renderedSprite?.remove();
+                        return;
+                    }
                 }
             }
         }
@@ -1250,7 +1279,11 @@ const MarlenBrando = {
         }
 
         if (step.id === "HEPETT-corridor") {
-            await this.animateHEPETTClouds(step, followingSteps);
+            if (this._stepRenderId !== stepRenderId) return;
+
+            await this.animateHEPETTClouds(step, followingSteps, stepRenderId);
+
+            if (this._stepRenderId !== stepRenderId) return;
         }
 
         this.updateAdventureUrl();
@@ -2132,7 +2165,8 @@ const MarlenBrando = {
             this.cataEl.appendChild(img);
         });
     },
-    animateHEPETTClouds: async function (step, followingSteps) {
+
+    animateHEPETTClouds: async function (step, followingSteps, stepRenderId) {
 
         const clouds = [{
             id: "HEPETT-nuage",
@@ -2155,6 +2189,7 @@ const MarlenBrando = {
             const cloud = document.getElementById(config.id);
 
             if (!cloud) return;
+
             // Mémoriser immédiatement le déclenchement de l'animation
             delete this.currentGame[config.flag];
 
@@ -2178,22 +2213,16 @@ const MarlenBrando = {
             try {
                 await animation.finished;
             } catch {
-                return;
+                // L'animation a été interrompue
+            } finally {
+                // Supprimer le nuage dans tous les cas
+                cloud.remove();
             }
-
-            // Vérifier que le joueur est toujours dans le corridor
-            if (
-                !cloud.isConnected ||
-                this.currentGame.path !== "HEPETT" ||
-                this.currentGame.stepId !== "HEPETT-corridor"
-            ) {
-                return;
-            }
-
-            cloud.remove();
         }));
 
+        // Vérifier que le rendu est toujours d'actualité
         if (
+            this._stepRenderId !== stepRenderId ||
             this.currentGame.path !== "HEPETT" ||
             this.currentGame.stepId !== "HEPETT-corridor"
         ) {
@@ -2202,12 +2231,12 @@ const MarlenBrando = {
 
         // Activer les clickzones nouvellement accessibles
         for (const zone of waitingZones) {
-
             if (zone.condition(this.currentGame)) {
                 this.addClickableZone(zone, followingSteps);
             }
         }
     },
+
     putObjectInBag: async function (type) {
         this.currentGame.draggableObjects[type + "-0"].inBag = true;
         this.currentGame.draggableObjects[type + "-0"].consumed = false;
@@ -2240,6 +2269,7 @@ const MarlenBrando = {
 
         this.gameContainer.appendChild(badge);
     },
+
     updateAudioChannel: function (file, channel, prefix, startAt = 0, instant = false) {
 
         const currentId = this[channel];
@@ -2258,10 +2288,55 @@ const MarlenBrando = {
 
         if (!audio) return;
 
-        // Ne pas relancer une ambiance déjà en cours de lecture
+        const sameAudio =
+            audio.src === new URL(src, document.baseURI).href;
+
+        const isVillageMusic =
+            prefix === "bg-sound" &&
+            [
+                "village_de_noel.mp3",
+                "village_de_noel_histoire_2.mp3"
+            ].includes(file);
+
+        // Gestion spécifique des musiques du village
+        if (isVillageMusic) {
+
+            if (!this._villageMusic ||
+                this._villageMusic.file !== file) {
+
+                this._villageMusic = {
+                    file: file,
+                    finished: false
+                };
+            }
+
+            // La musique a déjà été jouée entièrement
+            if (this._villageMusic.finished) {
+                return;
+            }
+
+            if (sameAudio) {
+
+                // La musique vient de se terminer
+                if (audio.ended) {
+                    this._villageMusic.finished = true;
+                    return;
+                }
+
+                // Retenter la lecture si elle a été bloquée
+                if (audio.paused) {
+                    audio.play().catch(() => { });
+                }
+
+                // Ne jamais recommencer depuis le début
+                return;
+            }
+        }
+
+        // Comportement habituel des autres ambiances
         if (
             prefix === "bg-sound" &&
-            audio.src === new URL(src, document.baseURI).href &&
+            sameAudio &&
             !audio.paused &&
             !audio.ended
         ) {
@@ -2281,14 +2356,80 @@ const MarlenBrando = {
         this[channel] = nextId;
 
         const nextAudio = this.audioEl(nextId);
+
+        // Restaurer le comportement initial de la boucle
+        if (nextAudio._originalLoop !== undefined) {
+            nextAudio.loop = nextAudio._originalLoop;
+            delete nextAudio._originalLoop;
+        }
+
+        // Supprimer l'ancien gestionnaire de fin du village
+        if (nextAudio._villageEndedHandler) {
+            nextAudio.removeEventListener(
+                "ended",
+                nextAudio._villageEndedHandler
+            );
+
+            delete nextAudio._villageEndedHandler;
+        }
+
         nextAudio.src = src;
         nextAudio.currentTime = startAt;
+
+        if (isVillageMusic) {
+
+            const cycle = this._villageMusic;
+
+            // Désactiver la boucle uniquement pour le village
+            nextAudio._originalLoop = nextAudio.loop;
+            nextAudio.loop = false;
+
+            // Mémoriser la fin naturelle de la musique
+            nextAudio._villageEndedHandler = () => {
+                if (this._villageMusic === cycle) {
+                    cycle.finished = true;
+                }
+            };
+
+            nextAudio.addEventListener(
+                "ended",
+                nextAudio._villageEndedHandler,
+                { once: true }
+            );
+        }
 
         this.fadeInAndPlay(nextId);
     },
 
     updateAudio: function (step) {
 
+        // Nouveau cycle musical à chaque passage par village-1
+        if (step.id === "village-1") {
+
+            this._villageMusic = null;
+
+            const villageFiles = [
+                "village_de_noel.mp3",
+                "village_de_noel_histoire_2.mp3"
+            ];
+
+            // Réinitialiser les anciennes lectures du village
+            for (const id of ["bg-sound-A", "bg-sound-B"]) {
+
+                const audio = this.audioEl(id);
+
+                if (audio && villageFiles.some(file =>
+                    audio.src === new URL(
+                        `media/audio/${file}`,
+                        document.baseURI
+                    ).href
+                )) {
+                    this.stopAudio(id);
+                }
+            }
+        }
+
+        // Conserver la suite de la fonction existante
         const donjon = "donjon 22.12.2026.mp3";
         const donjonSrc = new URL(
             "media/audio/" + donjon, document.baseURI
@@ -3791,18 +3932,18 @@ const MarlenBrando = {
                 'path': 'HEPETT',
                 'type': 'oval',
                 'pos': {
-                    'left': 10,
-                    'top': 70,
-                    'width': 33,
-                    'height': 16
+                    'left': 4,
+                    'top': 68,
+                    'width': 46,
+                    'height': 21
                 }
             }, {
                 'toStep': "village-280",
                 'type': 'oval',
                 'pos': {
-                    'left': 55,
-                    'top': 73,
-                    'width': 35,
+                    'left': 60,
+                    'top': 75,
+                    'width': 36,
                     'height': 13
                 }
             }]

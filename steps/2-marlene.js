@@ -345,10 +345,10 @@ MarlenBrando.GamePaths.marlene2 = [
             'toStep': "m2-30",
             'type': 'arrow',
             'pos': {
-                'left': 37,
+                'left': 40.5,
                 'top': 88.5,
-                'width': 17,
-                'height': 6,
+                'width': 19,
+                'height': 7,
                 'rotate': 90
             }
         }]
@@ -521,7 +521,6 @@ MarlenBrando.GamePaths.marlene2 = [
     }, {
         id: "m2-51",
         img: "histoire2/51.png",
-        ambiance: "brecker_studio.mp3",
         locationId: "sous-sol-1",
         clickZones: [{
             'toStep': "m2-35",
